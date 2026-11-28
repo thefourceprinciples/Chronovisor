@@ -1,8 +1,57 @@
 const CHRONO_STATE = {
   anchors: [],
   filtered: [],
-  selected: null
+  selected: null,
+  activeLenses: new Set(['Stratigraphic Lens', 'Concordance Lens', 'Linguistic Micro-Chronology Lens', 'Distortion Lens', 'Shadow Lens', 'Speculation Sweep Lens']),
+  ucmsNotes: {},
+  scenarios: [
+    { name: 'Scenario A: Early Horizon', G: 0.90, L: 0.88, A: 0.85, T: 0.84, M: 0.80, P: 0.86, C: 0.87, pen: 0.04, notes: 'Fits primary physical & linguistic constraints with minimal redaction lag.' },
+    { name: 'Scenario B: Middle Synthesis Horizon', G: 0.88, L: 0.84, A: 0.82, T: 0.86, M: 0.85, P: 0.84, C: 0.83, pen: 0.06, notes: 'Accounts for secondary redactional smoothing across regional corridors.' },
+    { name: 'Scenario C: Late Retrojection', G: 0.72, L: 0.60, A: 0.65, T: 0.75, M: 0.78, P: 0.70, C: 0.64, pen: 0.18, notes: 'Penalized for linguistic anachronism and unsupported discontinuity.' }
+  ]
 };
+
+const LENSES_15 = [
+  'Geospatial Lens', 'Paleoclimate Lens', 'Archaeological Lens', 'Material/Technological Lens',
+  'Linguistic Micro-Chronology Lens', 'Textual/Redaction Lens', 'Onomastic Lens', 'Ritual/Religious Lens',
+  'Trade/Transmission Lens', 'Governance/Legitimacy Lens', 'Demographic/Migration Lens',
+  'Mythic-Continuity Lens', 'Distortion Lens', 'Astronomical Verification Lens', 'Speculation Sweep Lens'
+];
+
+const UCMS_25_LAYERS = [
+  { id: 1,  tier: 'hard',   name: 'L1. Geospatial Frame', q: 'Where could this physically exist?' },
+  { id: 2,  tier: 'hard',   name: 'L2. Climate / Ecology', q: 'Could this survive environmental bounds?' },
+  { id: 3,  tier: 'hard',   name: 'L3. Archaeology Substrate', q: 'What was materially present & in what sequence?' },
+  { id: 4,  tier: 'hard',   name: 'L4. Material / Technological', q: 'What could people actually build, move, or write?' },
+  { id: 5,  tier: 'strong', name: 'L5. Linguistic Stratigraphy', q: 'When & where does this language-form belong?' },
+  { id: 6,  tier: 'soft',   name: 'L6. Textual / Redaction', q: 'What is original, layered, edited, or suppressed?' },
+  { id: 7,  tier: 'soft',   name: 'L7. Myth / Cosmology', q: 'What symbolic memory survived rewriting?' },
+  { id: 8,  tier: 'strong', name: 'L8. Trade / Exchange', q: 'How did goods, scripts & ideas travel?' },
+  { id: 9,  tier: 'strong', name: 'L9. Governance / Power', q: 'Who had power to build, erase, or rewrite?' },
+  { id: 10, tier: 'strong', name: 'L10. Demographic / Migration', q: 'Which populations persisted, moved, or blended?' },
+  { id: 11, tier: 'soft',   name: 'L11. Ritual / Religious', q: 'What ritual behavior was structurally normal?' },
+  { id: 12, tier: 'soft',   name: 'L12. Memory / Erasure', q: 'What survived vs. what was hidden/overbuilt?' },
+  { id: 13, tier: 'soft',   name: 'L13. Astronomical Sky-Anchor', q: 'Do sky claims fit date, place & calendar?' },
+  { id: 14, tier: 'soft',   name: 'L14. Speculation Sweep Gate', q: 'Which parts are evidence vs. our own reach?' },
+  { id: 15, tier: 'hard',   name: 'L15. Bio-Genetic Continuity', q: 'Do aDNA/haplogroups confirm continuity?' },
+  { id: 16, tier: 'hard',   name: 'L16. Bio-Anthropological / Isotopes', q: 'Do diet/mobility isotopes match claims?' },
+  { id: 17, tier: 'hard',   name: 'L17. Economic / Energy Throughput', q: 'Could caloric/fuel capacity sustain this?' },
+  { id: 18, tier: 'hard',   name: 'L18. Infrastructure Persistence', q: 'What roads, canals & quarries endured?' },
+  { id: 19, tier: 'strong', name: 'L19. Information Density / Latency', q: 'Could copying/literacy propagate at claimed speed?' },
+  { id: 20, tier: 'soft',   name: 'L20. Cognitive / Symbolic Compression', q: 'Organic motif density vs. artificial construct?' },
+  { id: 21, tier: 'strong', name: 'L21. Temporal Drift / Calendar Integrity', q: 'Do intercalation & regional calendars align?' },
+  { id: 22, tier: 'soft',   name: 'L22. Acoustic / Oral Transmission', q: 'Could chant/poetic constraints preserve fidelity?' },
+  { id: 23, tier: 'hard',   name: 'L23. Environmental Imprint (Cores)', q: 'Do pollen, sediment & charcoal cores record it?' },
+  { id: 24, tier: 'strong', name: 'L24. Network Topology (Graph)', q: 'Does hub centrality & redundancy behave naturally?' },
+  { id: 25, tier: 'hard',   name: 'L25. Failure / Collapse Signature', q: 'How did the system break down physically?' }
+];
+
+function switchChronoTab(tabId, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('tab-' + tabId)?.classList.add('active');
+}
 
 async function computeDigest(text) {
   try {
@@ -16,20 +65,6 @@ async function computeDigest(text) {
 async function syncHoshiVault(forceRefresh = false) {
   const statusEl = document.getElementById('vault_status');
   statusEl.value = 'Syncing hoshi-engine/canon...';
-
-  const cacheKey = 'CHRONOVISOR_VAULT_V1';
-  if (!forceRefresh) {
-    try {
-      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-      if (cached && Date.now() - cached.ts < 1800000 && Array.isArray(cached.items) && cached.items.length) {
-        CHRONO_STATE.anchors = cached.items;
-        statusEl.value = `LIVE: ${cached.items.length} Verified Anchors (Cached)`;
-        filterWitnesses();
-        return;
-      }
-    } catch (_) {}
-  }
-
   const apiUrl = ['https', '://', 'api', '.', 'github', '.', 'com/repos/thefourceprinciples/hoshi-engine/contents/canon'].join('');
   const items = [];
   try {
@@ -42,12 +77,8 @@ async function syncHoshiVault(forceRefresh = false) {
           if (!r.ok) continue;
           const text = await r.text();
           const sha = await computeDigest(text);
-          const type = f.name.startsWith('VAULT_HUNT_') ? 'VAULT HUNT'
-            : f.name.startsWith('STRATIGRAPHY_') ? 'STRATIGRAPHY'
-            : 'PRIMARY ANCHOR';
-          const tier = /UNDERDETERMINED|MISSING WITNESS|TIER Q/i.test(text) && !/TIER A/i.test(text) ? 'Q'
-            : /PATRISTIC|SECONDARY|TIER B/i.test(text) && !/TIER A/i.test(text) ? 'B'
-            : 'A';
+          const type = f.name.startsWith('VAULT_HUNT_') ? 'VAULT HUNT' : f.name.startsWith('STRATIGRAPHY_') ? 'STRATIGRAPHY' : 'PRIMARY ANCHOR';
+          const tier = /UNDERDETERMINED|MISSING WITNESS|TIER Q/i.test(text) && !/TIER A/i.test(text) ? 'Q' : /PATRISTIC|SECONDARY|TIER B/i.test(text) && !/TIER A/i.test(text) ? 'B' : 'A';
           const title = f.name.replace(/^(ANCHOR_|VAULT_HUNT_|STRATIGRAPHY_)|\.md$/g, '').replace(/_/g, ' ');
           items.push({ file: f.name, type, tier, title, text, sha });
         } catch (_) {}
@@ -57,50 +88,19 @@ async function syncHoshiVault(forceRefresh = false) {
 
   if (!items.length) {
     items.push({
-      file: 'ANCHOR_BASELINE.md',
-      type: 'PRIMARY ANCHOR',
-      tier: 'A',
-      title: 'Chronovisor Tier-A Baseline Ready',
+      file: 'ANCHOR_BASELINE.md', type: 'PRIMARY ANCHOR', tier: 'A',
+      title: 'Chronovisor Living Coherence Atlas Ready',
       text: 'Trigger Hoshi Sleep Cycle in hoshi-engine to populate ANCHOR_, VAULT_HUNT_, and STRATIGRAPHY_ dossiers.',
       sha: await computeDigest('baseline')
     });
   }
-
   CHRONO_STATE.anchors = items;
-  try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items })); } catch (_) {}
-  statusEl.value = `LIVE: ${items.length} Verified Anchors`;
+  statusEl.value = `LIVE: ${items.length} Vault Anchors`;
   filterWitnesses();
-}
-
-function renderTimelineSvg() {
-  const svg = document.getElementById('stratigraphy_svg');
-  const nodes = [
-    { x: 95,  century: '2nd–3rd C. CE', label: 'P1 // Early Papyri', sub: 'P.Oxy. / P.Ryl. Greek', color: '#34d399' },
-    { x: 315, century: '4th–5th C. CE', label: 'P1 // Coptic Codices', sub: 'BG 8502 / NHC', color: '#f59e0b' },
-    { x: 545, century: '3rd–9th C. CE', label: 'Tier B // Patristic', sub: 'Secondary Witnesses', color: '#38bdf8' },
-    { x: 775, century: 'Lacunae Gate',  label: 'Tier Q // Gaps', sub: '[UNDERDETERMINED]', color: '#fb7185' }
-  ];
-
-  svg.innerHTML = `
-    <line x1="60" y1="68" x2="840" y2="68" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="5"/>
-    ${nodes.map(n => `
-      <circle cx="${n.x}" cy="68" r="7" fill="${n.color}"/>
-      <text x="${n.x}" y="34" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">${n.century}</text>
-      <text x="${n.x}" y="96" text-anchor="middle" fill="${n.color}" font-family="monospace" font-size="11" font-weight="bold">${n.label}</text>
-      <text x="${n.x}" y="114" text-anchor="middle" fill="#e6f2ec" font-family="monospace" font-size="9">${n.sub}</text>
-    `).join('')}
-  `;
 }
 function filterWitnesses() {
   const q = (document.getElementById('search_input')?.value || '').trim().toLowerCase();
-  const tier = document.getElementById('tier_filter')?.value || 'ALL';
-
-  CHRONO_STATE.filtered = CHRONO_STATE.anchors.filter(a => {
-    const tierOk = tier === 'ALL' || a.tier === tier;
-    const textOk = !q || (a.title + ' ' + a.file + ' ' + a.text).toLowerCase().includes(q);
-    return tierOk && textOk;
-  });
-
+  CHRONO_STATE.filtered = CHRONO_STATE.anchors.filter(a => !q || (a.title + ' ' + a.file + ' ' + a.text).toLowerCase().includes(q));
   if (!CHRONO_STATE.selected || !CHRONO_STATE.filtered.includes(CHRONO_STATE.selected)) {
     CHRONO_STATE.selected = CHRONO_STATE.filtered.at(0) || null;
   }
@@ -112,16 +112,10 @@ function filterWitnesses() {
 function renderAnchorsTable() {
   const tbody = document.getElementById('anchors_tbody');
   document.getElementById('anchor_count').textContent = `${CHRONO_STATE.filtered.length} Anchors`;
-  if (!CHRONO_STATE.filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="4">No matching anchors in current filter.</td></tr>';
-    return;
-  }
   tbody.innerHTML = CHRONO_STATE.filtered.map((a, idx) => `
     <tr class="${CHRONO_STATE.selected === a ? 'selected' : ''}" onclick="selectAnchor(${idx})">
       <td><span class="tier-badge tier-${a.tier}">TIER ${a.tier}</span></td>
-      <td>${a.type}</td>
-      <td><strong>${a.title}</strong></td>
-      <td><code>${a.sha.slice(0, 10)}</code></td>
+      <td>${a.type}</td><td><strong>${a.title}</strong></td><td><code>${a.sha.slice(0, 10)}</code></td>
     </tr>
   `).join('');
 }
@@ -140,47 +134,126 @@ function extractForensicTokens(text) {
 
 function renderWitnessInspector() {
   const item = CHRONO_STATE.selected;
-  const tagEl = document.getElementById('selected_tier_tag');
-  const stripEl = document.getElementById('token_strip');
-  const readerEl = document.getElementById('witness_reader');
-
-  if (!item) {
-    tagEl.textContent = 'NONE SELECTED';
-    stripEl.innerHTML = '';
-    readerEl.textContent = 'Select any Hoshi canon anchor on the left to inspect its verified primary text.';
-    return;
-  }
-
-  tagEl.textContent = `TIER ${item.tier} // ${item.type}`;
+  if (!item) return;
+  document.getElementById('selected_tier_tag').textContent = `TIER ${item.tier} // ${item.type}`;
   const tokens = extractForensicTokens(item.text);
-  stripEl.innerHTML = tokens.length
-    ? tokens.map(t => `<span class="token-pill">${t}</span>`).join('')
-    : '<span class="token-pill">No non-Latin tokens detected in excerpt</span>';
-  readerEl.textContent = item.text;
+  document.getElementById('token_strip').innerHTML = tokens.length
+    ? tokens.map(t => `<span class="pill on">${t}</span>`).join('')
+    : '<span class="pill">No non-Latin tokens detected in excerpt</span>';
+  document.getElementById('witness_reader').textContent = item.text;
 }
+
+function renderTimelineSvg() {
+  const nodes = [
+    { x: 110, band: 'Tier 1 Hard Bounds', label: 'Geospatial & Material', sub: 'L1–4, 15–18, 23, 25', color: '#34d399' },
+    { x: 340, band: 'Tier 2 Strong Bounds', label: 'Linguistic & Network', sub: 'L5, 8–10, 19, 21, 24', color: '#38bdf8' },
+    { x: 570, band: 'Tier 3 Soft Overlay', label: 'Textual & Mythic Memory', sub: 'L6–7, 11–13, 20, 22', color: '#f59e0b' },
+    { x: 790, band: 'Module 12 Gate', label: 'Speculation & Lacunae', sub: 'L14 // UNDERDETERMINED', color: '#fb7185' }
+  ];
+  document.getElementById('stratigraphy_svg').innerHTML = `
+    <line x1="70" y1="66" x2="830" y2="66" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="5"/>
+    ${nodes.map(n => `
+      <circle cx="${n.x}" cy="66" r="7" fill="${n.color}"/>
+      <text x="${n.x}" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">${n.band}</text>
+      <text x="${n.x}" y="94" text-anchor="middle" fill="${n.color}" font-family="monospace" font-size="11" font-weight="bold">${n.label}</text>
+      <text x="${n.x}" y="112" text-anchor="middle" fill="#e6f2ec" font-family="monospace" font-size="9">${n.sub}</text>
+    `).join('')}
+  `;
+}
+
+function renderLensesAndUcms(tierFilter = 'ALL') {
+  const lensRoot = document.getElementById('lens_pills');
+  document.getElementById('lens_count').textContent = `${CHRONO_STATE.activeLenses.size} Active`;
+  lensRoot.innerHTML = LENSES_15.map(l => `
+    <span class="pill ${CHRONO_STATE.activeLenses.has(l) ? 'on' : ''}" onclick="toggleLens('${l}')">${l}</span>
+  `).join('');
+
+  const root = document.getElementById('ucms_layers_root');
+  const list = tierFilter === 'ALL' ? UCMS_25_LAYERS : UCMS_25_LAYERS.filter(x => x.tier === tierFilter);
+  root.innerHTML = list.map(layer => `
+    <div class="ucms-row ${layer.tier}">
+      <div>
+        <strong style="font-family:var(--mono); font-size:0.75rem;">${layer.name}</strong>
+        <div style="font-size:0.68rem; color:#94a3b8;">${layer.q}</div>
+      </div>
+      <input type="text" placeholder="Enter constraint evidence or [UNDERDETERMINED]..." value="${(CHRONO_STATE.ucmsNotes[layer.id] || '').replace(/"/g, '&quot;')}" oninput="CHRONO_STATE.ucmsNotes[${layer.id}] = this.value" />
+    </div>
+  `).join('');
+}
+
+window.toggleLens = function(name) {
+  if (CHRONO_STATE.activeLenses.has(name)) CHRONO_STATE.activeLenses.delete(name);
+  else CHRONO_STATE.activeLenses.add(name);
+  renderLensesAndUcms();
+};
+
+window.filterUcmsTier = function(t) { renderLensesAndUcms(t); };
+
+function computeScenarioScore(sc) {
+  const raw = 0.22 * sc.G + 0.18 * sc.L + 0.18 * sc.A + 0.16 * sc.T + 0.08 * sc.M + 0.10 * sc.P + 0.08 * sc.C - sc.pen;
+  return Math.max(0, Math.min(1, raw));
+}
+
+function renderAdjudicator() {
+  const scored = CHRONO_STATE.scenarios.map((sc, idx) => ({ ...sc, idx, S: computeScenarioScore(sc) }));
+  const sorted = [...scored].sort((a, b) => b.S - a.S);
+  const margin = sorted.length > 1 ? sorted.at(0).S - sorted.at(1).S : 1;
+  const verdictEl = document.getElementById('adjudication_verdict');
+  verdictEl.textContent = margin < 0.08
+    ? `UNDERDETERMINED GATE TRIGGERED (Margin ${margin.toFixed(3)} < 0.080)`
+    : `LEADING FIT: ${sorted.at(0).name.toUpperCase()} (S = ${sorted.at(0).S.toFixed(3)})`;
+
+  document.getElementById('scenarios_grid').innerHTML = scored.map(sc => `
+    <div class="card" style="background:rgba(0,0,0,0.3);">
+      <h2><span>${sc.name}</span><span>S = ${sc.S.toFixed(3)}</span></h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-family:var(--mono); font-size:0.72rem;">
+        <label>G (Geo): <input type="number" step="0.02" min="0" max="1" value="${sc.G}" onchange="updateSc(${sc.idx},'G',this.value)" style="width:62px"/></label>
+        <label>L (Ling): <input type="number" step="0.02" min="0" max="1" value="${sc.L}" onchange="updateSc(${sc.idx},'L',this.value)" style="width:62px"/></label>
+        <label>A (Arch): <input type="number" step="0.02" min="0" max="1" value="${sc.A}" onchange="updateSc(${sc.idx},'A',this.value)" style="width:62px"/></label>
+        <label>T (Text): <input type="number" step="0.02" min="0" max="1" value="${sc.T}" onchange="updateSc(${sc.idx},'T',this.value)" style="width:62px"/></label>
+        <label>C (Conc): <input type="number" step="0.02" min="0" max="1" value="${sc.C}" onchange="updateSc(${sc.idx},'C',this.value)" style="width:62px"/></label>
+        <label>Penalties: <input type="number" step="0.02" min="0" max="1" value="${sc.pen}" onchange="updateSc(${sc.idx},'pen',this.value)" style="width:62px"/></label>
+      </div>
+      <textarea rows="2" onchange="CHRONO_STATE.scenarios[${sc.idx}].notes=this.value">${sc.notes}</textarea>
+    </div>
+  `).join('');
+}
+
+window.updateSc = function(idx, key, val) {
+  CHRONO_STATE.scenarios[idx][key] = Math.max(0, Math.min(1, parseFloat(val) || 0));
+  renderAdjudicator();
+};
 
 async function copyChronovisorPayload() {
   const btn = document.getElementById('payload_btn');
   const item = CHRONO_STATE.selected;
-  if (!item) return;
+  const target = document.getElementById('target_lock')?.value || 'Target';
+  const env = document.getElementById('env_lock')?.value || 'Envelope';
+  const scored = CHRONO_STATE.scenarios.map(s => ({ ...s, S: computeScenarioScore(s) })).sort((a, b) => b.S - a.S);
+  const margin = scored.length > 1 ? scored.at(0).S - scored.at(1).S : 1;
+  const ucmsFilled = UCMS_25_LAYERS.filter(l => (CHRONO_STATE.ucmsNotes[l.id] || '').trim()).map(l => `- **${l.name} [${l.tier.toUpperCase()}]:** ${CHRONO_STATE.ucmsNotes[l.id]}`);
 
-  const tokens = extractForensicTokens(item.text);
   const raw = [
-    `# CHRONOVISOR DETERMINISTIC WITNESS PAYLOAD`,
-    `- **Anchor File:** \`hoshi-engine/canon/${item.file}\``,
-    `- **Witness Title:** ${item.title}`,
-    `- **Record Type:** ${item.type} | **Evidence Tier:** \`TIER ${item.tier}\``,
-    `- **Extracted Shelfmarks & Script Tokens:** ${tokens.length ? tokens.join(', ') : 'None'}`,
-    `- **Source SHA-256 Digest:** \`${item.sha}\``,
-    ``,
-    `## VERIFIED PRIMARY EXCERPT`,
-    item.text.slice(0, 3200)
-  ].join('\n');
+    `# CHRONOVISOR v2.0 CANONICAL RECONSTRUCTION PAYLOAD`,
+    `- **A. Target:** ${target}`,
+    `- **B. Temporal & Geospatial Envelope:** ${env}`,
+    `- **C. Active 15-Lens Stack:** ${[...CHRONO_STATE.activeLenses].join(', ')}`,
+    `- **D. Primary Vault Witness:** ${item ? `${item.title} (\`${item.file}\` | TIER ${item.tier} | SHA256: \`${item.sha.slice(0, 16)}...\`)` : 'None selected'}`,
+    `- **E. Candidate Scenarios & Coherence Score (S):**\n${scored.map(s => `  - ${s.name}: **S = ${s.S.toFixed(3)}** (${s.notes})`).join('\n')}`,
+    `- **F/G. Adjudication Verdict:** ${margin < 0.08 ? `UNDERDETERMINED (Margin ${margin.toFixed(3)} < 0.080)` : `Leading Fit: ${scored.at(0).name} (S = ${scored.at(0).S.toFixed(3)})`}`,
+    ucmsFilled.length ? `\n## POPULATED UCMS CONSTRAINT LAYERS\n${ucmsFilled.join('\n')}` : '',
+    item ? `\n## VERIFIED WITNESS EXCERPT\n${item.text.slice(0, 2200)}` : ''
+  ].filter(Boolean).join('\n');
 
-  const payload = `${raw}\n\n---\n*Ready for Lumen 1. Detective (Anti-Pareidolia Audit) or Stack: Primary Forensics.*`;
+  const sha = await computeDigest(raw);
+  const payload = `${raw}\n\n---\n**SHA-256 Provenance Digest:** \`${sha}\`\n*Ready for Lumen 1. Detective (Anti-Pareidolia Audit) or Stack: Primary Forensics.*`;
   await navigator.clipboard.writeText(payload);
   btn.textContent = 'Copied SHA-256 Payload!';
   setTimeout(() => { btn.textContent = 'Copy Lumen Audit Payload'; }, 2200);
 }
 
-window.addEventListener('DOMContentLoaded', () => syncHoshiVault(false));
+window.addEventListener('DOMContentLoaded', () => {
+  renderLensesAndUcms('ALL');
+  renderAdjudicator();
+  syncHoshiVault(false);
+});
