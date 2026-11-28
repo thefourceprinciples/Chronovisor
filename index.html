@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronovisor | Witness Stratigraphy &amp; Lexical Forensics Kernel</title>
+  <title>Chronovisor v2.0 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
   <style>
     :root {
       --bg: #07100c; --panel: #0d1b15; --border: rgba(245, 158, 11, 0.36);
@@ -21,21 +21,30 @@
     header h1 span { color: var(--accent); }
     header p { font-size: 0.78rem; color: #94a3b8; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, input, select {
+    button, input, select, textarea {
       background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
       padding: 6px 11px; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem;
     }
     button { cursor: pointer; }
     button:hover, button.primary { background: var(--accent); color: #07100c; font-weight: 700; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 8px 13px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; font-family: var(--mono); font-size: 0.78rem; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #07100c; font-weight: 700; }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
     .control-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
-    .control-bar label { display: block; font-size: 0.7rem; font-family: var(--mono); color: var(--accent); margin-bottom: 4px; }
+    .control-bar label, .field-lbl { display: block; font-size: 0.7rem; font-family: var(--mono); color: var(--accent); margin-bottom: 4px; }
     .control-bar input, .control-bar select { width: 100%; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
@@ -43,7 +52,7 @@
     .card h2 {
       font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase;
       letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding-bottom: 6px;
-      display: flex; justify-content: space-between;
+      display: flex; justify-content: space-between; align-items: center;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
@@ -59,23 +68,32 @@
       padding: 12px; font-family: var(--mono); font-size: 0.78rem; max-height: 290px;
       overflow-y: auto; white-space: pre-wrap; line-height: 1.55;
     }
-    .token-pill {
-      display: inline-block; margin: 3px 4px 3px 0; padding: 3px 7px; border-radius: 5px;
-      background: rgba(245,158,11,0.15); border: 1px solid var(--border); font-family: var(--mono); font-size: 0.75rem;
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 4px 8px; border-radius: 6px; background: rgba(245,158,11,0.12);
+      border: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; cursor: pointer;
     }
-    svg { width: 100%; height: auto; background: rgba(0,0,0,0.35); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .pill.on { background: var(--accent); color: #07100c; font-weight: 700; }
+    .ucms-row {
+      display: grid; grid-template-columns: 210px 1fr; gap: 8px; align-items: center;
+      padding: 6px 8px; background: rgba(0,0,0,0.28); border-radius: 6px; border-left: 3px solid var(--accent);
+    }
+    .ucms-row.hard { border-left-color: var(--emerald); }
+    .ucms-row.strong { border-left-color: var(--sky); }
+    .ucms-row.soft { border-left-color: var(--accent); }
+    canvas, svg { width: 100%; height: auto; background: rgba(0,0,0,0.38); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
     @media print {
       body { background: #fff; color: #000; }
       header, .card, .control-bar { background: #fff; border-color: #ccc; }
-      .actions { display: none; }
+      .actions, .tabs { display: none; }
     }
   </style>
 </head>
 <body>
 <header>
   <div>
-    <h1><span>CHRONOVISOR</span> // Witness Stratigraphy &amp; Lexical Forensics Kernel</h1>
-    <p>Deterministic Primary-Source Timeline, Original-Script Token Extractor &amp; Hoshi Vault Explorer</p>
+    <h1><span>CHRONOVISOR v2.0</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
+    <p>Reality Consistency Engine: UCMS State Space + 15 Lenses + Coherence Scoring (S) + Underdetermination Gate</p>
   </div>
   <div class="actions">
     <button onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
@@ -87,52 +105,130 @@
 <div class="container">
   <div class="control-bar">
     <div>
-      <label>Search Witness / Corpus / Shelfmark</label>
-      <input type="text" id="search_input" placeholder="e.g., Gospel of Mary, BG 8502, Oxyrhynchus..." oninput="filterWitnesses()" />
+      <label>Target Object (Person / Event / Site / Text / Claim)</label>
+      <input type="text" id="target_lock" value="Gospel of Mary (BG 8502,1 / P.Oxy. 3525 / P.Ryl. 463)" />
     </div>
     <div>
-      <label>Evidence Tier Filter</label>
-      <select id="tier_filter" onchange="filterWitnesses()">
-        <option value="ALL">All Evidence Tiers (A, B, Q)</option>
-        <option value="A">Tier A — Primary Physical / Critical Witness</option>
-        <option value="B">Tier B — Secondary / Patristic Attestation</option>
-        <option value="Q">Tier Q — Lacuna / Underdetermined Gap</option>
-      </select>
+      <label>Temporal &amp; Geospatial Envelope</label>
+      <input type="text" id="env_lock" value="2nd–5th C. CE | Oxyrhynchus / Akhmim Nile Corridor" />
     </div>
     <div>
-      <label>Vault Sync Status</label>
+      <label>Search Vault / Shelfmarks</label>
+      <input type="text" id="search_input" placeholder="Filter Hoshi canon..." oninput="filterWitnesses()" />
+    </div>
+    <div>
+      <label>Vault &amp; Adjudication Status</label>
       <input type="text" id="vault_status" value="Initializing..." readonly />
     </div>
   </div>
 
-  <div class="card">
-    <h2><span>1. Witness Stratigraphy &amp; Chronological Corridor (SVG Timeline)</span><span id="timeline_label">ANTI-PAREIDOLIA GATE ACTIVE</span></h2>
-    <svg id="stratigraphy_svg" viewBox="0 0 900 150" aria-label="Witness Stratigraphy Timeline"></svg>
+  <div class="tabs">
+    <div class="tab active" onclick="switchChronoTab('vault', this)">1. Vault &amp; Stratigraphy</div>
+    <div class="tab" onclick="switchChronoTab('ucms', this)">2. UCMS 25-Layer &amp; 15-Lens Matrix</div>
+    <div class="tab" onclick="switchChronoTab('adjudicator', this)">3. Scenario &amp; S-Score Adjudicator</div>
+    <div class="tab" onclick="switchChronoTab('palimpsest', this)">4. Palimpsest-Lens (Ink Forensics)</div>
+    <div class="tab" onclick="switchChronoTab('overlay', this)">5. Strata-Overlay &amp; Collation</div>
   </div>
 
-  <div class="grid-2">
+  <!-- TAB 1: VAULT & STRATIGRAPHY -->
+  <div id="tab-vault" class="tab-pane active">
     <div class="card">
-      <h2><span>2. Indexed Hoshi Canon &amp; Vault Anchors</span><span id="anchor_count">0 Anchors</span></h2>
-      <div style="overflow-x:auto; max-height: 360px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Tier</th><th>Record Type</th><th>Witness / Anchor Title</th><th>SHA-256</th>
-            </tr>
-          </thead>
-          <tbody id="anchors_tbody"></tbody>
-        </table>
+      <h2><span>Chronological &amp; Epistemic Stratigraphy Timeline (Modules 1–4)</span><span>HARD CONSTRAINTS GOVERN</span></h2>
+      <svg id="stratigraphy_svg" viewBox="0 0 900 140"></svg>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>Indexed Hoshi Canon Anchors</span><span id="anchor_count">0 Anchors</span></h2>
+        <div style="overflow-x:auto; max-height:340px;">
+          <table>
+            <thead><tr><th>Tier</th><th>Type</th><th>Witness / Anchor</th><th>SHA-256</th></tr></thead>
+            <tbody id="anchors_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span>Primary Witness &amp; Script Token Extractor</span><span id="selected_tier_tag">SELECT ANCHOR</span></h2>
+        <div class="pill-wrap" id="token_strip"></div>
+        <div class="reader-box" id="witness_reader">Select an anchor on the left to inspect its verified primary text and extracted tokens.</div>
       </div>
     </div>
-
+  </div>
+  <!-- TAB 2: UCMS 25-LAYER & 15-LENS MATRIX -->
+  <div id="tab-ucms" class="tab-pane">
     <div class="card">
-      <h2><span>3. Witness Text, Shelfmarks &amp; Original-Script Tokens</span><span id="selected_tier_tag">SELECT ANCHOR</span></h2>
-      <div id="token_strip"></div>
-      <div class="reader-box" id="witness_reader">Select any Hoshi canon anchor on the left to inspect its verified primary text, shelfmarks, and extracted original-script signatures.</div>
+      <h2><span>15 Analytical Lenses (Click to Toggle Active Sweep Stack)</span><span id="lens_count">6 Active</span></h2>
+      <div class="pill-wrap" id="lens_pills"></div>
+    </div>
+    <div class="card">
+      <h2><span>UCMS 25-Layer World-Model Substrate (Constraint Hierarchy Enforced)</span><span>TIER 1 HARD &gt; TIER 2 STRONG &gt; TIER 3 SOFT</span></h2>
+      <div style="display:flex; gap:8px; margin-bottom:6px;">
+        <button onclick="filterUcmsTier('ALL')">All 25 Layers</button>
+        <button onclick="filterUcmsTier('hard')">Tier 1: Hard Constraints</button>
+        <button onclick="filterUcmsTier('strong')">Tier 2: Strong Constraints</button>
+        <button onclick="filterUcmsTier('soft')">Tier 3: Soft / Symbolic Layers</button>
+      </div>
+      <div id="ucms_layers_root" style="display:flex; flex-direction:column; gap:6px; max-height:460px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SCENARIO & S-SCORE ADJUDICATOR -->
+  <div id="tab-adjudicator" class="tab-pane">
+    <div class="card">
+      <h2><span>Module 10–12: Multi-Candidate Reconstruction &amp; Coherence Adjudicator</span><span id="adjudication_verdict">COMPUTING...</span></h2>
+      <p style="font-size:0.78rem; color:#94a3b8; font-family:var(--mono);">
+        S = 0.22G + 0.18L + 0.18A + 0.16T + 0.08M + 0.10P + 0.08C &minus; Penalties (Anachronism, Overfitting, Speculation Inflation). Margin &lt; 0.08 triggers <strong>UNDERDETERMINED</strong>.
+      </p>
+      <div class="grid-3" id="scenarios_grid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PALIMPSEST-LENS (CANVAS INK FORENSICS) -->
+  <div id="tab-palimpsest" class="tab-pane">
+    <div class="card">
+      <h2><span>Palimpsest-Lens // Client-Side Manuscript &amp; Plate Pixel Forensics</span><span>ZERO SERVER UPLOAD</span></h2>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <input type="file" id="palimpsest_file" accept="image/*" onchange="loadPalimpsestImage(event)" />
+        <button onclick="applyPalimpsestFilter('original')">Original</button>
+        <button onclick="applyPalimpsestFilter('invert')">Invert Luminance</button>
+        <button onclick="applyPalimpsestFilter('red')">Red Channel (Iron-Gall)</button>
+        <button onclick="applyPalimpsestFilter('blue')">Blue Channel (Faded Ink)</button>
+        <button onclick="applyPalimpsestFilter('contrast')">High-Contrast Threshold</button>
+        <button onclick="applyPalimpsestFilter('sobel')">Edge / Relief Scan</button>
+        <button class="primary" onclick="exportPalimpsestPng()">Export Forensic PNG</button>
+      </div>
+      <canvas id="palimpsest_canvas" width="900" height="420"></canvas>
+    </div>
+  </div>
+
+  <!-- TAB 5: STRATA-OVERLAY & WITNESS COLLATION -->
+  <div id="tab-overlay" class="tab-pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>Strata-Overlay // Historical Plat &amp; Survey Map Comparator</span><span>BLEND / WIPE</span></h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label class="field-lbl">Base Modern Map: <input type="file" accept="image/*" onchange="loadOverlayImg(event, 'base')" /></label>
+          <label class="field-lbl">Historical Overlay: <input type="file" accept="image/*" onchange="loadOverlayImg(event, 'top')" /></label>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; font-family:var(--mono); font-size:0.75rem;">
+          <span>Opacity: <input type="range" id="overlay_alpha" min="0" max="100" value="55" oninput="renderStrataOverlay()" /></span>
+          <span>Wipe %: <input type="range" id="overlay_wipe" min="0" max="100" value="100" oninput="renderStrataOverlay()" /></span>
+        </div>
+        <canvas id="overlay_canvas" width="600" height="340"></canvas>
+      </div>
+
+      <div class="card">
+        <h2><span>Witness Collation // Parallel Textual Diff Engine</span><span id="collation_score">0% Agreement</span></h2>
+        <label class="field-lbl">Witness A (e.g., BG 8502,1 Coptic / Primary Edition)</label>
+        <textarea id="wit_a" rows="4" placeholder="Paste Witness A passage..." oninput="runWitnessCollation()"></textarea>
+        <label class="field-lbl">Witness B (e.g., P.Oxy. 3525 / P.Ryl. 463 Greek / Rival Witness)</label>
+        <textarea id="wit_b" rows="4" placeholder="Paste Witness B passage..." oninput="runWitnessCollation()"></textarea>
+        <div class="reader-box" id="collation_out" style="max-height:140px;">Paste two parallel passages above to compute lexical overlap and variant tokens.</div>
+      </div>
     </div>
   </div>
 </div>
 
 <script src="app.js"></script>
+<script src="lenses.js"></script>
 </body>
 </html>
