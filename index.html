@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronovisor v2.0 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
+  <title>Chronovisor v2.1 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
   <style>
     :root {
       --bg: #07100c; --panel: #0d1b15; --border: rgba(245, 158, 11, 0.36);
@@ -25,6 +25,7 @@
       background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
       padding: 6px 11px; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem;
     }
+    select option { background: #0d1b15; color: #e6f2ec; }
     button { cursor: pointer; }
     button:hover, button.primary { background: var(--accent); color: #07100c; font-weight: 700; }
     .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
@@ -75,7 +76,7 @@
     }
     .pill.on { background: var(--accent); color: #07100c; font-weight: 700; }
     .ucms-row {
-      display: grid; grid-template-columns: 210px 1fr; gap: 8px; align-items: center;
+      display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: center;
       padding: 6px 8px; background: rgba(0,0,0,0.28); border-radius: 6px; border-left: 3px solid var(--accent);
     }
     .ucms-row.hard { border-left-color: var(--emerald); }
@@ -92,12 +93,15 @@
 <body>
 <header>
   <div>
-    <h1><span>CHRONOVISOR v2.0</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
-    <p>Reality Consistency Engine: UCMS State Space + 15 Lenses + Coherence Scoring (S) + Underdetermination Gate</p>
+    <h1><span>CHRONOVISOR v2.1</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
+    <p>Standalone Reality Consistency Engine: UCMS State Space + 15 Lenses + Sweep Levels 1–7 + Underdetermination Gate</p>
   </div>
   <div class="actions">
     <button onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
-    <button onclick="window.print()">Print / Save PDF Report</button>
+    <button onclick="exportCaseJson()">Save Case (.json)</button>
+    <button onclick="document.getElementById('case_file_in').click()">Load Case</button>
+    <input type="file" id="case_file_in" accept=".json" style="display:none" onchange="importCaseJson(event)" />
+    <button onclick="window.print()">Print / Save PDF</button>
     <button class="primary" id="payload_btn" onclick="copyChronovisorPayload()">Copy Lumen Audit Payload</button>
   </div>
 </header>
@@ -109,23 +113,32 @@
       <input type="text" id="target_lock" value="Gospel of Mary (BG 8502,1 / P.Oxy. 3525 / P.Ryl. 463)" />
     </div>
     <div>
-      <label>Temporal &amp; Geospatial Envelope</label>
+      <label>Temporal &amp; Geospatial Envelope / Node(t)</label>
       <input type="text" id="env_lock" value="2nd–5th C. CE | Oxyrhynchus / Akhmim Nile Corridor" />
     </div>
     <div>
-      <label>Search Vault / Shelfmarks</label>
-      <input type="text" id="search_input" placeholder="Filter Hoshi canon..." oninput="filterWitnesses()" />
+      <label>Advanced Sweep Protocol (vNext)</label>
+      <select id="sweep_level">
+        <option value="Level 1 — Standard Sweep">Level 1 — Standard Sweep</option>
+        <option value="Level 2 — Constraint-Locked Sweep">Level 2 — Constraint-Locked Sweep</option>
+        <option value="Level 3 — Multi-Track Parallel Sweep" selected>Level 3 — Multi-Track Parallel Sweep</option>
+        <option value="Level 4 — Speculation Node Isolation">Level 4 — Speculation Node Isolation</option>
+        <option value="Level 5 — Astronomical Verification Sweep">Level 5 — Astronomical Verification Sweep</option>
+        <option value="Level 6 — Deep Continuity Spine (Node(t))">Level 6 — Deep Continuity Spine (Node(t))</option>
+        <option value="Level 7 — Adversarial Stress-Test & CSI">Level 7 — Adversarial Stress-Test &amp; CSI</option>
+      </select>
     </div>
     <div>
-      <label>Vault &amp; Adjudication Status</label>
-      <input type="text" id="vault_status" value="Initializing..." readonly />
+      <label>Search Vault &amp; Sync Status</label>
+      <input type="text" id="search_input" placeholder="Search canon..." oninput="filterWitnesses()" />
+      <input type="text" id="vault_status" value="Initializing..." readonly style="margin-top:4px; font-size:0.7rem;" />
     </div>
   </div>
 
   <div class="tabs">
     <div class="tab active" onclick="switchChronoTab('vault', this)">1. Vault &amp; Stratigraphy</div>
     <div class="tab" onclick="switchChronoTab('ucms', this)">2. UCMS 25-Layer &amp; 15-Lens Matrix</div>
-    <div class="tab" onclick="switchChronoTab('adjudicator', this)">3. Scenario &amp; S-Score Adjudicator</div>
+    <div class="tab" onclick="switchChronoTab('adjudicator', this)">3. Scenario, S-Score &amp; CSI</div>
     <div class="tab" onclick="switchChronoTab('palimpsest', this)">4. Palimpsest-Lens (Ink Forensics)</div>
     <div class="tab" onclick="switchChronoTab('overlay', this)">5. Strata-Overlay &amp; Collation</div>
   </div>
@@ -161,7 +174,7 @@
     </div>
     <div class="card">
       <h2><span>UCMS 25-Layer World-Model Substrate (Constraint Hierarchy Enforced)</span><span>TIER 1 HARD &gt; TIER 2 STRONG &gt; TIER 3 SOFT</span></h2>
-      <div style="display:flex; gap:8px; margin-bottom:6px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
         <button onclick="filterUcmsTier('ALL')">All 25 Layers</button>
         <button onclick="filterUcmsTier('hard')">Tier 1: Hard Constraints</button>
         <button onclick="filterUcmsTier('strong')">Tier 2: Strong Constraints</button>
@@ -171,14 +184,24 @@
     </div>
   </div>
 
-  <!-- TAB 3: SCENARIO & S-SCORE ADJUDICATOR -->
+  <!-- TAB 3: SCENARIO, S-SCORE & CSI ADJUDICATOR -->
   <div id="tab-adjudicator" class="tab-pane">
     <div class="card">
-      <h2><span>Module 10–12: Multi-Candidate Reconstruction &amp; Coherence Adjudicator</span><span id="adjudication_verdict">COMPUTING...</span></h2>
+      <h2><span>Module 10–12: Multi-Candidate Reconstruction, S-Score &amp; CSI Adjudicator</span><span id="adjudication_verdict">COMPUTING...</span></h2>
       <p style="font-size:0.78rem; color:#94a3b8; font-family:var(--mono);">
-        S = 0.22G + 0.18L + 0.18A + 0.16T + 0.08M + 0.10P + 0.08C &minus; Penalties (Anachronism, Overfitting, Speculation Inflation). Margin &lt; 0.08 triggers <strong>UNDERDETERMINED</strong>.
+        S = 0.22G + 0.18L + 0.18A + 0.16T + 0.08M + 0.10P + 0.08C &minus; Penalties. Margin &lt; 0.08 triggers <strong>UNDERDETERMINED</strong>.
       </p>
       <div class="grid-3" id="scenarios_grid"></div>
+      <div class="grid-2" style="margin-top:6px;">
+        <div>
+          <label class="field-lbl">Predictive Layer (Forward Constraint: What Undiscovered Evidence Must Exist Next?)</label>
+          <input type="text" id="predictive_next" placeholder="e.g., 2nd-century Greek witness from Oxyrhynchus or pre-Nicene patristic citation..." style="width:100%;" />
+        </div>
+        <div>
+          <label class="field-lbl">Observer &amp; Distortion Audit (Who Made Official Claim, When &amp; With What Incentives?)</label>
+          <input type="text" id="observer_audit" placeholder="e.g., 4th-c. imperial canon consolidation filtering earlier diversity..." style="width:100%;" />
+        </div>
+      </div>
     </div>
   </div>
 
