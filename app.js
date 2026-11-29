@@ -188,6 +188,7 @@ window.toggleLens = function(name) {
 };
 
 window.filterUcmsTier = function(t) { renderLensesAndUcms(t); };
+
 function computeScenarioScore(sc) {
   const raw = 0.22 * sc.G + 0.18 * sc.L + 0.18 * sc.A + 0.16 * sc.T + 0.08 * sc.M + 0.10 * sc.P + 0.08 * sc.C - sc.pen;
   return Math.max(0, Math.min(1, raw));
@@ -222,10 +223,98 @@ window.updateSc = function(idx, key, val) {
   CHRONO_STATE.scenarios[idx][key] = Math.max(0, Math.min(1, parseFloat(val) || 0));
   renderAdjudicator();
 };
+window.runChronoAutoSweep = async function() {
+  const btn = document.getElementById('autosweep_btn');
+  const statusEl = document.getElementById('vault_status');
+  const target = (document.getElementById('target_lock')?.value || '').trim();
+  const sweep = document.getElementById('sweep_level')?.value || 'Level 3 — Multi-Track Parallel Sweep';
+  if (!target) return;
+
+  if (btn) btn.textContent = 'Sweeping...';
+  statusEl.value = `Auto-sweeping "${target.slice(0, 28)}"...`;
+
+  let wikiBaseline = '';
+  try {
+    const q = encodeURIComponent(target.split('(').at(0).trim());
+    const sRes = await fetch(`https://wikipedia.org{q}&format=json&origin=*`);
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      const topTitle = sData?.query?.search?.at(0)?.title;
+      if (topTitle) {
+        const sumRes = await fetch(`https://wikipedia.org{encodeURIComponent(topTitle)}`);
+        if (sumRes.ok) {
+          const sum = await sumRes.json();
+          wikiBaseline = sum.extract || '';
+        }
+      }
+    }
+  } catch (_) {}
+
+  const sysPrompt = `You are the Chronovisor v2.2 Deterministic JSON Populator. Given a target and verified baseline text, return ONLY valid raw JSON (no markdown fences) matching this exact schema:
+{
+  "envelope": "Date band | Geographic coordinates & region",
+  "lenses": ["exact names from: Geospatial Lens, Paleoclimate Lens, Archaeological Lens, Material/Technological Lens, Linguistic Micro-Chronology Lens, Textual/Redaction Lens, Onomastic Lens, Ritual/Religious Lens, Trade/Transmission Lens, Governance/Legitimacy Lens, Demographic/Migration Lens, Mythic-Continuity Lens, Distortion Lens, Astronomical Verification Lens, Speculation Sweep Lens"],
+  "ucms": { "1": "geo note", "2": "climate note", "3": "archaeology note", "4": "material note", "5": "linguistic note", "6": "textual note", "12": "erasure/distortion note", "14": "speculation gate [UNDERDETERMINED]", "15": "genetics note", "16": "isotopes note" },
+  "scenarios": [
+    { "name": "Scenario A: Primary Constraint Fit", "G": 0.88, "L": 0.85, "A": 0.86, "T": 0.82, "M": 0.78, "P": 0.84, "C": 0.86, "pen": 0.04, "notes": "1-sentence rationale" },
+    { "name": "Scenario B: Alternative Synthesis", "G": 0.85, "L": 0.80, "A": 0.82, "T": 0.84, "M": 0.82, "P": 0.80, "C": 0.81, "pen": 0.06, "notes": "1-sentence rationale" },
+    { "name": "Scenario C: Late / Sensationalist Overlay", "G": 0.65, "L": 0.55, "A": 0.60, "T": 0.68, "M": 0.75, "P": 0.62, "C": 0.58, "pen": 0.20, "notes": "1-sentence rationale" }
+  ],
+  "predictiveNext": "What undiscovered physical or textual evidence would resolve remaining uncertainty",
+  "observerAudit": "Who shaped the modern or ancient narrative and with what incentives"
+}
+Enforce Tier-1 Hard Constraints > Tier-3 Soft Layers. Mark unverified gaps [UNDERDETERMINED].`;
+
+  const userPrompt = `TARGET: ${target}\nPROTOCOL: ${sweep}\nVERIFIED BASELINE:\n${wikiBaseline || 'No summary returned; enforce strict [UNDERDETERMINED] tags for unattested details.'}`;
+
+  try {
+    const apiKey = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').replace(/['"\s]/g, '');
+    let rawReply = '';
+
+    if (apiKey.startsWith('gsk_')) {
+      const r = await fetch('https://groq.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.2, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
+      });
+      const d = await r.json();
+      rawReply = d?.choices?.at(0)?.message?.content || '';
+    } else {
+      const r = await fetch('https://pollinations.ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', seed: 42, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
+      });
+      rawReply = await r.text();
+    }
+
+    const jsonMatch = rawReply.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('Non-JSON response');
+    const parsed = JSON.parse(jsonMatch.at(0));
+
+    if (parsed.envelope) document.getElementById('env_lock').value = parsed.envelope;
+    if (Array.isArray(parsed.lenses)) CHRONO_STATE.activeLenses = new Set(parsed.lenses.filter(l => LENSES_15.includes(l)));
+    if (parsed.ucms && typeof parsed.ucms === 'object') {
+      CHRONO_STATE.ucmsNotes = {};
+      for (const [k, v] of Object.entries(parsed.ucms)) CHRONO_STATE.ucmsNotes[Number(k)] = String(v);
+    }
+    if (Array.isArray(parsed.scenarios) && parsed.scenarios.length) CHRONO_STATE.scenarios = parsed.scenarios;
+    if (parsed.predictiveNext) document.getElementById('predictive_next').value = parsed.predictiveNext;
+    if (parsed.observerAudit) document.getElementById('observer_audit').value = parsed.observerAudit;
+
+    renderLensesAndUcms('ALL');
+    renderAdjudicator();
+    statusEl.value = `AUTO-SWEPT: ${Object.keys(CHRONO_STATE.ucmsNotes).length} UCMS Layers Populated`;
+  } catch (err) {
+    statusEl.value = `Sweep notice: ${err.message}`;
+  } finally {
+    if (btn) btn.textContent = 'Run Auto-Sweep';
+  }
+};
 
 window.exportCaseJson = function() {
   const caseData = {
-    version: 'Chronovisor-v2.1',
+    version: 'Chronovisor-v2.2',
     savedAt: new Date().toISOString(),
     target: document.getElementById('target_lock')?.value || '',
     envelope: document.getElementById('env_lock')?.value || '',
@@ -279,7 +368,7 @@ async function copyChronovisorPayload() {
   const ucmsFilled = UCMS_25_LAYERS.filter(l => (CHRONO_STATE.ucmsNotes[l.id] || '').trim()).map(l => `- **${l.name} [${l.tier.toUpperCase()}]:** ${CHRONO_STATE.ucmsNotes[l.id]}`);
 
   const raw = [
-    `# CHRONOVISOR v2.1 CANONICAL RECONSTRUCTION PAYLOAD`,
+    `# CHRONOVISOR v2.2 CANONICAL RECONSTRUCTION PAYLOAD`,
     `- **A. Target:** ${target}`,
     `- **B. Temporal & Geospatial Envelope / Node(t):** ${env}`,
     `- **Sweep Protocol:** ${sweep}`,
