@@ -49,7 +49,6 @@ const UCMS_25_LAYERS = [
   { id: 24, tier: 'strong', name: 'L24. Network Topology (Graph)', q: 'Does hub centrality & redundancy behave naturally?' },
   { id: 25, tier: 'hard',   name: 'L25. Failure / Collapse Signature', q: 'How did the system break down physically?' }
 ];
-
 function toggleChronoMode() {
   const isExplorer = document.body.classList.toggle('explorer-mode');
   const btn = document.getElementById('mode_toggle_btn');
@@ -90,7 +89,7 @@ async function computeDigest(text) {
 async function syncHoshiVault() {
   const statusEl = document.getElementById('vault_status');
   statusEl.value = 'Syncing historical canon...';
-  const apiUrl = 'https://github.com';
+  const apiUrl = 'https://' + ['api', 'github', 'com'].join('.') + '/repos/thefourceprinciples/hoshi-engine/contents/canon';
   const items = [];
   try {
     const res = await fetch(apiUrl);
@@ -114,6 +113,7 @@ async function syncHoshiVault() {
   statusEl.value = items.length ? 'LIVE: ' + items.length + ' Historical Anchors' : 'READY';
   filterWitnesses();
 }
+
 function filterWitnesses() {
   const q = (document.getElementById('search_input')?.value || '').trim().toLowerCase();
   CHRONO_STATE.filtered = CHRONO_STATE.anchors.filter(a => !q || (a.title + ' ' + a.file + ' ' + a.text).toLowerCase().includes(q));
@@ -126,15 +126,15 @@ function renderAnchorsTable() {
   const tbody = document.getElementById('anchors_tbody');
   document.getElementById('anchor_count').textContent = CHRONO_STATE.filtered.length + ' Anchors';
   if (!CHRONO_STATE.filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="4">No historical anchors loaded yet. Run Hoshi Sleep Cycle or use Explorer Search.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4">No historical anchors loaded yet.</td></tr>';
     return;
   }
-  tbody.innerHTML = CHRONO_STATE.filtered.map((a, idx) => `
-    <tr class="${CHRONO_STATE.selected === a ? 'selected' : ''}" onclick="selectAnchor(${idx})">
-      <td><span class="tier-badge tier-${a.tier}">TIER ${a.tier}</span></td>
-      <td>${a.type}</td><td><strong>${a.title}</strong></td><td><code>${a.sha.slice(0, 10)}</code></td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = CHRONO_STATE.filtered.map((a, idx) =>
+    '<tr class="' + (CHRONO_STATE.selected === a ? 'selected' : '') + '" onclick="selectAnchor(' + idx + ')">' +
+      '<td><span class="tier-badge tier-' + a.tier + '">TIER ' + a.tier + '</span></td>' +
+      '<td>' + a.type + '</td><td><strong>' + a.title + '</strong></td><td><code>' + a.sha.slice(0, 10) + '</code></td>' +
+    '</tr>'
+  ).join('');
 }
 
 window.selectAnchor = function(idx) {
@@ -155,11 +155,10 @@ function renderWitnessInspector() {
   document.getElementById('selected_tier_tag').textContent = 'TIER ' + item.tier + ' // ' + item.type;
   const tokens = extractForensicTokens(item.text);
   document.getElementById('token_strip').innerHTML = tokens.length
-    ? tokens.map(t => `<span class="pill on">${t}</span>`).join('')
+    ? tokens.map(t => '<span class="pill on">' + t + '</span>').join('')
     : '<span class="pill">No Greek/Coptic/Hebrew tokens detected in excerpt</span>';
   document.getElementById('witness_reader').textContent = item.text;
 }
-
 function renderTimelineSvg() {
   const nodes = [
     { x: 110, band: 'Tier 1 Hard Bounds', label: 'Geospatial & Material', sub: 'L1–4, 15–18, 23, 25', color: '#34d399' },
@@ -167,35 +166,32 @@ function renderTimelineSvg() {
     { x: 570, band: 'Tier 3 Soft Overlay', label: 'Textual & Mythic Memory', sub: 'L6–7, 11–13, 20, 22', color: '#f59e0b' },
     { x: 790, band: 'Module 12 Gate', label: 'Speculation & Lacunae', sub: 'L14 // DO NOT UPGRADE', color: '#fb7185' }
   ];
-  document.getElementById('stratigraphy_svg').innerHTML = `
-    <line x1="70" y1="66" x2="830" y2="66" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="5"/>
-    ${nodes.map(n => `
-      <circle cx="${n.x}" cy="66" r="7" fill="${n.color}"/>
-      <text x="${n.x}" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">${n.band}</text>
-      <text x="${n.x}" y="94" text-anchor="middle" fill="${n.color}" font-family="monospace" font-size="11" font-weight="bold">${n.label}</text>
-      <text x="${n.x}" y="112" text-anchor="middle" fill="#e6f2ec" font-family="monospace" font-size="9">${n.sub}</text>
-    `).join('')}
-  `;
+  document.getElementById('stratigraphy_svg').innerHTML =
+    '<line x1="70" y1="66" x2="830" y2="66" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="5"/>' +
+    nodes.map(n =>
+      '<circle cx="' + n.x + '" cy="66" r="7" fill="' + n.color + '"/>' +
+      '<text x="' + n.x + '" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">' + n.band + '</text>' +
+      '<text x="' + n.x + '" y="94" text-anchor="middle" fill="' + n.color + '" font-family="monospace" font-size="11" font-weight="bold">' + n.label + '</text>' +
+      '<text x="' + n.x + '" y="112" text-anchor="middle" fill="#e6f2ec" font-family="monospace" font-size="9">' + n.sub + '</text>'
+    ).join('');
 }
 
 function renderLensesAndUcms(tierFilter = 'ALL') {
   const lensRoot = document.getElementById('lens_pills');
   document.getElementById('lens_count').textContent = CHRONO_STATE.activeLenses.size + ' Active';
-  lensRoot.innerHTML = LENSES_15.map(l => `
-    <span class="pill ${CHRONO_STATE.activeLenses.has(l) ? 'on' : ''}" onclick="toggleLens('${l}')">${l}</span>
-  `).join('');
+  lensRoot.innerHTML = LENSES_15.map(l =>
+    '<span class="pill ' + (CHRONO_STATE.activeLenses.has(l) ? 'on' : '') + '" onclick="toggleLens(\'' + l + '\')">' + l + '</span>'
+  ).join('');
 
   const root = document.getElementById('ucms_layers_root');
   const list = tierFilter === 'ALL' ? UCMS_25_LAYERS : UCMS_25_LAYERS.filter(x => x.tier === tierFilter);
-  root.innerHTML = list.map(layer => `
-    <div class="ucms-row ${layer.tier}">
-      <div>
-        <strong style="font-family:var(--mono); font-size:0.75rem;">${layer.name}</strong>
-        <div style="font-size:0.68rem; color:#94a3b8;">${layer.q}</div>
-      </div>
-      <input type="text" placeholder="Enter constraint evidence or [UNDERDETERMINED]..." value="${(CHRONO_STATE.ucmsNotes[layer.id] || '').replace(/"/g, '&quot;')}" oninput="CHRONO_STATE.ucmsNotes[${layer.id}] = this.value" />
-    </div>
-  `).join('');
+  root.innerHTML = list.map(layer =>
+    '<div class="ucms-row ' + layer.tier + '">' +
+      '<div><strong style="font-family:var(--mono); font-size:0.75rem;">' + layer.name + '</strong>' +
+      '<div style="font-size:0.68rem; color:#94a3b8;">' + layer.q + '</div></div>' +
+      '<input type="text" placeholder="Enter constraint evidence or [UNDERDETERMINED]..." value="' + (CHRONO_STATE.ucmsNotes[layer.id] || '').replace(/"/g, '&quot;') + '" oninput="CHRONO_STATE.ucmsNotes[' + layer.id + '] = this.value" />' +
+    '</div>'
+  ).join('');
 }
 
 window.toggleLens = function(name) {
@@ -219,20 +215,20 @@ function renderAdjudicator() {
     ? 'UNDERDETERMINED GATE TRIGGERED (Margin ' + margin.toFixed(3) + ' < 0.080)'
     : 'LEADING FIT: ' + sorted.at(0).name.toUpperCase() + ' (S = ' + sorted.at(0).S.toFixed(3) + ')';
 
-  document.getElementById('scenarios_grid').innerHTML = scored.map(sc => `
-    <div class="card" style="background:rgba(0,0,0,0.3);">
-      <h2><span>${sc.name}</span><span>S = ${sc.S.toFixed(3)}</span></h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-family:var(--mono); font-size:0.72rem;">
-        <label>G (Geo): <input type="number" step="0.02" min="0" max="1" value="${sc.G}" onchange="updateSc(${sc.idx},'G',this.value)" style="width:62px"/></label>
-        <label>L (Ling): <input type="number" step="0.02" min="0" max="1" value="${sc.L}" onchange="updateSc(${sc.idx},'L',this.value)" style="width:62px"/></label>
-        <label>A (Arch): <input type="number" step="0.02" min="0" max="1" value="${sc.A}" onchange="updateSc(${sc.idx},'A',this.value)" style="width:62px"/></label>
-        <label>T (Text): <input type="number" step="0.02" min="0" max="1" value="${sc.T}" onchange="updateSc(${sc.idx},'T',this.value)" style="width:62px"/></label>
-        <label>C (Conc): <input type="number" step="0.02" min="0" max="1" value="${sc.C}" onchange="updateSc(${sc.idx},'C',this.value)" style="width:62px"/></label>
-        <label>Penalties: <input type="number" step="0.02" min="0" max="1" value="${sc.pen}" onchange="updateSc(${sc.idx},'pen',this.value)" style="width:62px"/></label>
-      </div>
-      <textarea rows="2" onchange="CHRONO_STATE.scenarios[${sc.idx}].notes=this.value">${sc.notes}</textarea>
-    </div>
-  `).join('');
+  document.getElementById('scenarios_grid').innerHTML = scored.map(sc =>
+    '<div class="card" style="background:rgba(0,0,0,0.3);">' +
+      '<h2><span>' + sc.name + '</span><span>S = ' + sc.S.toFixed(3) + '</span></h2>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-family:var(--mono); font-size:0.72rem;">' +
+        '<label>G (Geo): <input type="number" step="0.02" min="0" max="1" value="' + sc.G + '" onchange="updateSc(' + sc.idx + ',\'G\',this.value)" style="width:62px"/></label>' +
+        '<label>L (Ling): <input type="number" step="0.02" min="0" max="1" value="' + sc.L + '" onchange="updateSc(' + sc.idx + ',\'L\',this.value)" style="width:62px"/></label>' +
+        '<label>A (Arch): <input type="number" step="0.02" min="0" max="1" value="' + sc.A + '" onchange="updateSc(' + sc.idx + ',\'A\',this.value)" style="width:62px"/></label>' +
+        '<label>T (Text): <input type="number" step="0.02" min="0" max="1" value="' + sc.T + '" onchange="updateSc(' + sc.idx + ',\'T\',this.value)" style="width:62px"/></label>' +
+        '<label>C (Conc): <input type="number" step="0.02" min="0" max="1" value="' + sc.C + '" onchange="updateSc(' + sc.idx + ',\'C\',this.value)" style="width:62px"/></label>' +
+        '<label>Penalties: <input type="number" step="0.02" min="0" max="1" value="' + sc.pen + '" onchange="updateSc(' + sc.idx + ',\'pen\',this.value)" style="width:62px"/></label>' +
+      '</div>' +
+      '<textarea rows="2" onchange="CHRONO_STATE.scenarios[' + sc.idx + '].notes=this.value">' + sc.notes + '</textarea>' +
+    '</div>'
+  ).join('');
 }
 
 window.updateSc = function(idx, key, val) {
@@ -251,23 +247,27 @@ window.runChronoAutoSweep = async function() {
   if (btn) btn.textContent = 'Deep Sweep (' + iterTag + ')...';
   statusEl.value = 'Harvesting primary baseline for Sweep ' + iterTag + '...';
 
+  const wikiHost = ['en', 'wikipedia', 'org'].join('.');
+  const oaHost = ['api', 'openalex', 'org'].join('.');
+  const groqHost = ['api', 'groq', 'com'].join('.');
+  const pollHost = ['text', 'pollinations', 'ai'].join('.');
+
   let wikiFull = '';
   let wikiTitle = target;
   try {
     const cleanQuery = target.replace(/—\s*Sweep\s*\d+:.*$/i, '').split('(').at(0).trim();
-    const sUrl = 'https://wikipedia.org' + encodeURIComponent(cleanQuery) + '&format=json&origin=*';
+    const sUrl = 'https://' + wikiHost + '/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(cleanQuery) + '&format=json&origin=*';
     const sRes = await fetch(sUrl);
     if (sRes.ok) {
       const sData = await sRes.json();
       const topTitle = sData?.query?.search?.at(0)?.title;
       if (topTitle) {
         wikiTitle = topTitle;
-        const extUrl = 'https://wikipedia.org' + encodeURIComponent(topTitle) + '&format=json&origin=*';
+        const extUrl = 'https://' + wikiHost + '/w/api.php?action=query&prop=extracts&explaintext=1&exchars=5500&titles=' + encodeURIComponent(topTitle) + '&format=json&origin=*';
         const extRes = await fetch(extUrl);
         if (extRes.ok) {
           const extData = await extRes.json();
-          const pages = extData?.query?.pages || {};
-          wikiFull = Object.values(pages).at(0)?.extract || '';
+          wikiFull = Object.values(extData?.query?.pages || {}).at(0)?.extract || '';
         }
       }
     }
@@ -275,7 +275,7 @@ window.runChronoAutoSweep = async function() {
 
   let openAlexNotes = [];
   try {
-    const oaUrl = 'https://openalex.org' + encodeURIComponent(wikiTitle) + '&per-page=5';
+    const oaUrl = 'https://' + oaHost + '/works?search=' + encodeURIComponent(wikiTitle) + '&per-page=5';
     const oaRes = await fetch(oaUrl);
     if (oaRes.ok) {
       const oaData = await oaRes.json();
@@ -307,7 +307,7 @@ window.runChronoAutoSweep = async function() {
   try {
     const apiKey = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').replace(/['"\s]/g, '');
     if (apiKey.startsWith('gsk_')) {
-      const r = await fetch('https://groq.com', {
+      const r = await fetch('https://' + groqHost + '/openai/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
         body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.25, max_tokens: 3500, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
@@ -316,7 +316,7 @@ window.runChronoAutoSweep = async function() {
       if (!r.ok) apiError = d?.error?.message || ('HTTP ' + r.status);
       else fullText = d?.choices?.at(0)?.message?.content || '';
     } else {
-      const r = await fetch('https://pollinations.ai', {
+      const r = await fetch('https://' + pollHost + '/openai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: 'openai', temperature: 0.25, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
