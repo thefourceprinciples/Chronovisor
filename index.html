@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronovisor v2.1 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
+  <title>Chronovisor v2.2 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
   <style>
     :root {
       --bg: #07100c; --panel: #0d1b15; --border: rgba(245, 158, 11, 0.36);
@@ -13,6 +13,8 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: var(--ui); line-height: 1.5; }
+    body.explorer-mode .workbench-only { display: none !important; }
+    body:not(.explorer-mode) .explorer-only { display: none !important; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
@@ -29,6 +31,14 @@
     button { cursor: pointer; }
     button:hover, button.primary { background: var(--accent); color: #07100c; font-weight: 700; }
     .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 28px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-box h2 { font-family: var(--mono); color: var(--accent); font-size: 1.15rem; letter-spacing: 0.05em; }
+    .hero-input-row { display: flex; flex-wrap: wrap; gap: 10px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .hero-input-row input { flex: 1; min-width: 240px; padding: 10px 14px; font-size: 0.9rem; }
+    .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab {
       padding: 8px 13px; background: var(--panel); border: 1px solid var(--border);
@@ -45,7 +55,7 @@
     .control-bar input, .control-bar select { width: 100%; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .grid-2, .grid-3, .brief-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
@@ -85,37 +95,60 @@
     canvas, svg { width: 100%; height: auto; background: rgba(0,0,0,0.38); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
     @media print {
       body { background: #fff; color: #000; }
-      header, .card, .control-bar { background: #fff; border-color: #ccc; }
+      header, .card, .control-bar, .hero-box { background: #fff; border-color: #ccc; }
       .actions, .tabs { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="explorer-mode">
 <header>
   <div>
-    <h1><span>CHRONOVISOR v2.1</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
-    <p>Standalone Reality Consistency Engine: UCMS State Space + 15 Lenses + Sweep Levels 1–7 + Underdetermination Gate</p>
+    <h1><span>CHRONOVISOR v2.2</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
+    <p>Reality Consistency Engine: Explorer Mode &amp; Full 25-Layer Academic Forensic Workbench</p>
   </div>
   <div class="actions">
-    <button onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
-    <button class="primary" id="autosweep_btn" onclick="runChronoAutoSweep()">Run Auto-Sweep</button>
-    <button onclick="exportCaseJson()">Save Case (.json)</button>
-    <button onclick="document.getElementById('case_file_in').click()">Load Case</button>
+    <button class="primary" id="mode_toggle_btn" onclick="toggleChronoMode()">Mode: Explorer (Open Full Workbench)</button>
+    <button class="workbench-only" id="autosweep_btn" onclick="runChronoAutoSweep()">Run Auto-Sweep</button>
+    <button class="workbench-only" onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
+    <button class="workbench-only" onclick="exportCaseJson()">Save Case (.json)</button>
+    <button class="workbench-only" onclick="document.getElementById('case_file_in').click()">Load Case</button>
     <input type="file" id="case_file_in" accept=".json" style="display:none" onchange="importCaseJson(event)" />
     <button onclick="window.print()">Print / Save PDF</button>
-    <button class="primary" id="payload_btn" onclick="copyChronovisorPayload()">Copy Lumen Audit Payload</button>
+    <button class="workbench-only primary" id="payload_btn" onclick="copyChronovisorPayload()">Copy Lumen Audit Payload</button>
   </div>
 </header>
 
 <div class="container">
-  <div class="control-bar">
+  <!-- CLEAN EXPLORER LANDING VIEW -->
+  <div class="explorer-only" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="hero-box">
+      <h2>HISTORICAL REALITY &amp; EVIDENCE EXPLORER</h2>
+      <p style="color:#94a3b8; font-size:0.86rem; max-width:650px; margin:0 auto;">
+        Test any historical event, ancient text, lost site, or legend against hard archaeological, geographic, and linguistic constraints.
+      </p>
+      <div class="hero-input-row">
+        <input type="text" id="hero_target" value="Subeshi Cemetery (Turpan Basin)" placeholder="Enter a site, person, text, or mystery..." />
+        <button class="primary" id="hero_btn" onclick="runExplorerSearch()">Investigate</button>
+      </div>
+      <div id="hero_status" style="font-family:var(--mono); font-size:0.75rem; color:var(--emerald);">Ready — Click Investigate, or switch to Full Workbench above to inspect all 25 UCMS layers.</div>
+    </div>
+
+    <div class="brief-grid">
+      <div class="card"><h2>1. Best-Supported Reconstruction</h2><p id="brief_fit" style="font-size:0.86rem;">Enter a target above and click <strong>Investigate</strong> to generate a constraint-checked reconstruction.</p></div>
+      <div class="card"><h2>2. Hard Physical &amp; Historical Evidence</h2><p id="brief_hard" style="font-size:0.86rem;">Geography, climate, archaeology, and material culture anchors will appear here.</p></div>
+      <div class="card"><h2>3. Gaps, Redactions &amp; Myths Filtered Out</h2><p id="brief_gaps" style="font-size:0.86rem;">Modern projections, missing witnesses, and underdetermined claims will be separated here.</p></div>
+      <div class="card"><h2>4. Key Sources &amp; Next Clue to Watch</h2><p id="brief_next" style="font-size:0.86rem;">Peer-reviewed anchors and falsifiable next discoveries will appear here.</p></div>
+    </div>
+  </div>
+  <!-- FULL ACADEMIC WORKBENCH CONTROLS & TABS -->
+  <div class="control-bar workbench-only">
     <div>
       <label>Target Object (Person / Event / Site / Text / Claim)</label>
-      <input type="text" id="target_lock" value="Gospel of Mary (BG 8502,1 / P.Oxy. 3525 / P.Ryl. 463)" />
+      <input type="text" id="target_lock" value="Subeshi Cemetery (Turpan Basin)" />
     </div>
     <div>
       <label>Temporal &amp; Geospatial Envelope / Node(t)</label>
-      <input type="text" id="env_lock" value="2nd–5th C. CE | Oxyrhynchus / Akhmim Nile Corridor" />
+      <input type="text" id="env_lock" value="c. 400–200 BCE | Toyoq Gorge, Turpan Basin, Xinjiang" />
     </div>
     <div>
       <label>Advanced Sweep Protocol (vNext)</label>
@@ -136,7 +169,7 @@
     </div>
   </div>
 
-  <div class="tabs">
+  <div class="tabs workbench-only">
     <div class="tab active" onclick="switchChronoTab('vault', this)">1. Vault &amp; Stratigraphy</div>
     <div class="tab" onclick="switchChronoTab('ucms', this)">2. UCMS 25-Layer &amp; 15-Lens Matrix</div>
     <div class="tab" onclick="switchChronoTab('adjudicator', this)">3. Scenario, S-Score &amp; CSI</div>
@@ -145,7 +178,7 @@
   </div>
 
   <!-- TAB 1: VAULT & STRATIGRAPHY -->
-  <div id="tab-vault" class="tab-pane active">
+  <div id="tab-vault" class="tab-pane active workbench-only">
     <div class="card">
       <h2><span>Chronological &amp; Epistemic Stratigraphy Timeline (Modules 1–4)</span><span>HARD CONSTRAINTS GOVERN</span></h2>
       <svg id="stratigraphy_svg" viewBox="0 0 900 140"></svg>
@@ -167,8 +200,9 @@
       </div>
     </div>
   </div>
+
   <!-- TAB 2: UCMS 25-LAYER & 15-LENS MATRIX -->
-  <div id="tab-ucms" class="tab-pane">
+  <div id="tab-ucms" class="tab-pane workbench-only">
     <div class="card">
       <h2><span>15 Analytical Lenses (Click to Toggle Active Sweep Stack)</span><span id="lens_count">6 Active</span></h2>
       <div class="pill-wrap" id="lens_pills"></div>
@@ -186,7 +220,7 @@
   </div>
 
   <!-- TAB 3: SCENARIO, S-SCORE & CSI ADJUDICATOR -->
-  <div id="tab-adjudicator" class="tab-pane">
+  <div id="tab-adjudicator" class="tab-pane workbench-only">
     <div class="card">
       <h2><span>Module 10–12: Multi-Candidate Reconstruction, S-Score &amp; CSI Adjudicator</span><span id="adjudication_verdict">COMPUTING...</span></h2>
       <p style="font-size:0.78rem; color:#94a3b8; font-family:var(--mono);">
@@ -196,18 +230,18 @@
       <div class="grid-2" style="margin-top:6px;">
         <div>
           <label class="field-lbl">Predictive Layer (Forward Constraint: What Undiscovered Evidence Must Exist Next?)</label>
-          <input type="text" id="predictive_next" placeholder="e.g., 2nd-century Greek witness from Oxyrhynchus or pre-Nicene patristic citation..." style="width:100%;" />
+          <input type="text" id="predictive_next" placeholder="e.g., 2nd-century Greek witness from Oxyrhynchus or stratigraphically dated textile report..." style="width:100%;" />
         </div>
         <div>
           <label class="field-lbl">Observer &amp; Distortion Audit (Who Made Official Claim, When &amp; With What Incentives?)</label>
-          <input type="text" id="observer_audit" placeholder="e.g., 4th-c. imperial canon consolidation filtering earlier diversity..." style="width:100%;" />
+          <input type="text" id="observer_audit" placeholder="e.g., Modern sensationalist media label vs. primary archaeological record..." style="width:100%;" />
         </div>
       </div>
     </div>
   </div>
 
   <!-- TAB 4: PALIMPSEST-LENS (CANVAS INK FORENSICS) -->
-  <div id="tab-palimpsest" class="tab-pane">
+  <div id="tab-palimpsest" class="tab-pane workbench-only">
     <div class="card">
       <h2><span>Palimpsest-Lens // Client-Side Manuscript &amp; Plate Pixel Forensics</span><span>ZERO SERVER UPLOAD</span></h2>
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -225,7 +259,7 @@
   </div>
 
   <!-- TAB 5: STRATA-OVERLAY & WITNESS COLLATION -->
-  <div id="tab-overlay" class="tab-pane">
+  <div id="tab-overlay" class="tab-pane workbench-only">
     <div class="grid-2">
       <div class="card">
         <h2><span>Strata-Overlay // Historical Plat &amp; Survey Map Comparator</span><span>BLEND / WIPE</span></h2>
