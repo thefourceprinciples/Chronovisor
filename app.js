@@ -1,6 +1,6 @@
 const CHRONO_STATE = {
   iteration: 1,
-  baseTarget: 'Subeshi Cemetery (Turpan Basin)',
+  baseTarget: '',
   chronovisorStateLedger: '',
   lastParsed: null,
   anchors: [],
@@ -58,7 +58,7 @@ function toggleChronoMode() {
 
 window.setChronoApiKey = function() {
   const current = localStorage.getItem('LUMEN_GEMINI_KEY') || '';
-  const entered = prompt('Paste your Groq API Key (gsk_...) for full 3,000-word Chronovisor sweeps (stored locally in your browser):', current);
+  const entered = prompt('Paste your Groq API Key (gsk_...) for full 3,000-word Chronovisor sweeps:', current);
   if (entered !== null) {
     const clean = entered.replace(/['"\s]/g, '');
     if (clean) localStorage.setItem('LUMEN_GEMINI_KEY', clean);
@@ -84,14 +84,12 @@ async function computeDigest(text) {
   try {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  } catch (_) {
-    return 'local-hash';
-  }
+  } catch (_) { return 'local-hash'; }
 }
 
-async function syncHoshiVault(forceRefresh = false) {
+async function syncHoshiVault() {
   const statusEl = document.getElementById('vault_status');
-  statusEl.value = 'Syncing hoshi-engine/canon...';
+  statusEl.value = 'Syncing historical canon...';
   const apiUrl = ['https', '://', 'api', '.', 'github', '.', 'com/repos/thefourceprinciples/hoshi-engine/contents/canon'].join('');
   const items = [];
   try {
@@ -112,25 +110,13 @@ async function syncHoshiVault(forceRefresh = false) {
       }
     }
   } catch (_) {}
-
-  if (!items.length) {
-    items.push({
-      file: 'ANCHOR_BASELINE.md', type: 'PRIMARY ANCHOR', tier: 'A',
-      title: 'Chronovisor Living Coherence Atlas Ready',
-      text: 'Trigger Hoshi Sleep Cycle in hoshi-engine to populate ANCHOR_, VAULT_HUNT_, and STRATIGRAPHY_ dossiers.',
-      sha: await computeDigest('baseline')
-    });
-  }
   CHRONO_STATE.anchors = items;
-  statusEl.value = `LIVE: ${items.length} Vault Anchors`;
+  statusEl.value = items.length ? `LIVE: ${items.length} Historical Anchors` : 'READY (No non-historical clutter)';
   filterWitnesses();
 }
 function filterWitnesses() {
   const q = (document.getElementById('search_input')?.value || '').trim().toLowerCase();
   CHRONO_STATE.filtered = CHRONO_STATE.anchors.filter(a => !q || (a.title + ' ' + a.file + ' ' + a.text).toLowerCase().includes(q));
-  if (!CHRONO_STATE.selected || !CHRONO_STATE.filtered.includes(CHRONO_STATE.selected)) {
-    CHRONO_STATE.selected = CHRONO_STATE.filtered.at(0) || null;
-  }
   renderAnchorsTable();
   renderWitnessInspector();
   renderTimelineSvg();
@@ -139,6 +125,10 @@ function filterWitnesses() {
 function renderAnchorsTable() {
   const tbody = document.getElementById('anchors_tbody');
   document.getElementById('anchor_count').textContent = `${CHRONO_STATE.filtered.length} Anchors`;
+  if (!CHRONO_STATE.filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="4">No historical anchors loaded yet. Run Hoshi Sleep Cycle or use Explorer Search.</td></tr>';
+    return;
+  }
   tbody.innerHTML = CHRONO_STATE.filtered.map((a, idx) => `
     <tr class="${CHRONO_STATE.selected === a ? 'selected' : ''}" onclick="selectAnchor(${idx})">
       <td><span class="tier-badge tier-${a.tier}">TIER ${a.tier}</span></td>
@@ -166,7 +156,7 @@ function renderWitnessInspector() {
   const tokens = extractForensicTokens(item.text);
   document.getElementById('token_strip').innerHTML = tokens.length
     ? tokens.map(t => `<span class="pill on">${t}</span>`).join('')
-    : '<span class="pill">No non-Latin tokens detected in excerpt</span>';
+    : '<span class="pill">No Greek/Coptic/Hebrew tokens detected in excerpt</span>';
   document.getElementById('witness_reader').textContent = item.text;
 }
 
@@ -225,8 +215,7 @@ function renderAdjudicator() {
   const scored = CHRONO_STATE.scenarios.map((sc, idx) => ({ ...sc, idx, S: computeScenarioScore(sc) }));
   const sorted = [...scored].sort((a, b) => b.S - a.S);
   const margin = sorted.length > 1 ? sorted.at(0).S - sorted.at(1).S : 1;
-  const verdictEl = document.getElementById('adjudication_verdict');
-  verdictEl.textContent = margin < 0.08
+  document.getElementById('adjudication_verdict').textContent = margin < 0.08
     ? `UNDERDETERMINED GATE TRIGGERED (Margin ${margin.toFixed(3)} < 0.080)`
     : `LEADING FIT: ${sorted.at(0).name.toUpperCase()} (S = ${sorted.at(0).S.toFixed(3)})`;
 
@@ -260,7 +249,7 @@ window.runChronoAutoSweep = async function() {
   const iterTag = String(CHRONO_STATE.iteration).padStart(3, '0');
   const nextTag = String(CHRONO_STATE.iteration + 1).padStart(3, '0');
   if (btn) btn.textContent = `Deep Sweep (${iterTag})...`;
-  statusEl.value = `Harvesting deep primary context for Sweep ${iterTag}...`;
+  statusEl.value = `Harvesting primary baseline for Sweep ${iterTag}...`;
 
   let wikiFull = '';
   let wikiTitle = target;
@@ -275,8 +264,7 @@ window.runChronoAutoSweep = async function() {
         const extRes = await fetch(`https://wikipedia.org{encodeURIComponent(topTitle)}&format=json&origin=*`);
         if (extRes.ok) {
           const extData = await extRes.json();
-          const pages = extData?.query?.pages || {};
-          const firstPage = Object.values(pages).at(0);
+          const firstPage = Object.values(extData?.query?.pages || {}).at(0);
           wikiFull = firstPage?.extract || '';
         }
       }
@@ -288,31 +276,29 @@ window.runChronoAutoSweep = async function() {
     const oaRes = await fetch(`https://openalex.org{encodeURIComponent(wikiTitle)}&per-page=5`);
     if (oaRes.ok) {
       const oaData = await oaRes.json();
-      openAlexNotes = (oaData.results || []).map(w => `- ${w.title} (${w.publication_year || 'n.d.'}) [Citations: ${w.cited_by_count || 0}]`);
+      openAlexNotes = (oaData.results || []).map(w => `- ${w.title} (${w.publication_year || 'n.d.'})`);
     }
   } catch (_) {}
 
-  const sysPrompt = `You are CHRONOVISOR v3.0 — a rigorous, zero-drift historical, textual, and archaeological reconstruction engine modeled on UCMS-DRAC-RHONE-001 and UCMS-DRAC-RHONE-002.
-Write an exhaustive, deeply analytical forensic dossier (1,800–3,000 words). Use crisp step-by-step state transitions with -> arrows (e.g., shore -> floating object -> reach -> threshold crossed), functional node extraction, and strict epistemic discipline.
-
+  const sysPrompt = `You are CHRONOVISOR v3.0 — a zero-drift historical, textual, and archaeological reconstruction engine modeled on UCMS-DRAC-RHONE-001 and UCMS-DRAC-RHONE-002. Write an exhaustive, deeply analytical forensic dossier (1,800–3,000 words) using -> state-transition arrows, functional nodes (NODE A-E), competing hypotheses (H1-H5), and strict Do Not Upgrade gates.
 REQUIRED SECTIONS:
 Header: UCMS-${wikiTitle.toUpperCase().replace(/[^A-Z0-9]+/g, '-').slice(0, 18)}-${iterTag} | Surgical Subtitle | State-Transition Chain (->) | Chronovisor Target | Hard Anchor | Primary Witness | Later Transformations | Confidence Band
-I. STRIP AWAY THE MODERN OVERLAY & RECOVER THE TEXTUAL/MATERIAL FLOOR (Separate 19th/20th-c. pop-culture/folklore projections from the earliest primary witness or physical stratum)
-II. THE OLDEST RECOVERABLE SEQUENCE & PHYSICAL CHOREOGRAPHY (Reconstruct the exact sequence of actions/evidence using -> arrows)
-III. UCMS FUNCTIONAL EXTRACTION (NODE A through NODE E — break down boundary interface, attraction/mechanism, hidden agency, alternative domain, and witness asymmetry)
-IV. COMPARATIVE BOUNDARY & LINGUISTIC DESCENT (Contrast neighboring traditions without merging them into "mythology soup"; trace etymology & semantic shift)
-V. COMPETING HYPOTHESES (H1–H5) & SUBSTRATE VS. ELABORATION SPLIT (Evaluate competing explanations explicitly; separate naturalistic/environmental substrate from symbolic/narrative architecture)
-VI. CHRONOVISOR STATE (${iterTag}) (List: Hard anchor / Confirmed / Unresolved / Rejected for now — explicit "Do not upgrade" guardrails)
-VII. WHERE THE CHRONOVISOR GOES NEXT (${nextTag}.1 & ${nextTag}.2) (Two narrow, falsifiable surgical sub-branches)
+I. STRIP AWAY THE MODERN OVERLAY & RECOVER THE TEXTUAL/MATERIAL FLOOR
+II. THE OLDEST RECOVERABLE SEQUENCE & PHYSICAL CHOREOGRAPHY (-> arrows)
+III. UCMS FUNCTIONAL EXTRACTION (NODE A through NODE E)
+IV. COMPARATIVE BOUNDARY & LINGUISTIC DESCENT (Do Not Merge / Resist Category Soup)
+V. COMPETING HYPOTHESES (H1-H5) & SUBSTRATE VS. ELABORATION SPLIT
+VI. CHRONOVISOR STATE (${iterTag}) (Hard anchor / Confirmed / Unresolved / Rejected for now — Do Not Upgrade)
+VII. WHERE THE CHRONOVISOR GOES NEXT (${nextTag}.1 & ${nextTag}.2)
 
-At the very end of your response, output the exact delimiter ===CHRONOVISOR_JSON=== followed by a single valid JSON object with keys:
+At the very end, output ===CHRONOVISOR_JSON=== followed by raw JSON:
 {"dossierId":"...","chain":"...","envelope":"...","lenses":["..."],"ucms":{"1":"...","2":"...","3":"...","4":"...","5":"...","6":"...","12":"...","14":"...","15":"..."},"chronovisorState":"...","rejectedForNow":"...","nextBranches":"${nextTag}.1 — ... | ${nextTag}.2 — ..."}`;
 
   const priorContext = CHRONO_STATE.chronovisorStateLedger ? `\nCARRIED-FORWARD CHRONOVISOR STATE:\n${CHRONO_STATE.chronovisorStateLedger}` : '';
-  const userPrompt = `SWEEP ITERATION: ${iterTag}\nTARGET: ${target}\nPROTOCOL: ${sweep}\n\nPRIMARY BASELINE TEXT (${wikiTitle}):\n${wikiFull.slice(0, 5500)}\n\nSCHOLARLY INDEX (OpenAlex):\n${openAlexNotes.join('\n')}${priorContext}`;
+  const userPrompt = `SWEEP ITERATION: ${iterTag}\nTARGET: ${target}\nPROTOCOL: ${sweep}\n\nPRIMARY BASELINE (${wikiTitle}):\n${wikiFull.slice(0, 5500)}\n\nSCHOLARLY INDEX:\n${openAlexNotes.join('\n')}${priorContext}`;
+
   let fullText = '';
   let parsedMeta = null;
-
   try {
     const apiKey = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').replace(/['"\s]/g, '');
     if (apiKey.startsWith('gsk_')) {
@@ -348,21 +334,8 @@ At the very end of your response, output the exact delimiter ===CHRONOVISOR_JSON
   if (!fullText) {
     const shortId = `UCMS–${wikiTitle.toUpperCase().replace(/[^A-Z0-9]+/g, '–').slice(0, 18)}–${iterTag}`;
     const nextStr = `${nextTag}.1 — Material & Stratigraphic Substrate of ${wikiTitle} | ${nextTag}.2 — Comparative Motif & Boundary Architecture`;
-    fullText = [
-      `${shortId} — Sweep ${iterTag}: Deep Primary Baseline & Structural Extraction`,
-      `${wikiTitle} -> Primary Substrate -> Boundary Interface -> Later Projection`,
-      `\nI. STRIP AWAY THE MODERN OVERLAY & RECOVER THE FLOOR\n${wikiFull.slice(0, 1800) || target}\n\nII. UCMS FUNCTIONAL EXTRACTION (NODE A–C)\nNODE A — Boundary Interface: Physical & historical locus anchored at ${wikiTitle}.\nNODE B — Material / Textual Substrate: Verified primary evidence separated from later folkloric or media retrojection.\nNODE C — Witness Asymmetry: Surviving witnesses preserve partial testimony; unattested claims quarantined.\n\nIII. SCHOLARLY LITERATURE ANCHORS (OpenAlex)\n${openAlexNotes.join('\n') || '- Awaiting targeted archival query'}\n\n---\nCHRONOVISOR STATE (${iterTag})\nHard anchor: ${wikiTitle} | Unresolved: Pre-anchor ancestry | Rejected for now: Anachronistic modern labels (Do Not Upgrade).\n\n---\nWHERE THE CHRONOVISOR GOES NEXT\n- ${nextStr.replace(' | ', '\n- ')}`
-    ].join('\n');
-    parsedMeta = {
-      dossierId: shortId,
-      chain: `${wikiTitle} -> Primary Substrate -> Boundary Interface -> Later Projection`,
-      envelope: `${wikiTitle} | Primary Baseline Envelope (Sweep ${iterTag})`,
-      lenses: ['Geospatial Lens', 'Archaeological Lens', 'Material/Technological Lens', 'Distortion Lens', 'Speculation Sweep Lens'],
-      ucms: { 1: wikiFull.slice(0, 260), 3: wikiFull.slice(260, 520), 6: openAlexNotes.join(' | '), 12: 'Later overlays stripped in Section I.', 14: 'Do Not Upgrade gate enforced.' },
-      chronovisorState: `Hard anchor: ${wikiTitle} | Rejected for now: Modern sensationalist labels`,
-      rejectedForNow: 'Modern sensationalist labels & unattested cross-cultural conflations (Do Not Upgrade).',
-      nextBranches: nextStr
-    };
+    fullText = `${shortId} — Sweep ${iterTag}: Deep Primary Baseline\n${wikiTitle} -> Primary Substrate -> Boundary Interface -> Later Projection\n\nI. STRIP AWAY THE MODERN OVERLAY & RECOVER THE FLOOR\n${wikiFull.slice(0, 2400) || target}\n\nII. SCHOLARLY LITERATURE ANCHORS (OpenAlex)\n${openAlexNotes.join('\n') || '- Awaiting targeted archival query'}\n\n---\nCHRONOVISOR STATE (${iterTag})\nHard anchor: ${wikiTitle} | Rejected for now: Anachronistic modern labels (Do Not Upgrade).\n\n---\nWHERE THE CHRONOVISOR GOES NEXT\n- ${nextStr.replace(' | ', '\n- ')}`;
+    parsedMeta = { dossierId: shortId, chain: `${wikiTitle} -> Primary Substrate -> Boundary Interface`, envelope: `${wikiTitle} | Sweep ${iterTag}`, lenses: ['Geospatial Lens', 'Archaeological Lens', 'Distortion Lens', 'Speculation Sweep Lens'], ucms: { 1: wikiFull.slice(0, 240), 6: openAlexNotes.join(' | '), 14: 'Do Not Upgrade gate enforced.' }, chronovisorState: `Hard anchor: ${wikiTitle}`, rejectedForNow: 'Anachronistic labels (Do Not Upgrade).', nextBranches: nextStr };
   }
 
   const parsed = { ...(parsedMeta || {}), narrativeSweep: fullText };
@@ -381,8 +354,43 @@ At the very end of your response, output the exact delimiter ===CHRONOVISOR_JSON
   statusEl.value = `DEEP SWEEP ${iterTag} LOCKED (${fullText.length.toLocaleString()} chars)`;
   if (btn) btn.textContent = 'Run Auto-Sweep';
 };
+window.runExplorerSearch = async function(resetIteration = true) {
+  const heroVal = (document.getElementById('hero_target')?.value || '').trim();
+  if (!heroVal) return;
+  if (resetIteration) {
+    CHRONO_STATE.iteration = 1;
+    CHRONO_STATE.baseTarget = heroVal.replace(/—\s*Sweep\s*\d+:.*$/i, '').trim();
+    CHRONO_STATE.chronovisorStateLedger = '';
+    CHRONO_STATE.ucmsNotes = {};
+  }
+  document.getElementById('target_lock').value = heroVal;
+  const hStatus = document.getElementById('hero_status');
+  const hBtn = document.getElementById('hero_btn');
+  const iterTag = String(CHRONO_STATE.iteration).padStart(3, '0');
+  const nextTag = String(CHRONO_STATE.iteration + 1).padStart(3, '0');
+
+  if (hBtn) hBtn.textContent = `Sweeping (${iterTag})...`;
+  hStatus.textContent = `Running Chronovisor Deep Sweep ${iterTag} on "${heroVal}"...`;
+  await window.runChronoAutoSweep();
+
+  const p = CHRONO_STATE.lastParsed || {};
+  document.getElementById('dossier_id_tag').textContent = p.dossierId || `UCMS–${iterTag}`;
+  document.getElementById('brief_fit').innerHTML = `<strong>${p.chain || document.getElementById('env_lock').value}</strong><br/><br/>${CHRONO_STATE.scenarios.at(0)?.notes || ''}`;
+  document.getElementById('brief_hard').textContent = [CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes].filter(Boolean).join(' • ') || 'Awaiting Tier-1 physical records.';
+  document.getElementById('brief_gaps').textContent = p.rejectedForNow || document.getElementById('observer_audit').value || 'Do Not Upgrade gate active.';
+  document.getElementById('brief_next').textContent = p.nextBranches || document.getElementById('predictive_next').value || '';
+  document.getElementById('explorer_dossier').textContent = p.narrativeSweep || '';
+
+  if (hBtn) hBtn.textContent = 'Investigate (001)';
+  const nextBtn = document.getElementById('next_sweep_btn');
+  if (nextBtn) nextBtn.textContent = `Next Sweep (${nextTag})`;
+  hStatus.textContent = `Sweep ${iterTag} Complete — Click "Next Sweep (${nextTag})" to push beneath this floor, or open Full Workbench.`;
+};
 
 window.runNextSweep = async function() {
+  const currentHero = (document.getElementById('hero_target')?.value || '').trim();
+  if (!currentHero) return;
+  if (!CHRONO_STATE.baseTarget) CHRONO_STATE.baseTarget = currentHero.replace(/—\s*Sweep\s*\d+:.*$/i, '').trim();
   CHRONO_STATE.iteration += 1;
   const nextTag = String(CHRONO_STATE.iteration).padStart(3, '0');
   const branchHint = (document.getElementById('predictive_next')?.value || '').split('|').at(0).trim();
@@ -439,4 +447,9 @@ async function copyChronovisorPayload() {
   setTimeout(() => { btn.textContent = 'Copy Lumen Audit Payload'; }, 2200);
 }
 
-window.addEventListener('DOMContentLoaded', () => { updateKeyBadge(); renderLensesAndUcms('ALL'); renderAdjudicator(); syncHoshiVault(false); });
+window.addEventListener('DOMContentLoaded', () => {
+  updateKeyBadge();
+  renderLensesAndUcms('ALL');
+  renderAdjudicator();
+  syncHoshiVault();
+});
