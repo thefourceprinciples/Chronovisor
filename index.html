@@ -1,3 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronovisor v3.0 | Iterative UCMS Reconstruction &amp; Living Coherence Atlas</title>
+  <style>
+    :root {
+      --bg: #07100c; --panel: #0d1b15; --border: rgba(245, 158, 11, 0.36);
+      --accent: #f59e0b; --emerald: #34d399; --sky: #38bdf8; --rose: #fb7185; --text: #e6f2ec;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ui: system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--ui); line-height: 1.5; }
+    body.explorer-mode .workbench-only { display: none !important; }
+    body:not(.explorer-mode) .explorer-only { display: none !important; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.05rem; letter-spacing: 0.06em; font-family: var(--mono); }
+    header h1 span { color: var(--accent); }
+    header p { font-size: 0.78rem; color: #94a3b8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input, select, textarea {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem;
+    }
+    select option { background: #0d1b15; color: #e6f2ec; }
+    button { cursor: pointer; }
+    button:hover, button.primary { background: var(--accent); color: #07100c; font-weight: 700; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px;
+    }
+    .hero-box h2 { font-family: var(--mono); color: var(--accent); font-size: 1.15rem; letter-spacing: 0.05em; }
+    .hero-input-row { display: flex; flex-wrap: wrap; gap: 10px; max-width: 840px; margin: 0 auto; width: 100%; }
+    .hero-input-row input { flex: 1; min-width: 240px; padding: 10px 14px; font-size: 0.9rem; }
+    .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 8px 13px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; font-family: var(--mono); font-size: 0.78rem; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #07100c; font-weight: 700; }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+    .control-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .control-bar label, .field-lbl { display: block; font-size: 0.7rem; font-family: var(--mono); color: var(--accent); margin-bottom: 4px; }
+    .control-bar input, .control-bar select { width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .grid-2, .grid-3, .brief-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h2 {
+      font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase;
+      letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    th { background: rgba(245, 158, 11, 0.14); color: var(--accent); font-family: var(--mono); }
+    tr:hover { background: rgba(255,255,255,0.04); cursor: pointer; }
+    tr.selected { background: rgba(245, 158, 11, 0.16); }
+    .tier-badge { padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 0.7rem; }
+    .tier-A { background: rgba(52,211,153,0.18); color: var(--emerald); }
+    .tier-B { background: rgba(56,189,248,0.18); color: var(--sky); }
+    .tier-Q { background: rgba(251,113,133,0.18); color: var(--rose); }
+    .reader-box {
+      background: rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px;
+      padding: 14px; font-family: var(--mono); font-size: 0.82rem; max-height: 540px;
+      overflow-y: auto; white-space: pre-wrap; line-height: 1.65;
+    }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 4px 8px; border-radius: 6px; background: rgba(245,158,11,0.12);
+      border: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; cursor: pointer;
+    }
+    .pill.on { background: var(--accent); color: #07100c; font-weight: 700; }
+    .ucms-row {
+      display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: center;
+      padding: 6px 8px; background: rgba(0,0,0,0.28); border-radius: 6px; border-left: 3px solid var(--accent);
+    }
+    .ucms-row.hard { border-left-color: var(--emerald); }
+    .ucms-row.strong { border-left-color: var(--sky); }
+    .ucms-row.soft { border-left-color: var(--accent); }
+    canvas, svg { width: 100%; height: auto; background: rgba(0,0,0,0.38); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+    @media print {
+      body { background: #fff; color: #000; }
+      header, .card, .control-bar, .hero-box { background: #fff; border-color: #ccc; }
+      .actions, .tabs { display: none; }
+    }
+  </style>
+</head>
+<body class="explorer-mode">
+<header>
+  <div>
+    <h1><span>CHRONOVISOR v3.0</span> // Iterative UCMS Reconstruction &amp; Living Coherence Atlas</h1>
+    <p>Zero-Drift Sweep Engine: Strip Modern Overlay &rarr; Recoverable Floor &rarr; Functional Nodes &rarr; UCMS Ledger &rarr; Next Sweep</p>
+  </div>
+  <div class="actions">
+    <button class="primary" id="mode_toggle_btn" onclick="toggleChronoMode()">Mode: Explorer (Open Full Workbench)</button>
+    <button class="workbench-only" id="autosweep_btn" onclick="runChronoAutoSweep()">Run Auto-Sweep</button>
+    <button class="workbench-only" onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
+    <button onclick="exportCaseJson()">Save Case (.json)</button>
+    <button onclick="document.getElementById('case_file_in').click()">Load Case</button>
+    <input type="file" id="case_file_in" accept=".json" style="display:none" onchange="importCaseJson(event)" />
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button class="primary" id="payload_btn" onclick="copyChronovisorPayload()">Copy Lumen Audit Payload</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- CLEAN EXPLORER LANDING VIEW -->
+  <div class="explorer-only" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="hero-box">
+      <h2>HISTORICAL REALITY &amp; EVIDENCE EXPLORER</h2>
+      <p style="color:#94a3b8; font-size:0.86rem; max-width:680px; margin:0 auto;">
+        Strip away later overlays, recover the earliest textual or material floor, extract functional nodes, and lock a persistent <strong>CHRONOVISOR STATE</strong> ledger before launching the <strong>Next Sweep</strong>.
+      </p>
+      <div class="hero-input-row">
+        <input type="text" id="hero_target" value="Subeshi Cemetery (Turpan Basin)" placeholder="Enter a site, person, text, or mystery..." />
+        <button class="primary" id="hero_btn" onclick="runExplorerSearch(true)">Investigate (001)</button>
+        <button id="next_sweep_btn" onclick="runNextSweep()">Next Sweep (002)</button>
+      </div>
+      <div id="hero_status" style="font-family:var(--mono); font-size:0.75rem; color:var(--emerald);">Ready — Click Investigate (001) to establish the textual/material floor, then Next Sweep (002) to push beneath it.</div>
+    </div>
+
+    <div class="brief-grid">
+      <div class="card"><h2>1. Textual / Material Floor &amp; Chain</h2><p id="brief_fit" style="font-size:0.86rem;">Click <strong>Investigate (001)</strong> above to strip away modern overlays and lock the earliest anchor.</p></div>
+      <div class="card"><h2>2. Hard Physical &amp; Environmental Substrate</h2><p id="brief_hard" style="font-size:0.86rem;">Geospatial, ecological, archaeological, and material constraints will appear here.</p></div>
+      <div class="card"><h2>3. Rejected For Now &amp; Unresolved Gaps</h2><p id="brief_gaps" style="font-size:0.86rem;">Explicit negative results (<strong>Do Not Upgrade</strong>) and missing historical bridges appear here.</p></div>
+      <div class="card"><h2>4. Surgical Next Sweep Branches (002.1 / 002.2)</h2><p id="brief_next" style="font-size:0.86rem;">Targeted sub-branches for the next sweep iteration will appear here.</p></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Canonical Chronovisor Sweep Dossier &amp; Persistent State Ledger</span><span id="dossier_id_tag">UCMS–001</span></h2>
+      <div class="reader-box" id="explorer_dossier" style="font-family:var(--ui); font-size:0.88rem;">
+        Click <strong>Investigate (001)</strong> above to generate a full multi-stage Chronovisor sweep with state-transition arrows, functional nodes, competing hypotheses (H1–H4), and a persistent <strong>CHRONOVISOR STATE</strong> block.
+      </div>
+    </div>
+  </div>
   <!-- FULL ACADEMIC WORKBENCH CONTROLS & TABS -->
   <div class="control-bar workbench-only">
     <div>
