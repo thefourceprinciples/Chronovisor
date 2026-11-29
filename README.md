@@ -1,117 +1,49 @@
-function computeScenarioScore(sc) {
-  const raw = 0.22 * sc.G + 0.18 * sc.L + 0.18 * sc.A + 0.16 * sc.T + 0.08 * sc.M + 0.10 * sc.P + 0.08 * sc.C - sc.pen;
-  return Math.max(0, Math.min(1, raw));
-}
+# Chronovisor v2.1 — Living Coherence Atlas & 25-Layer UCMS Engine
 
-function renderAdjudicator() {
-  const scored = CHRONO_STATE.scenarios.map((sc, idx) => ({ ...sc, idx, S: computeScenarioScore(sc) }));
-  const sorted = [...scored].sort((a, b) => b.S - a.S);
-  const margin = sorted.length > 1 ? sorted.at(0).S - sorted.at(1).S : 1;
-  const verdictEl = document.getElementById('adjudication_verdict');
-  verdictEl.textContent = margin < 0.08
-    ? `UNDERDETERMINED GATE TRIGGERED (Margin ${margin.toFixed(3)} < 0.080)`
-    : `LEADING FIT: ${sorted.at(0).name.toUpperCase()} (S = ${sorted.at(0).S.toFixed(3)})`;
+**Deterministic Reality Consistency Engine & Historical Reconstruction Workbench**
 
-  document.getElementById('scenarios_grid').innerHTML = scored.map(sc => `
-    <div class="card" style="background:rgba(0,0,0,0.3);">
-      <h2><span>${sc.name}</span><span>S = ${sc.S.toFixed(3)}</span></h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-family:var(--mono); font-size:0.72rem;">
-        <label>G (Geo): <input type="number" step="0.02" min="0" max="1" value="${sc.G}" onchange="updateSc(${sc.idx},'G',this.value)" style="width:62px"/></label>
-        <label>L (Ling): <input type="number" step="0.02" min="0" max="1" value="${sc.L}" onchange="updateSc(${sc.idx},'L',this.value)" style="width:62px"/></label>
-        <label>A (Arch): <input type="number" step="0.02" min="0" max="1" value="${sc.A}" onchange="updateSc(${sc.idx},'A',this.value)" style="width:62px"/></label>
-        <label>T (Text): <input type="number" step="0.02" min="0" max="1" value="${sc.T}" onchange="updateSc(${sc.idx},'T',this.value)" style="width:62px"/></label>
-        <label>C (Conc): <input type="number" step="0.02" min="0" max="1" value="${sc.C}" onchange="updateSc(${sc.idx},'C',this.value)" style="width:62px"/></label>
-        <label>Penalties: <input type="number" step="0.02" min="0" max="1" value="${sc.pen}" onchange="updateSc(${sc.idx},'pen',this.value)" style="width:62px"/></label>
-      </div>
-      <textarea rows="2" onchange="CHRONO_STATE.scenarios[${sc.idx}].notes=this.value">${sc.notes}</textarea>
-    </div>
-  `).join('');
-}
+> *"Best reconstruction = max coherence subject to hard evidence constraints."*
 
-window.updateSc = function(idx, key, val) {
-  CHRONO_STATE.scenarios[idx][key] = Math.max(0, Math.min(1, parseFloat(val) || 0));
-  renderAdjudicator();
-};
+`Chronovisor` is a 100% client-side, zero-backend research workbench designed for both **1-click automated sweeps** and **human-in-the-loop forensic inspection**—with optional SHA-256 provenance payload export into **Lumen Observatory (`1. Detective`)**.
 
-window.exportCaseJson = function() {
-  const caseData = {
-    version: 'Chronovisor-v2.1',
-    savedAt: new Date().toISOString(),
-    target: document.getElementById('target_lock')?.value || '',
-    envelope: document.getElementById('env_lock')?.value || '',
-    sweepLevel: document.getElementById('sweep_level')?.value || '',
-    activeLenses: [...CHRONO_STATE.activeLenses],
-    ucmsNotes: CHRONO_STATE.ucmsNotes,
-    scenarios: CHRONO_STATE.scenarios,
-    predictiveNext: document.getElementById('predictive_next')?.value || '',
-    observerAudit: document.getElementById('observer_audit')?.value || ''
-  };
-  const blob = new Blob([JSON.stringify(caseData, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `Chronovisor_Case_${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-};
+---
 
-window.importCaseJson = function(ev) {
-  const file = ev.target.files?.at(0);
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const data = JSON.parse(String(e.target.result || '{}'));
-      if (data.target) document.getElementById('target_lock').value = data.target;
-      if (data.envelope) document.getElementById('env_lock').value = data.envelope;
-      if (data.sweepLevel) document.getElementById('sweep_level').value = data.sweepLevel;
-      if (Array.isArray(data.activeLenses)) CHRONO_STATE.activeLenses = new Set(data.activeLenses);
-      if (data.ucmsNotes) CHRONO_STATE.ucmsNotes = data.ucmsNotes;
-      if (Array.isArray(data.scenarios)) CHRONO_STATE.scenarios = data.scenarios;
-      if (data.predictiveNext) document.getElementById('predictive_next').value = data.predictiveNext;
-      if (data.observerAudit) document.getElementById('observer_audit').value = data.observerAudit;
-      renderLensesAndUcms('ALL');
-      renderAdjudicator();
-      document.getElementById('vault_status').value = `LOADED LOCAL CASE: ${file.name}`;
-    } catch (_) {}
-  };
-  reader.readAsText(file);
-};
+## Core Architecture
 
-async function copyChronovisorPayload() {
-  const btn = document.getElementById('payload_btn');
-  const item = CHRONO_STATE.selected;
-  const target = document.getElementById('target_lock')?.value || 'Target';
-  const env = document.getElementById('env_lock')?.value || 'Envelope';
-  const sweep = document.getElementById('sweep_level')?.value || 'Level 3 — Multi-Track Parallel Sweep';
-  const pred = document.getElementById('predictive_next')?.value || '';
-  const obs = document.getElementById('observer_audit')?.value || '';
-  const scored = CHRONO_STATE.scenarios.map(s => ({ ...s, S: computeScenarioScore(s) })).sort((a, b) => b.S - a.S);
-  const margin = scored.length > 1 ? scored.at(0).S - scored.at(1).S : 1;
-  const ucmsFilled = UCMS_25_LAYERS.filter(l => (CHRONO_STATE.ucmsNotes[l.id] || '').trim()).map(l => `- **${l.name} [${l.tier.toUpperCase()}]:** ${CHRONO_STATE.ucmsNotes[l.id]}`);
+$$\text{Chronovisor} = \text{UCMS (25 Layers)} + \text{15 Analytical Lenses} + \text{Constraint Hierarchy} + \text{Adjudicator } (S) + \text{Underdetermination Gate}$$
 
-  const raw = [
-    `# CHRONOVISOR v2.1 CANONICAL RECONSTRUCTION PAYLOAD`,
-    `- **A. Target:** ${target}`,
-    `- **B. Temporal & Geospatial Envelope / Node(t):** ${env}`,
-    `- **Sweep Protocol:** ${sweep}`,
-    `- **C. Active 15-Lens Stack:** ${[...CHRONO_STATE.activeLenses].join(', ')}`,
-    `- **D. Primary Vault Witness:** ${item ? `${item.title} (\`${item.file}\` | TIER ${item.tier} | SHA256: \`${item.sha.slice(0, 16)}...\`)` : 'None selected'}`,
-    `- **E. Candidate Scenarios & Coherence Score (S):**\n${scored.map(s => `  - ${s.name}: **S = ${s.S.toFixed(3)}** (${s.notes})`).join('\n')}`,
-    `- **F/G. Adjudication Verdict:** ${margin < 0.08 ? `UNDERDETERMINED (Margin ${margin.toFixed(3)} < 0.080)` : `Leading Fit: ${scored.at(0).name} (S = ${scored.at(0).S.toFixed(3)})`}`,
-    obs ? `- **H. Observer & Distortion Audit:** ${obs}` : '',
-    pred ? `- **J. Next Discovery Needed (Predictive Constraint):** ${pred}` : '',
-    ucmsFilled.length ? `\n## POPULATED UCMS CONSTRAINT LAYERS\n${ucmsFilled.join('\n')}` : '',
-    item ? `\n## VERIFIED WITNESS EXCERPT\n${item.text.slice(0, 2200)}` : ''
-  ].filter(Boolean).join('\n');
+1. **1-Click `Run Auto-Sweep` Engine (`Levels 1–7`):**
+   * Enter any historical person, event, site, ruin, or text into **Target Object** and click **`Run Auto-Sweep`**.
+   * Anchors against live primary/encyclopedic baselines, selects relevant analytical lenses, populates the 25-Layer UCMS matrix, scores competing scenarios, and flags unverified gaps as `[UNDERDETERMINED]`.
+2. **Tab 1 — Vault & Stratigraphy (`Modules 0–4`):**
+   * Syncs verified primary witnesses (`ANCHOR_`, `VAULT_HUNT_`, `STRATIGRAPHY_`) from `hoshi-engine/canon/`.
+   * Extracts original-script lexical tokens (`Greek`, `Coptic`, `Hebrew`, `Latin`) and museum shelfmarks (`BG 8502`, `P.Oxy.`, `P.Ryl.`, `NHC`).
+   * Renders the chronological and epistemic stratigraphy timeline (`SVG`).
+3. **Tab 2 — UCMS 25-Layer & 15-Lens Matrix (`Constraint Hierarchy Enforced`):**
+   * **Tier 1 (Hard Constraints):** Geospatial (`L1`), Climate/Ecology (`L2`), Archaeology (`L3`), Material/Tech (`L4`), Bio-Genetics (`L15`), Bio-Anthropology/Isotopes (`L16`), Energy/Economic Throughput (`L17`), Infrastructure Persistence (`L18`), Environmental Imprint (`L23`), and Failure/Collapse Signatures (`L25`).
+   * **Tier 2 (Strong Constraints):** Linguistics (`L5`), Trade/Exchange (`L8`), Governance/Power (`L9`), Demographics/Migration (`L10`), Information Latency (`L19`), Calendar Integrity (`L21`), and Network Topology (`L24`).
+   * **Tier 3 (Soft / Symbolic Layers):** Textual/Redaction (`L6`), Myth/Cosmology (`L7`), Ritual/Religious (`L11`), Memory/Erasure (`L12`), Astronomical Sky-Anchors (`L13`), Speculation Sweep Gate (`L14`), Symbolic Compression (`L20`), and Oral Transmission (`L22`).
+   * **Core Law:** Lower-tier layers never override higher-tier hard constraints.
+4. **Tab 3 — Scenario, `S`-Score & CSI Adjudicator (`Modules 10–12`):**
+   * Computes weighted multi-candidate coherence:
+     $$S = 0.22G + 0.18L + 0.18A + 0.16T + 0.08M + 0.10P + 0.08C - \text{Penalties}$$
+   * **Mandatory Underdetermination Gate:** Automatically flags **`UNDERDETERMINED`** whenever top candidate scenarios fall within a `0.080` margin.
+   * Tracks **Predictive Forward Constraints** (*what undiscovered evidence must exist next*) and **Observer / Distortion Audits**.
+5. **Tab 4 — `Palimpsest-Lens` (Client-Side HTML5 Canvas Ink Forensics):**
+   * Local pixel-level inspection for manuscript scans and archival plates (`Invert Luminance`, `Red Channel Iron-Gall`, `Blue Channel Faded Ink`, `High-Contrast Threshold`, and `Edge/Sobel Relief`) with zero server uploads and 1-click PNG export.
+6. **Tab 5 — `Strata-Overlay` & `Witness Collation`:**
+   * Dual-image historical map / Sanborn plat comparator (`Opacity Blend` + `Split-Screen Wipe`).
+   * Side-by-side parallel witness diff computing lexical agreement `%` and orthographic/redactional variants.
 
-  const sha = await computeDigest(raw);
-  const payload = `${raw}\n\n---\n**SHA-256 Provenance Digest:** \`${sha}\`\n*Ready for Lumen 1. Detective (Anti-Pareidolia Audit) or Stack: Primary Forensics.*`;
-  await navigator.clipboard.writeText(payload);
-  btn.textContent = 'Copied SHA-256 Payload!';
-  setTimeout(() => { btn.textContent = 'Copy Lumen Audit Payload'; }, 2200);
-}
+---
 
-window.addEventListener('DOMContentLoaded', () => {
-  renderLensesAndUcms('ALL');
-  renderAdjudicator();
-  syncHoshiVault(false);
-});
+## Standalone & Lumen Integration Workflow
+
+* **Standalone Workbench:** Open `https://github.io`, enter a target, click **`Run Auto-Sweep`** (or populate layers manually), save/load local `.json` case files (`Save Case (.json)` / `Load Case`), or print clean PDF dossiers (`Print / Save PDF`).
+* **Optional Lumen Bridge:** Click **`Copy Lumen Audit Payload`** to copy a SHA-256 stamped markdown reconstruction packet ready for **`1. Detective`** or **`Stack: Primary Forensics`** in Lumen.
+
+---
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See `LICENSE` for details.
