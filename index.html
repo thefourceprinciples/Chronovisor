@@ -1,145 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronovisor v2.2 | Living Coherence Atlas &amp; 25-Layer UCMS Engine</title>
-  <style>
-    :root {
-      --bg: #07100c; --panel: #0d1b15; --border: rgba(245, 158, 11, 0.36);
-      --accent: #f59e0b; --emerald: #34d399; --sky: #38bdf8; --rose: #fb7185; --text: #e6f2ec;
-      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ui: system-ui, -apple-system, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: var(--ui); line-height: 1.5; }
-    body.explorer-mode .workbench-only { display: none !important; }
-    body:not(.explorer-mode) .explorer-only { display: none !important; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
-    }
-    header h1 { font-size: 1.05rem; letter-spacing: 0.06em; font-family: var(--mono); }
-    header h1 span { color: var(--accent); }
-    header p { font-size: 0.78rem; color: #94a3b8; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, input, select, textarea {
-      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 6px; font-family: var(--mono); font-size: 0.78rem;
-    }
-    select option { background: #0d1b15; color: #e6f2ec; }
-    button { cursor: pointer; }
-    button:hover, button.primary { background: var(--accent); color: #07100c; font-weight: 700; }
-    .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .hero-box {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 28px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px;
-    }
-    .hero-box h2 { font-family: var(--mono); color: var(--accent); font-size: 1.15rem; letter-spacing: 0.05em; }
-    .hero-input-row { display: flex; flex-wrap: wrap; gap: 10px; max-width: 780px; margin: 0 auto; width: 100%; }
-    .hero-input-row input { flex: 1; min-width: 240px; padding: 10px 14px; font-size: 0.9rem; }
-    .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab {
-      padding: 8px 13px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 8px; font-family: var(--mono); font-size: 0.78rem; cursor: pointer;
-    }
-    .tab.active { background: var(--accent); color: #07100c; font-weight: 700; }
-    .tab-pane { display: none; flex-direction: column; gap: 14px; }
-    .tab-pane.active { display: flex; }
-    .control-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-    }
-    .control-bar label, .field-lbl { display: block; font-size: 0.7rem; font-family: var(--mono); color: var(--accent); margin-bottom: 4px; }
-    .control-bar input, .control-bar select { width: 100%; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 900px) { .grid-2, .grid-3, .brief-grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .card h2 {
-      font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase;
-      letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding-bottom: 6px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
-    th { background: rgba(245, 158, 11, 0.14); color: var(--accent); font-family: var(--mono); }
-    tr:hover { background: rgba(255,255,255,0.04); cursor: pointer; }
-    tr.selected { background: rgba(245, 158, 11, 0.16); }
-    .tier-badge { padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 0.7rem; }
-    .tier-A { background: rgba(52,211,153,0.18); color: var(--emerald); }
-    .tier-B { background: rgba(56,189,248,0.18); color: var(--sky); }
-    .tier-Q { background: rgba(251,113,133,0.18); color: var(--rose); }
-    .reader-box {
-      background: rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px;
-      padding: 12px; font-family: var(--mono); font-size: 0.78rem; max-height: 290px;
-      overflow-y: auto; white-space: pre-wrap; line-height: 1.55;
-    }
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      padding: 4px 8px; border-radius: 6px; background: rgba(245,158,11,0.12);
-      border: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; cursor: pointer;
-    }
-    .pill.on { background: var(--accent); color: #07100c; font-weight: 700; }
-    .ucms-row {
-      display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: center;
-      padding: 6px 8px; background: rgba(0,0,0,0.28); border-radius: 6px; border-left: 3px solid var(--accent);
-    }
-    .ucms-row.hard { border-left-color: var(--emerald); }
-    .ucms-row.strong { border-left-color: var(--sky); }
-    .ucms-row.soft { border-left-color: var(--accent); }
-    canvas, svg { width: 100%; height: auto; background: rgba(0,0,0,0.38); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
-    @media print {
-      body { background: #fff; color: #000; }
-      header, .card, .control-bar, .hero-box { background: #fff; border-color: #ccc; }
-      .actions, .tabs { display: none; }
-    }
-  </style>
-</head>
-<body class="explorer-mode">
-<header>
-  <div>
-    <h1><span>CHRONOVISOR v2.2</span> // Living Coherence Atlas &amp; 25-Layer UCMS Engine</h1>
-    <p>Reality Consistency Engine: Explorer Mode &amp; Full 25-Layer Academic Forensic Workbench</p>
-  </div>
-  <div class="actions">
-    <button class="primary" id="mode_toggle_btn" onclick="toggleChronoMode()">Mode: Explorer (Open Full Workbench)</button>
-    <button class="workbench-only" id="autosweep_btn" onclick="runChronoAutoSweep()">Run Auto-Sweep</button>
-    <button class="workbench-only" onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
-    <button class="workbench-only" onclick="exportCaseJson()">Save Case (.json)</button>
-    <button class="workbench-only" onclick="document.getElementById('case_file_in').click()">Load Case</button>
-    <input type="file" id="case_file_in" accept=".json" style="display:none" onchange="importCaseJson(event)" />
-    <button onclick="window.print()">Print / Save PDF</button>
-    <button class="workbench-only primary" id="payload_btn" onclick="copyChronovisorPayload()">Copy Lumen Audit Payload</button>
-  </div>
-</header>
-
-<div class="container">
-  <!-- CLEAN EXPLORER LANDING VIEW -->
-  <div class="explorer-only" style="display:flex; flex-direction:column; gap:14px;">
-    <div class="hero-box">
-      <h2>HISTORICAL REALITY &amp; EVIDENCE EXPLORER</h2>
-      <p style="color:#94a3b8; font-size:0.86rem; max-width:650px; margin:0 auto;">
-        Test any historical event, ancient text, lost site, or legend against hard archaeological, geographic, and linguistic constraints.
-      </p>
-      <div class="hero-input-row">
-        <input type="text" id="hero_target" value="Subeshi Cemetery (Turpan Basin)" placeholder="Enter a site, person, text, or mystery..." />
-        <button class="primary" id="hero_btn" onclick="runExplorerSearch()">Investigate</button>
-      </div>
-      <div id="hero_status" style="font-family:var(--mono); font-size:0.75rem; color:var(--emerald);">Ready — Click Investigate, or switch to Full Workbench above to inspect all 25 UCMS layers.</div>
-    </div>
-
-    <div class="brief-grid">
-      <div class="card"><h2>1. Best-Supported Reconstruction</h2><p id="brief_fit" style="font-size:0.86rem;">Enter a target above and click <strong>Investigate</strong> to generate a constraint-checked reconstruction.</p></div>
-      <div class="card"><h2>2. Hard Physical &amp; Historical Evidence</h2><p id="brief_hard" style="font-size:0.86rem;">Geography, climate, archaeology, and material culture anchors will appear here.</p></div>
-      <div class="card"><h2>3. Gaps, Redactions &amp; Myths Filtered Out</h2><p id="brief_gaps" style="font-size:0.86rem;">Modern projections, missing witnesses, and underdetermined claims will be separated here.</p></div>
-      <div class="card"><h2>4. Key Sources &amp; Next Clue to Watch</h2><p id="brief_next" style="font-size:0.86rem;">Peer-reviewed anchors and falsifiable next discoveries will appear here.</p></div>
-    </div>
-  </div>
   <!-- FULL ACADEMIC WORKBENCH CONTROLS & TABS -->
   <div class="control-bar workbench-only">
     <div>
@@ -196,7 +54,7 @@
       <div class="card">
         <h2><span>Primary Witness &amp; Script Token Extractor</span><span id="selected_tier_tag">SELECT ANCHOR</span></h2>
         <div class="pill-wrap" id="token_strip"></div>
-        <div class="reader-box" id="witness_reader">Select an anchor on the left to inspect its verified primary text and extracted tokens.</div>
+        <div class="reader-box" id="witness_reader" style="max-height:290px;">Select an anchor on the left to inspect its verified primary text and extracted tokens.</div>
       </div>
     </div>
   </div>
@@ -229,12 +87,12 @@
       <div class="grid-3" id="scenarios_grid"></div>
       <div class="grid-2" style="margin-top:6px;">
         <div>
-          <label class="field-lbl">Predictive Layer (Forward Constraint: What Undiscovered Evidence Must Exist Next?)</label>
-          <input type="text" id="predictive_next" placeholder="e.g., 2nd-century Greek witness from Oxyrhynchus or stratigraphically dated textile report..." style="width:100%;" />
+          <label class="field-lbl">Surgical Next Sweep Branches (002.1 / 002.2 — Forward Constraints)</label>
+          <input type="text" id="predictive_next" placeholder="Narrowest falsifiable branches for the next sweep..." style="width:100%;" />
         </div>
         <div>
-          <label class="field-lbl">Observer &amp; Distortion Audit (Who Made Official Claim, When &amp; With What Incentives?)</label>
-          <input type="text" id="observer_audit" placeholder="e.g., Modern sensationalist media label vs. primary archaeological record..." style="width:100%;" />
+          <label class="field-lbl">Rejected For Now &amp; Modern Overlays Quarantined (Do Not Upgrade)</label>
+          <input type="text" id="observer_audit" placeholder="Explicit conflations and later projections quarantined..." style="width:100%;" />
         </div>
       </div>
     </div>
@@ -290,3 +148,113 @@
 <script src="lenses.js"></script>
 </body>
 </html>
+const CHRONO_STATE = {
+  iteration: 1,
+  baseTarget: 'Subeshi Cemetery (Turpan Basin)',
+  chronovisorStateLedger: '',
+  lastParsed: null,
+  anchors: [],
+  filtered: [],
+  selected: null,
+  activeLenses: new Set(['Geospatial Lens', 'Archaeological Lens', 'Material/Technological Lens', 'Linguistic Micro-Chronology Lens', 'Distortion Lens', 'Speculation Sweep Lens']),
+  ucmsNotes: {},
+  scenarios: [
+    { name: 'Scenario A: Textual / Material Floor Fit', G: 0.90, L: 0.88, A: 0.87, T: 0.85, M: 0.80, P: 0.86, C: 0.88, pen: 0.04, notes: 'Anchored strictly to earliest recoverable physical & textual witnesses.' },
+    { name: 'Scenario B: Regional Ecological / Cultural Diffusion', G: 0.85, L: 0.82, A: 0.83, T: 0.84, M: 0.82, P: 0.80, C: 0.82, pen: 0.06, notes: 'Accounts for wider regional motif parallels without premature conflation.' },
+    { name: 'Scenario C: Modern / Sensationalist Overlay', G: 0.62, L: 0.52, A: 0.58, T: 0.65, M: 0.76, P: 0.60, C: 0.55, pen: 0.22, notes: 'Penalized for anachronistic back-projection stripped in Step 1.' }
+  ]
+};
+
+const LENSES_15 = [
+  'Geospatial Lens', 'Paleoclimate Lens', 'Archaeological Lens', 'Material/Technological Lens',
+  'Linguistic Micro-Chronology Lens', 'Textual/Redaction Lens', 'Onomastic Lens', 'Ritual/Religious Lens',
+  'Trade/Transmission Lens', 'Governance/Legitimacy Lens', 'Demographic/Migration Lens',
+  'Mythic-Continuity Lens', 'Distortion Lens', 'Astronomical Verification Lens', 'Speculation Sweep Lens'
+];
+
+const UCMS_25_LAYERS = [
+  { id: 1,  tier: 'hard',   name: 'L1. Geospatial Frame', q: 'Where could this physically exist?' },
+  { id: 2,  tier: 'hard',   name: 'L2. Climate / Ecology', q: 'Could this survive environmental bounds?' },
+  { id: 3,  tier: 'hard',   name: 'L3. Archaeology Substrate', q: 'What was materially present & in what sequence?' },
+  { id: 4,  tier: 'hard',   name: 'L4. Material / Technological', q: 'What could people actually build, move, or write?' },
+  { id: 5,  tier: 'strong', name: 'L5. Linguistic Stratigraphy', q: 'When & where does this language-form belong?' },
+  { id: 6,  tier: 'soft',   name: 'L6. Textual / Redaction', q: 'What is original, layered, edited, or suppressed?' },
+  { id: 7,  tier: 'soft',   name: 'L7. Myth / Cosmology', q: 'What symbolic memory survived rewriting?' },
+  { id: 8,  tier: 'strong', name: 'L8. Trade / Exchange', q: 'How did goods, scripts & ideas travel?' },
+  { id: 9,  tier: 'strong', name: 'L9. Governance / Power', q: 'Who had power to build, erase, or rewrite?' },
+  { id: 10, tier: 'strong', name: 'L10. Demographic / Migration', q: 'Which populations persisted, moved, or blended?' },
+  { id: 11, tier: 'soft',   name: 'L11. Ritual / Religious', q: 'What ritual behavior was structurally normal?' },
+  { id: 12, tier: 'soft',   name: 'L12. Memory / Erasure', q: 'What survived vs. what was hidden/overbuilt?' },
+  { id: 13, tier: 'soft',   name: 'L13. Astronomical Sky-Anchor', q: 'Do sky claims fit date, place & calendar?' },
+  { id: 14, tier: 'soft',   name: 'L14. Speculation Sweep Gate', q: 'Which parts are evidence vs. our own reach?' },
+  { id: 15, tier: 'hard',   name: 'L15. Bio-Genetic Continuity', q: 'Do aDNA/haplogroups confirm continuity?' },
+  { id: 16, tier: 'hard',   name: 'L16. Bio-Anthropological / Isotopes', q: 'Do diet/mobility isotopes match claims?' },
+  { id: 17, tier: 'hard',   name: 'L17. Economic / Energy Throughput', q: 'Could caloric/fuel capacity sustain this?' },
+  { id: 18, tier: 'hard',   name: 'L18. Infrastructure Persistence', q: 'What roads, canals & quarries endured?' },
+  { id: 19, tier: 'strong', name: 'L19. Information Density / Latency', q: 'Could copying/literacy propagate at claimed speed?' },
+  { id: 20, tier: 'soft',   name: 'L20. Cognitive / Symbolic Compression', q: 'Organic motif density vs. artificial construct?' },
+  { id: 21, tier: 'strong', name: 'L21. Temporal Drift / Calendar Integrity', q: 'Do intercalation & regional calendars align?' },
+  { id: 22, tier: 'soft',   name: 'L22. Acoustic / Oral Transmission', q: 'Could chant/poetic constraints preserve fidelity?' },
+  { id: 23, tier: 'hard',   name: 'L23. Environmental Imprint (Cores)', q: 'Do pollen, sediment & charcoal cores record it?' },
+  { id: 24, tier: 'strong', name: 'L24. Network Topology (Graph)', q: 'Does hub centrality & redundancy behave naturally?' },
+  { id: 25, tier: 'hard',   name: 'L25. Failure / Collapse Signature', q: 'How did the system break down physically?' }
+];
+
+function toggleChronoMode() {
+  const isExplorer = document.body.classList.toggle('explorer-mode');
+  const btn = document.getElementById('mode_toggle_btn');
+  if (btn) btn.textContent = isExplorer ? 'Mode: Explorer (Open Full Workbench)' : 'Mode: Full Workbench (Back to Explorer)';
+}
+
+function switchChronoTab(tabId, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('tab-' + tabId)?.classList.add('active');
+}
+
+async function computeDigest(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (_) {
+    return 'local-hash';
+  }
+}
+
+async function syncHoshiVault(forceRefresh = false) {
+  const statusEl = document.getElementById('vault_status');
+  statusEl.value = 'Syncing hoshi-engine/canon...';
+  const apiUrl = ['https', '://', 'api', '.', 'github', '.', 'com/repos/thefourceprinciples/hoshi-engine/contents/canon'].join('');
+  const items = [];
+  try {
+    const res = await fetch(apiUrl);
+    if (res.ok) {
+      const files = (await res.json()).filter(f => f.name && f.name.endsWith('.md') && !/^(CIVIC_|ANCHOR_ARTIFICIAL_|ANCHOR_BROWNFIELD_)/.test(f.name));
+      for (const f of files.slice(0, 40)) {
+        try {
+          const r = await fetch(f.download_url);
+          if (!r.ok) continue;
+          const text = await r.text();
+          const sha = await computeDigest(text);
+          const type = f.name.startsWith('VAULT_HUNT_') ? 'VAULT HUNT' : f.name.startsWith('STRATIGRAPHY_') ? 'STRATIGRAPHY' : 'PRIMARY ANCHOR';
+          const tier = /UNDERDETERMINED|MISSING WITNESS|TIER Q/i.test(text) && !/TIER A/i.test(text) ? 'Q' : /PATRISTIC|SECONDARY|TIER B/i.test(text) && !/TIER A/i.test(text) ? 'B' : 'A';
+          const title = f.name.replace(/^(ANCHOR_|VAULT_HUNT_|STRATIGRAPHY_)|\.md$/g, '').replace(/_/g, ' ');
+          items.push({ file: f.name, type, tier, title, text, sha });
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+
+  if (!items.length) {
+    items.push({
+      file: 'ANCHOR_BASELINE.md', type: 'PRIMARY ANCHOR', tier: 'A',
+      title: 'Chronovisor Living Coherence Atlas Ready',
+      text: 'Trigger Hoshi Sleep Cycle in hoshi-engine to populate ANCHOR_, VAULT_HUNT_, and STRATIGRAPHY_ dossiers.',
+      sha: await computeDigest('baseline')
+    });
+  }
+  CHRONO_STATE.anchors = items;
+  statusEl.value = `LIVE: ${items.length} Vault Anchors`;
+  filterWitnesses();
+}
