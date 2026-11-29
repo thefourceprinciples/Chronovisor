@@ -1,13 +1,17 @@
 const CHRONO_STATE = {
+  iteration: 1,
+  baseTarget: 'Subeshi Cemetery (Turpan Basin)',
+  chronovisorStateLedger: '',
+  lastParsed: null,
   anchors: [],
   filtered: [],
   selected: null,
-  activeLenses: new Set(['Stratigraphic Lens', 'Concordance Lens', 'Linguistic Micro-Chronology Lens', 'Distortion Lens', 'Shadow Lens', 'Speculation Sweep Lens']),
+  activeLenses: new Set(['Geospatial Lens', 'Archaeological Lens', 'Material/Technological Lens', 'Linguistic Micro-Chronology Lens', 'Distortion Lens', 'Speculation Sweep Lens']),
   ucmsNotes: {},
   scenarios: [
-    { name: 'Scenario A: Early Horizon', G: 0.90, L: 0.88, A: 0.85, T: 0.84, M: 0.80, P: 0.86, C: 0.87, pen: 0.04, notes: 'Fits primary physical & linguistic constraints with minimal redaction lag.' },
-    { name: 'Scenario B: Middle Synthesis Horizon', G: 0.88, L: 0.84, A: 0.82, T: 0.86, M: 0.85, P: 0.84, C: 0.83, pen: 0.06, notes: 'Accounts for secondary redactional smoothing across regional corridors.' },
-    { name: 'Scenario C: Late Retrojection', G: 0.72, L: 0.60, A: 0.65, T: 0.75, M: 0.78, P: 0.70, C: 0.64, pen: 0.18, notes: 'Penalized for linguistic anachronism and unsupported discontinuity.' }
+    { name: 'Scenario A: Textual / Material Floor Fit', G: 0.90, L: 0.88, A: 0.87, T: 0.85, M: 0.80, P: 0.86, C: 0.88, pen: 0.04, notes: 'Anchored strictly to earliest recoverable physical & textual witnesses.' },
+    { name: 'Scenario B: Regional Ecological / Cultural Diffusion', G: 0.85, L: 0.82, A: 0.83, T: 0.84, M: 0.82, P: 0.80, C: 0.82, pen: 0.06, notes: 'Accounts for wider regional motif parallels without premature conflation.' },
+    { name: 'Scenario C: Modern / Sensationalist Overlay', G: 0.62, L: 0.52, A: 0.58, T: 0.65, M: 0.76, P: 0.60, C: 0.55, pen: 0.22, notes: 'Penalized for anachronistic back-projection stripped in Step 1.' }
   ]
 };
 
@@ -154,7 +158,7 @@ function renderTimelineSvg() {
     { x: 110, band: 'Tier 1 Hard Bounds', label: 'Geospatial & Material', sub: 'L1–4, 15–18, 23, 25', color: '#34d399' },
     { x: 340, band: 'Tier 2 Strong Bounds', label: 'Linguistic & Network', sub: 'L5, 8–10, 19, 21, 24', color: '#38bdf8' },
     { x: 570, band: 'Tier 3 Soft Overlay', label: 'Textual & Mythic Memory', sub: 'L6–7, 11–13, 20, 22', color: '#f59e0b' },
-    { x: 790, band: 'Module 12 Gate', label: 'Speculation & Lacunae', sub: 'L14 // UNDERDETERMINED', color: '#fb7185' }
+    { x: 790, band: 'Module 12 Gate', label: 'Speculation & Lacunae', sub: 'L14 // DO NOT UPGRADE', color: '#fb7185' }
   ];
   document.getElementById('stratigraphy_svg').innerHTML = `
     <line x1="70" y1="66" x2="830" y2="66" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="5"/>
@@ -236,14 +240,16 @@ window.runChronoAutoSweep = async function() {
   const sweep = document.getElementById('sweep_level')?.value || 'Level 3 — Multi-Track Parallel Sweep';
   if (!target) return;
 
-  if (btn) btn.textContent = 'Sweeping...';
-  statusEl.value = `Auto-sweeping "${target.slice(0, 26)}"...`;
+  const iterTag = String(CHRONO_STATE.iteration).padStart(3, '0');
+  const nextTag = String(CHRONO_STATE.iteration + 1).padStart(3, '0');
+  if (btn) btn.textContent = `Sweeping (${iterTag})...`;
+  statusEl.value = `Running Sweep ${iterTag} on "${target.slice(0, 24)}"...`;
 
   let wikiBaseline = '';
   let wikiTitle = target;
   try {
-    const q = encodeURIComponent(target.split('(').at(0).trim());
-    const sRes = await fetch(`https://wikipedia.org{q}&format=json&origin=*`);
+    const cleanQuery = target.replace(/—\s*Sweep\s*\d+:.*$/i, '').split('(').at(0).trim();
+    const sRes = await fetch(`https://wikipedia.org{encodeURIComponent(cleanQuery)}&format=json&origin=*`);
     if (sRes.ok) {
       const sData = await sRes.json();
       const topTitle = sData?.query?.search?.at(0)?.title;
@@ -260,33 +266,20 @@ window.runChronoAutoSweep = async function() {
 
   let openAlexCites = [];
   try {
-    const oaRes = await fetch(`https://openalex.org{encodeURIComponent(target)}&per-page=3`);
+    const oaRes = await fetch(`https://openalex.org{encodeURIComponent(wikiTitle)}&per-page=3`);
     if (oaRes.ok) {
       const oaData = await oaRes.json();
       openAlexCites = (oaData.results || []).map(w => `${w.title} (${w.publication_year || 'n.d.'})`);
     }
   } catch (_) {}
 
-  const sysPrompt = `You are Chronovisor v2.2. Return ONLY valid raw JSON (no markdown) with keys:
-"envelope": "Date band | Geographic region & coordinates",
-"lenses": ["exact names from LENSES_15"],
-"ucms": { "1": "...", "2": "...", "3": "...", "4": "...", "5": "...", "6": "...", "7": "...", "8": "...", "9": "...", "10": "...", "11": "...", "12": "...", "13": "...", "14": "...", "15": "...", "16": "...", "17": "...", "18": "...", "19": "...", "20": "...", "21": "...", "22": "...", "23": "...", "24": "...", "25": "..." },
-"scenarios": [
-  { "name": "Scenario A: Primary Constraint Fit", "G": 0.88, "L": 0.85, "A": 0.86, "T": 0.82, "M": 0.78, "P": 0.84, "C": 0.86, "pen": 0.04, "notes": "1-sentence rationale" },
-  { "name": "Scenario B: Alternative Synthesis", "G": 0.84, "L": 0.80, "A": 0.82, "T": 0.84, "M": 0.82, "P": 0.80, "C": 0.81, "pen": 0.06, "notes": "1-sentence rationale" },
-  { "name": "Scenario C: Late / Sensationalist Overlay", "G": 0.65, "L": 0.55, "A": 0.60, "T": 0.68, "M": 0.75, "P": 0.62, "C": 0.58, "pen": 0.20, "notes": "1-sentence rationale" }
-],
-"predictiveNext": "What undiscovered physical or textual evidence would resolve remaining uncertainty",
-"observerAudit": "Who shaped the modern or ancient narrative and with what incentives"
-Populate ALL 25 UCMS keys ("1" through "25"); mark unattested details [UNDERDETERMINED].`;
-
-  const userPrompt = `TARGET: ${target}\nPROTOCOL: ${sweep}\nBASELINE (${wikiTitle}): ${wikiBaseline}\nSCHOLARSHIP: ${openAlexCites.join('; ')}`;
+  const sysPrompt = `You are Chronovisor v3.0 (modeled on UCMS-DRAC-RHONE-001 & 002). Return ONLY valid raw JSON with keys: "dossierId", "subtitle", "chain", "envelope", "lenses", "ucms", "narrativeSweep", "chronovisorState", "rejectedForNow", "nextBranches", "scenarios". Narrative must include: I. Strip Modern Overlay, II. Oldest Sequence & Nodes, III. Comparative Boundary, IV. Competing Hypotheses (H1-H4), V. CHRONOVISOR STATE, VI. Next Sweep (${nextTag}.1 & ${nextTag}.2).`;
+  const priorContext = CHRONO_STATE.chronovisorStateLedger ? `\nPRIOR STATE:\n${CHRONO_STATE.chronovisorStateLedger}` : '';
+  const userPrompt = `SWEEP: ${iterTag}\nTARGET: ${target}\nPROTOCOL: ${sweep}\nBASELINE (${wikiTitle}): ${wikiBaseline}\nSCHOLARSHIP: ${openAlexCites.join('; ')}${priorContext}`;
   let parsed = null;
-
   try {
     const apiKey = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').replace(/['"\s]/g, '');
     let rawReply = '';
-
     if (apiKey.startsWith('gsk_')) {
       const r = await fetch('https://groq.com', {
         method: 'POST',
@@ -296,96 +289,105 @@ Populate ALL 25 UCMS keys ("1" through "25"); mark unattested details [UNDERDETE
       const d = await r.json();
       rawReply = d?.choices?.at(0)?.message?.content || '';
     } else {
-      const compactQ = encodeURIComponent(`${sysPrompt}\n\n${userPrompt}`.slice(0, 1800));
+      const compactQ = encodeURIComponent(`${sysPrompt}\n\n${userPrompt}`.slice(0, 1850));
       const r = await fetch(`https://pollinations.ai{compactQ}?model=openai&seed=42`);
       if (r.ok) rawReply = await r.text();
     }
-
     const jsonMatch = rawReply.match(/\{[\s\S]*\}/);
     if (jsonMatch) parsed = JSON.parse(jsonMatch.at(0));
   } catch (_) {}
 
   if (!parsed) {
-    const sentences = (wikiBaseline || `${target} historical & archaeological reconnaissance sweep.`).split(/(?<=[.!?])\s+/);
+    const sentences = (wikiBaseline || `${target} primary forensic sweep.`).split(/(?<=[.!?])\s+/);
     const s1 = sentences.at(0) || target;
     const s2 = sentences.at(1) || '[UNDERDETERMINED — REQUIRES PRIMARY EXCAVATION / CORPUS]';
-    const s3 = sentences.at(2) || '[UNDERDETERMINED — TIER Q]';
-    const ucmsMap = {};
-    for (const layer of UCMS_25_LAYERS) {
-      if (layer.id === 1 || layer.id === 3) ucmsMap[layer.id] = s1;
-      else if (layer.id === 2 || layer.id === 4) ucmsMap[layer.id] = s2;
-      else if (layer.id === 12 || layer.id === 14) ucmsMap[layer.id] = `Distortion/Speculation Gate active on "${target}": ${s3}`;
-      else if (layer.id === 6 && openAlexCites.length) ucmsMap[layer.id] = `Peer-reviewed literature: ${openAlexCites.join(' | ')}`;
-      else ucmsMap[layer.id] = `[UNDERDETERMINED — AWAITING TIER-A WITNESS FOR ${layer.name.toUpperCase()}]`;
-    }
+    const shortId = `UCMS–${wikiTitle.toUpperCase().replace(/[^A-Z0-9]+/g, '–').slice(0, 18)}–${iterTag}`;
+    const stateBlock = `Hard anchor: ${wikiTitle} | Confirmed: ${s1} | Unresolved: Pre-anchor ancestry & missing primary inscriptions | Rejected for now: Modern sensationalist labels & unverified cross-cultural conflations.`;
+    const nextStr = `${nextTag}.1 — Material & Stratigraphic Substrate of ${wikiTitle} | ${nextTag}.2 — Comparative Motif & Boundary Architecture`;
+
     parsed = {
-      envelope: `${wikiTitle} | Verified Baseline Envelope`,
+      dossierId: shortId,
+      chain: `${wikiTitle} -> Primary Substrate -> Boundary Interface -> Later Projection`,
+      envelope: `${wikiTitle} | Verified Baseline Envelope (Sweep ${iterTag})`,
       lenses: ['Geospatial Lens', 'Archaeological Lens', 'Material/Technological Lens', 'Distortion Lens', 'Speculation Sweep Lens'],
-      ucms: ucmsMap,
-      scenarios: [
-        { name: 'Scenario A: Material & Stratigraphic Fit', G: 0.88, L: 0.82, A: 0.87, T: 0.80, M: 0.76, P: 0.83, C: 0.85, pen: 0.04, notes: s1.slice(0, 140) },
-        { name: 'Scenario B: Regional Cultural Diffusion', G: 0.84, L: 0.79, A: 0.83, T: 0.81, M: 0.80, P: 0.79, C: 0.81, pen: 0.06, notes: s2.slice(0, 140) },
-        { name: 'Scenario C: Modern / Sensationalist Projection', G: 0.62, L: 0.50, A: 0.55, T: 0.64, M: 0.78, P: 0.58, C: 0.54, pen: 0.22, notes: 'Penalized for anachronistic framing unsupported by Tier-1 hard constraints.' }
-      ],
-      predictiveNext: openAlexCites.length ? `Cross-examine primary datasets cited in: ${openAlexCites.at(0)}` : `Stratigraphic excavation report & radiometric/isotopic dataset for ${wikiTitle}.`,
-      observerAudit: `Baseline synthesized from Wikipedia (${wikiTitle}) & OpenAlex (${openAlexCites.length} scholarly works); modern sensationalist labels quarantined.`
+      ucms: { 1: s1, 2: s2, 3: s1, 4: s2, 6: openAlexCites.join(' | ') || '[AWAITING CRITICAL EDITION]', 12: 'Modern overlays stripped in Step I.', 14: 'Do Not Upgrade gate enforced.' },
+      chronovisorState: stateBlock,
+      rejectedForNow: 'Modern sensationalist labels & premature cross-cultural conflations (Do Not Upgrade).',
+      nextBranches: nextStr,
+      narrativeSweep: `${shortId} — Sweep ${iterTag}\n${wikiTitle} -> Primary Substrate -> Boundary Interface\n\nI. STRIP AWAY THE MODERN OVERLAY\n${s1}\n\nII. PHYSICAL / MATERIAL SUBSTRATE\n${s2}\n\nIII. COMPETING HYPOTHESES (H1–H3)\n- H1 (Material Substrate): Strongly plausible.\n- H2 (Ritual/Social Role): Plausible pending context.\n- H3 (Modern Overlay): Rejected.\n\n---\nCHRONOVISOR STATE (${iterTag})\n${stateBlock}\n\n---\nWHERE THE CHRONOVISOR GOES NEXT\n- ${nextStr.replace(' | ', '\n- ')}`,
+      scenarios: CHRONO_STATE.scenarios
     };
   }
 
+  CHRONO_STATE.lastParsed = parsed;
+  CHRONO_STATE.chronovisorStateLedger = parsed.chronovisorState || CHRONO_STATE.chronovisorStateLedger;
   if (parsed.envelope) document.getElementById('env_lock').value = parsed.envelope;
   if (Array.isArray(parsed.lenses)) CHRONO_STATE.activeLenses = new Set(parsed.lenses.filter(l => LENSES_15.includes(l)));
   if (parsed.ucms && typeof parsed.ucms === 'object') {
-    CHRONO_STATE.ucmsNotes = {};
     for (const [k, v] of Object.entries(parsed.ucms)) CHRONO_STATE.ucmsNotes[Number(k)] = String(v);
   }
   if (Array.isArray(parsed.scenarios) && parsed.scenarios.length) CHRONO_STATE.scenarios = parsed.scenarios;
-  if (parsed.predictiveNext) document.getElementById('predictive_next').value = parsed.predictiveNext;
-  if (parsed.observerAudit) document.getElementById('observer_audit').value = parsed.observerAudit;
+  if (parsed.nextBranches) document.getElementById('predictive_next').value = parsed.nextBranches;
+  if (parsed.rejectedForNow) document.getElementById('observer_audit').value = parsed.rejectedForNow;
 
   renderLensesAndUcms('ALL');
   renderAdjudicator();
-  statusEl.value = `AUTO-SWEPT: ${Object.keys(CHRONO_STATE.ucmsNotes).length}/25 UCMS Layers Populated`;
+  statusEl.value = `SWEEP ${iterTag} LOCKED: ${parsed.dossierId || 'UCMS'}`;
   if (btn) btn.textContent = 'Run Auto-Sweep';
 };
-
-window.runExplorerSearch = async function() {
+window.runExplorerSearch = async function(resetIteration = true) {
   const heroVal = (document.getElementById('hero_target')?.value || '').trim();
   if (!heroVal) return;
+  if (resetIteration) {
+    CHRONO_STATE.iteration = 1;
+    CHRONO_STATE.baseTarget = heroVal.replace(/—\s*Sweep\s*\d+:.*$/i, '').trim();
+    CHRONO_STATE.chronovisorStateLedger = '';
+    CHRONO_STATE.ucmsNotes = {};
+  }
   document.getElementById('target_lock').value = heroVal;
   const hStatus = document.getElementById('hero_status');
   const hBtn = document.getElementById('hero_btn');
-  hBtn.textContent = 'Investigating...';
-  hStatus.textContent = `Checking hard evidence constraints for "${heroVal}"...`;
+  const iterTag = String(CHRONO_STATE.iteration).padStart(3, '0');
+  const nextTag = String(CHRONO_STATE.iteration + 1).padStart(3, '0');
 
+  if (hBtn) hBtn.textContent = `Sweeping (${iterTag})...`;
+  hStatus.textContent = `Running Chronovisor Sweep ${iterTag} — stripping overlays & locking state ledger...`;
   await window.runChronoAutoSweep();
 
-  const scored = [...CHRONO_STATE.scenarios].map(s => ({ ...s, S: computeScenarioScore(s) })).sort((a, b) => b.S - a.S);
-  const top = scored.at(0);
-  document.getElementById('brief_fit').innerHTML = `<strong>${document.getElementById('env_lock').value}</strong><br/><br/>${top ? `${top.name} (Confidence Score: ${top.S.toFixed(2)}): ${top.notes}` : ''}`;
-  document.getElementById('brief_hard').textContent = [CHRONO_STATE.ucmsNotes[1], CHRONO_STATE.ucmsNotes[2], CHRONO_STATE.ucmsNotes[3], CHRONO_STATE.ucmsNotes[4]].filter(Boolean).join(' • ') || 'Awaiting Tier-1 physical records.';
-  document.getElementById('brief_gaps').textContent = [CHRONO_STATE.ucmsNotes[12], CHRONO_STATE.ucmsNotes[14], document.getElementById('observer_audit').value].filter(Boolean).join(' • ') || 'No distortion flags triggered.';
-  document.getElementById('brief_next').textContent = document.getElementById('predictive_next').value || 'Cross-check primary archaeological & textual archives.';
+  const p = CHRONO_STATE.lastParsed || {};
+  document.getElementById('dossier_id_tag').textContent = p.dossierId || `UCMS–${iterTag}`;
+  document.getElementById('brief_fit').innerHTML = `<strong>${p.chain || document.getElementById('env_lock').value}</strong><br/><br/>${CHRONO_STATE.scenarios.at(0)?.notes || ''}`;
+  document.getElementById('brief_hard').textContent = [CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes].filter(Boolean).join(' • ') || 'Awaiting Tier-1 physical records.';
+  document.getElementById('brief_gaps').textContent = p.rejectedForNow || document.getElementById('observer_audit').value || 'Do Not Upgrade gate active.';
+  document.getElementById('brief_next').textContent = p.nextBranches || document.getElementById('predictive_next').value || '';
+  document.getElementById('explorer_dossier').textContent = p.narrativeSweep || '';
 
-  hStatus.textContent = `Complete — Click "Mode: Explorer (Open Full Workbench)" above to inspect all 25 UCMS layers & lenses.`;
-  hBtn.textContent = 'Investigate';
+  if (hBtn) hBtn.textContent = 'Investigate (001)';
+  const nextBtn = document.getElementById('next_sweep_btn');
+  if (nextBtn) nextBtn.textContent = `Next Sweep (${nextTag})`;
+  hStatus.textContent = `Sweep ${iterTag} Complete — Click "Next Sweep (${nextTag})" to push beneath this floor, or open Full Workbench.`;
 };
+
+window.runNextSweep = async function() {
+  CHRONO_STATE.iteration += 1;
+  const nextTag = String(CHRONO_STATE.iteration).padStart(3, '0');
+  const branchHint = (document.getElementById('predictive_next')?.value || '').split('|').at(0).trim();
+  document.getElementById('hero_target').value = `${CHRONO_STATE.baseTarget} — Sweep ${nextTag}: ${branchHint.slice(0, 72)}`;
+  await window.runExplorerSearch(false);
+};
+
 window.exportCaseJson = function() {
   const caseData = {
-    version: 'Chronovisor-v2.2',
-    savedAt: new Date().toISOString(),
-    target: document.getElementById('target_lock')?.value || '',
-    envelope: document.getElementById('env_lock')?.value || '',
-    sweepLevel: document.getElementById('sweep_level')?.value || '',
-    activeLenses: [...CHRONO_STATE.activeLenses],
-    ucmsNotes: CHRONO_STATE.ucmsNotes,
-    scenarios: CHRONO_STATE.scenarios,
-    predictiveNext: document.getElementById('predictive_next')?.value || '',
-    observerAudit: document.getElementById('observer_audit')?.value || ''
+    version: 'Chronovisor-v3.0', iteration: CHRONO_STATE.iteration, baseTarget: CHRONO_STATE.baseTarget,
+    chronovisorStateLedger: CHRONO_STATE.chronovisorStateLedger, savedAt: new Date().toISOString(),
+    target: document.getElementById('target_lock')?.value || '', envelope: document.getElementById('env_lock')?.value || '',
+    activeLenses: [...CHRONO_STATE.activeLenses], ucmsNotes: CHRONO_STATE.ucmsNotes, scenarios: CHRONO_STATE.scenarios,
+    predictiveNext: document.getElementById('predictive_next')?.value || '', observerAudit: document.getElementById('observer_audit')?.value || '',
+    lastParsed: CHRONO_STATE.lastParsed
   };
-  const blob = new Blob([JSON.stringify(caseData, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `Chronovisor_Case_${new Date().toISOString().slice(0, 10)}.json`;
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(caseData, null, 2)], { type: 'application/json' }));
+  a.download = `Chronovisor_Sweep_${String(CHRONO_STATE.iteration).padStart(3, '0')}.json`;
   a.click();
 };
 
@@ -396,17 +398,18 @@ window.importCaseJson = function(ev) {
   reader.onload = e => {
     try {
       const data = JSON.parse(String(e.target.result || '{}'));
+      if (data.iteration) CHRONO_STATE.iteration = data.iteration;
+      if (data.baseTarget) CHRONO_STATE.baseTarget = data.baseTarget;
+      if (data.chronovisorStateLedger) CHRONO_STATE.chronovisorStateLedger = data.chronovisorStateLedger;
       if (data.target) { document.getElementById('target_lock').value = data.target; document.getElementById('hero_target').value = data.target; }
       if (data.envelope) document.getElementById('env_lock').value = data.envelope;
-      if (data.sweepLevel) document.getElementById('sweep_level').value = data.sweepLevel;
       if (Array.isArray(data.activeLenses)) CHRONO_STATE.activeLenses = new Set(data.activeLenses);
       if (data.ucmsNotes) CHRONO_STATE.ucmsNotes = data.ucmsNotes;
       if (Array.isArray(data.scenarios)) CHRONO_STATE.scenarios = data.scenarios;
       if (data.predictiveNext) document.getElementById('predictive_next').value = data.predictiveNext;
       if (data.observerAudit) document.getElementById('observer_audit').value = data.observerAudit;
-      renderLensesAndUcms('ALL');
-      renderAdjudicator();
-      document.getElementById('vault_status').value = `LOADED LOCAL CASE: ${file.name}`;
+      if (data.lastParsed) { CHRONO_STATE.lastParsed = data.lastParsed; document.getElementById('explorer_dossier').textContent = data.lastParsed.narrativeSweep || ''; }
+      renderLensesAndUcms('ALL'); renderAdjudicator();
     } catch (_) {}
   };
   reader.readAsText(file);
@@ -414,40 +417,12 @@ window.importCaseJson = function(ev) {
 
 async function copyChronovisorPayload() {
   const btn = document.getElementById('payload_btn');
-  const item = CHRONO_STATE.selected;
-  const target = document.getElementById('target_lock')?.value || 'Target';
-  const env = document.getElementById('env_lock')?.value || 'Envelope';
-  const sweep = document.getElementById('sweep_level')?.value || 'Level 3 — Multi-Track Parallel Sweep';
-  const pred = document.getElementById('predictive_next')?.value || '';
-  const obs = document.getElementById('observer_audit')?.value || '';
-  const scored = CHRONO_STATE.scenarios.map(s => ({ ...s, S: computeScenarioScore(s) })).sort((a, b) => b.S - a.S);
-  const margin = scored.length > 1 ? scored.at(0).S - scored.at(1).S : 1;
-  const ucmsFilled = UCMS_25_LAYERS.filter(l => (CHRONO_STATE.ucmsNotes[l.id] || '').trim()).map(l => `- **${l.name} [${l.tier.toUpperCase()}]:** ${CHRONO_STATE.ucmsNotes[l.id]}`);
-
-  const raw = [
-    `# CHRONOVISOR v2.2 CANONICAL RECONSTRUCTION PAYLOAD`,
-    `- **A. Target:** ${target}`,
-    `- **B. Temporal & Geospatial Envelope / Node(t):** ${env}`,
-    `- **Sweep Protocol:** ${sweep}`,
-    `- **C. Active 15-Lens Stack:** ${[...CHRONO_STATE.activeLenses].join(', ')}`,
-    `- **D. Primary Vault Witness:** ${item ? `${item.title} (\`${item.file}\` | TIER ${item.tier} | SHA256: \`${item.sha.slice(0, 16)}...\`)` : 'None selected'}`,
-    `- **E. Candidate Scenarios & Coherence Score (S):**\n${scored.map(s => `  - ${s.name}: **S = ${s.S.toFixed(3)}** (${s.notes})`).join('\n')}`,
-    `- **F/G. Adjudication Verdict:** ${margin < 0.08 ? `UNDERDETERMINED (Margin ${margin.toFixed(3)} < 0.080)` : `Leading Fit: ${scored.at(0).name} (S = ${scored.at(0).S.toFixed(3)})`}`,
-    obs ? `- **H. Observer & Distortion Audit:** ${obs}` : '',
-    pred ? `- **J. Next Discovery Needed (Predictive Constraint):** ${pred}` : '',
-    ucmsFilled.length ? `\n## POPULATED UCMS CONSTRAINT LAYERS\n${ucmsFilled.join('\n')}` : '',
-    item ? `\n## VERIFIED WITNESS EXCERPT\n${item.text.slice(0, 2200)}` : ''
-  ].filter(Boolean).join('\n');
-
+  const p = CHRONO_STATE.lastParsed || {};
+  const raw = `# ${p.dossierId || 'CHRONOVISOR v3.0'} SWEEP PAYLOAD\n- **Target:** ${document.getElementById('target_lock')?.value || ''}\n- **CHRONOVISOR STATE:** ${CHRONO_STATE.chronovisorStateLedger}\n\n${p.narrativeSweep || ''}`;
   const sha = await computeDigest(raw);
-  const payload = `${raw}\n\n---\n**SHA-256 Provenance Digest:** \`${sha}\`\n*Ready for Lumen 1. Detective (Anti-Pareidolia Audit) or Stack: Primary Forensics.*`;
-  await navigator.clipboard.writeText(payload);
+  await navigator.clipboard.writeText(`${raw}\n\n---\n**SHA-256 Digest:** \`${sha}\`\n*Ready for Lumen 1. Detective.*`);
   btn.textContent = 'Copied SHA-256 Payload!';
   setTimeout(() => { btn.textContent = 'Copy Lumen Audit Payload'; }, 2200);
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  renderLensesAndUcms('ALL');
-  renderAdjudicator();
-  syncHoshiVault(false);
-});
+window.addEventListener('DOMContentLoaded', () => { renderLensesAndUcms('ALL'); renderAdjudicator(); syncHoshiVault(false); });
