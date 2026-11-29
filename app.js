@@ -56,6 +56,23 @@ function toggleChronoMode() {
   if (btn) btn.textContent = isExplorer ? 'Mode: Explorer (Open Full Workbench)' : 'Mode: Full Workbench (Back to Explorer)';
 }
 
+window.setChronoApiKey = function() {
+  const current = localStorage.getItem('LUMEN_GEMINI_KEY') || '';
+  const entered = prompt('Paste your Groq API Key (gsk_...) for full 3,000-word Chronovisor sweeps (stored locally in your browser):', current);
+  if (entered !== null) {
+    const clean = entered.replace(/['"\s]/g, '');
+    if (clean) localStorage.setItem('LUMEN_GEMINI_KEY', clean);
+    else localStorage.removeItem('LUMEN_GEMINI_KEY');
+    updateKeyBadge();
+  }
+};
+
+function updateKeyBadge() {
+  const btn = document.getElementById('apikey_btn');
+  const k = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').trim();
+  if (btn) btn.textContent = k.startsWith('gsk_') ? 'API Key: Groq Active' : 'Set API Key';
+}
+
 function switchChronoTab(tabId, el) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
