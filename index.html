@@ -128,15 +128,15 @@
         Strip away later overlays, recover the earliest textual or material floor, extract functional nodes, and lock a persistent <strong>CHRONOVISOR STATE</strong> ledger before launching the <strong>Next Sweep</strong>.
       </p>
       <div class="hero-input-row">
-        <input type="text" id="hero_target" value="Subeshi Cemetery (Turpan Basin)" placeholder="Enter a site, person, text, or mystery..." />
+        <input type="text" id="hero_target" value="" placeholder="Enter any historical figure, text, site, or mystery (e.g., Mani, Gospel of Mary, Drac of the Rhône)..." />
         <button class="primary" id="hero_btn" onclick="runExplorerSearch(true)">Investigate (001)</button>
         <button id="next_sweep_btn" onclick="runNextSweep()">Next Sweep (002)</button>
       </div>
-      <div id="hero_status" style="font-family:var(--mono); font-size:0.75rem; color:var(--emerald);">Ready — Click Investigate (001) to establish the textual/material floor, then Next Sweep (002) to push beneath it.</div>
+      <div id="hero_status" style="font-family:var(--mono); font-size:0.75rem; color:var(--emerald);">Ready — Enter any target above and click Investigate (001).</div>
     </div>
 
     <div class="brief-grid">
-      <div class="card"><h2>1. Textual / Material Floor &amp; Chain</h2><p id="brief_fit" style="font-size:0.86rem;">Click <strong>Investigate (001)</strong> above to strip away modern overlays and lock the earliest anchor.</p></div>
+      <div class="card"><h2>1. Textual / Material Floor &amp; Chain</h2><p id="brief_fit" style="font-size:0.86rem;">Enter a target above and click <strong>Investigate (001)</strong> to strip away modern overlays and lock the earliest anchor.</p></div>
       <div class="card"><h2>2. Hard Physical &amp; Environmental Substrate</h2><p id="brief_hard" style="font-size:0.86rem;">Geospatial, ecological, archaeological, and material constraints will appear here.</p></div>
       <div class="card"><h2>3. Rejected For Now &amp; Unresolved Gaps</h2><p id="brief_gaps" style="font-size:0.86rem;">Explicit negative results (<strong>Do Not Upgrade</strong>) and missing historical bridges appear here.</p></div>
       <div class="card"><h2>4. Surgical Next Sweep Branches (002.1 / 002.2)</h2><p id="brief_next" style="font-size:0.86rem;">Targeted sub-branches for the next sweep iteration will appear here.</p></div>
@@ -145,7 +145,7 @@
     <div class="card">
       <h2><span>Canonical Chronovisor Sweep Dossier &amp; Persistent State Ledger</span><span id="dossier_id_tag">UCMS–001</span></h2>
       <div class="reader-box" id="explorer_dossier" style="font-family:var(--ui); font-size:0.88rem;">
-        Click <strong>Investigate (001)</strong> above to generate a full multi-stage Chronovisor sweep with state-transition arrows, functional nodes, competing hypotheses (H1–H4), and a persistent <strong>CHRONOVISOR STATE</strong> block.
+        Enter any target above and click <strong>Investigate (001)</strong> to generate a full multi-stage Chronovisor sweep with state-transition arrows, functional nodes, competing hypotheses (H1–H5), and a persistent <strong>CHRONOVISOR STATE</strong> block.
       </div>
     </div>
   </div>
@@ -153,11 +153,11 @@
   <div class="control-bar workbench-only">
     <div>
       <label>Target Object (Person / Event / Site / Text / Claim)</label>
-      <input type="text" id="target_lock" value="Subeshi Cemetery (Turpan Basin)" />
+      <input type="text" id="target_lock" value="" placeholder="Enter target..." />
     </div>
     <div>
       <label>Temporal &amp; Geospatial Envelope / Node(t)</label>
-      <input type="text" id="env_lock" value="c. 400–200 BCE | Toyoq Gorge, Turpan Basin, Xinjiang" />
+      <input type="text" id="env_lock" value="" placeholder="Auto-populated on sweep..." />
     </div>
     <div>
       <label>Advanced Sweep Protocol (vNext)</label>
@@ -173,7 +173,7 @@
     </div>
     <div>
       <label>Search Vault &amp; Sync Status</label>
-      <input type="text" id="search_input" placeholder="Search canon..." oninput="filterWitnesses()" />
+      <input type="text" id="search_input" placeholder="Search historical canon..." oninput="filterWitnesses()" />
       <input type="text" id="vault_status" value="Initializing..." readonly style="margin-top:4px; font-size:0.7rem;" />
     </div>
   </div>
@@ -194,7 +194,7 @@
     </div>
     <div class="grid-2">
       <div class="card">
-        <h2><span>Indexed Hoshi Canon Anchors</span><span id="anchor_count">0 Anchors</span></h2>
+        <h2><span>Indexed Hoshi Historical Anchors</span><span id="anchor_count">0 Anchors</span></h2>
         <div style="overflow-x:auto; max-height:340px;">
           <table>
             <thead><tr><th>Tier</th><th>Type</th><th>Witness / Anchor</th><th>SHA-256</th></tr></thead>
@@ -205,7 +205,7 @@
       <div class="card">
         <h2><span>Primary Witness &amp; Script Token Extractor</span><span id="selected_tier_tag">SELECT ANCHOR</span></h2>
         <div class="pill-wrap" id="token_strip"></div>
-        <div class="reader-box" id="witness_reader" style="max-height:290px;">Select an anchor on the left to inspect its verified primary text and extracted tokens.</div>
+        <div class="reader-box" id="witness_reader" style="max-height:290px;">Click any historical anchor row on the left to inspect its verified primary text and extracted Greek/Coptic/Hebrew tokens.</div>
       </div>
     </div>
   </div>
