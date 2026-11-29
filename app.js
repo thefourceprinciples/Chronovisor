@@ -439,4 +439,4 @@ async function copyChronovisorPayload() {
   setTimeout(() => { btn.textContent = 'Copy Lumen Audit Payload'; }, 2200);
 }
 
-window.addEventListener('DOMContentLoaded', () => { renderLensesAndUcms('ALL'); renderAdjudicator(); syncHoshiVault(false); });
+window.addEventListener('DOMContentLoaded', () => { updateKeyBadge(); renderLensesAndUcms('ALL'); renderAdjudicator(); syncHoshiVault(false); });
