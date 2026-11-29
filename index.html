@@ -98,6 +98,7 @@
   </div>
   <div class="actions">
     <button onclick="syncHoshiVault(true)">Sync Hoshi Vault</button>
+    <button class="primary" id="autosweep_btn" onclick="runChronoAutoSweep()">Run Auto-Sweep</button>
     <button onclick="exportCaseJson()">Save Case (.json)</button>
     <button onclick="document.getElementById('case_file_in').click()">Load Case</button>
     <input type="file" id="case_file_in" accept=".json" style="display:none" onchange="importCaseJson(event)" />
