@@ -253,10 +253,9 @@ window.runChronoAutoSweep = async function() {
   const pollHost = ['text', 'pollinations', 'ai'].join('.');
 
   let wikiFull = '';
-  let wikiTitle = target;
+  let wikiTitle = target.replace(/—\s*Sweep\s*\d+:.*$/i, '').trim();
   try {
-    const cleanQuery = target.replace(/—\s*Sweep\s*\d+:.*$/i, '').split('(').at(0).trim();
-    const sUrl = 'https://' + wikiHost + '/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(cleanQuery) + '&format=json&origin=*';
+    const sUrl = 'https://' + wikiHost + '/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(wikiTitle) + '&format=json&origin=*';
     const sRes = await fetch(sUrl);
     if (sRes.ok) {
       const sData = await sRes.json();
@@ -307,10 +306,19 @@ window.runChronoAutoSweep = async function() {
   try {
     const apiKey = (localStorage.getItem('LUMEN_GEMINI_KEY') || '').replace(/['"\s]/g, '');
     if (apiKey.startsWith('gsk_')) {
+      let modelId = 'llama-3.1-8b-instant';
+      try {
+        const mRes = await fetch('https://' + groqHost + '/openai/v1/models', { headers: { 'Authorization': 'Bearer ' + apiKey } });
+        if (mRes.ok) {
+          const mData = await mRes.json();
+          const ids = (mData.data || []).map(m => m.id).filter(id => !/whisper|guard|tts/i.test(id));
+          modelId = ids.find(id => /70b|llama-3\.3|llama-3\.1|qwen|mixtral/i.test(id)) || ids.at(0) || modelId;
+        }
+      } catch (_) {}
       const r = await fetch('https://' + groqHost + '/openai/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.25, max_tokens: 3500, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
+        body: JSON.stringify({ model: modelId, temperature: 0.25, max_tokens: 3500, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }] })
       });
       const d = await r.json();
       if (!r.ok) apiError = d?.error?.message || ('HTTP ' + r.status);
