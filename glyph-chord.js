@@ -601,3 +601,102 @@ async function gcExportEntrainmentManifest() {
 }
 
 document.addEventListener("DOMContentLoaded", initGlyphChordModule);
+
+/* === LUMEN (1. DETECTIVE) <-> CHRONOVISOR v3.0 LIVE BROADCASTCHANNEL BRIDGE === */
+(function initChronovisorLumenLiveBridge() {
+  if (!('BroadcastChannel' in window)) return;
+  const cvChan = new BroadcastChannel('lumen-chronovisor-bridge');
+
+  function getLiveScenarioMargin() {
+    if (typeof CHRONO_STATE === 'undefined' || !Array.isArray(CHRONO_STATE.scenarios)) return '0.080+';
+    const scores = CHRONO_STATE.scenarios
+      .map(sc => typeof computeScenarioScore === 'function' ? computeScenarioScore(sc) : 0.85)
+      .sort((a, b) => b - a);
+    const margin = scores.length > 1 ? Math.max(0, scores[0] - scores[1]) : 1;
+    return margin.toFixed(3);
+  }
+
+  async function broadcastSweepToLumen(customLabel = null) {
+    try {
+      const target = customLabel
+        || document.getElementById('target_lock')?.value?.trim()
+        || document.getElementById('hero_target')?.value?.trim()
+        || 'Chronovisor UCMS Case';
+      const margin = getLiveScenarioMargin();
+      const parsed = typeof CHRONO_STATE !== 'undefined' ? (CHRONO_STATE.lastParsed || {}) : {};
+      const ledger = typeof CHRONO_STATE !== 'undefined' ? (CHRONO_STATE.chronovisorStateLedger || '') : '';
+      const lenses = typeof CHRONO_STATE !== 'undefined' ? [...(CHRONO_STATE.activeLenses || new Set())] : new Array();
+      const narrative = parsed.narrativeSweep || document.getElementById('explorer_dossier')?.textContent || '';
+      const digest = await gcSha256(`${target}|${margin}|${ledger}|${narrative.slice(0, 1200)}`);
+
+      cvChan.postMessage({
+        kind: 'CHRONOVISOR_AUDIT',
+        target,
+        margin,
+        sha256: digest,
+        timestamp: new Date().toISOString(),
+        payload: {
+          schema: 'chronovisor-ucms-v3.0',
+          target,
+          dossierId: parsed.dossierId || 'UCMS-LIVE',
+          margin,
+          underdetermined_gate: Number(margin) < 0.08,
+          active_lenses: lenses,
+          chronovisor_state_ledger: ledger,
+          ucms_notes: typeof CHRONO_STATE !== 'undefined' ? CHRONO_STATE.ucmsNotes : {},
+          narrative_sweep: narrative.slice(0, 6000),
+          sha256: digest
+        }
+      });
+    } catch (_) {}
+  }
+
+  // Hook into Run Auto-Sweep, Explorer Search, Copy Lumen Audit Payload, and Glyph-Chord selection
+  const origAutoSweep = window.runChronoAutoSweep;
+  if (typeof origAutoSweep === 'function') {
+    window.runChronoAutoSweep = async function() {
+      await origAutoSweep.apply(this, arguments);
+      await broadcastSweepToLumen();
+    };
+  }
+
+  const origCopyPayload = window.copyChronovisorPayload;
+  if (typeof origCopyPayload === 'function') {
+    window.copyChronovisorPayload = async function() {
+      await origCopyPayload.apply(this, arguments);
+      await broadcastSweepToLumen();
+    };
+  }
+
+  const origGcSelect = window.gcSelectCase;
+  if (typeof origGcSelect === 'function') {
+    window.gcSelectCase = function(i) {
+      origGcSelect.apply(this, arguments);
+      const c = typeof GC_CASES !== 'undefined' ? GC_CASES[i] : null;
+      if (c) {
+        cvChan.postMessage({
+          kind: 'CHRONOVISOR_AUDIT',
+          target: `${c.code} (${c.title})`,
+          margin: `CSI ${Number(c.csi || 0).toFixed(2)}`,
+          timestamp: new Date().toISOString(),
+          payload: c
+        });
+      }
+    };
+  }
+
+  // Listen for incoming targets dispatched directly from Lumen (1. Detective)
+  cvChan.onmessage = async ev => {
+    const msg = ev.data;
+    if (!msg || msg.kind !== 'LUMEN_CHRONOVISOR_DISPATCH' || !msg.target) return;
+    const heroIn = document.getElementById('hero_target');
+    const lockIn = document.getElementById('target_lock');
+    if (heroIn) heroIn.value = msg.target;
+    if (lockIn) lockIn.value = msg.target;
+    if (typeof window.runExplorerSearch === 'function') {
+      await window.runExplorerSearch(true);
+    }
+  };
+
+  setTimeout(() => broadcastSweepToLumen(), 1000);
+})();
