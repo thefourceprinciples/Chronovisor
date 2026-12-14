@@ -415,7 +415,7 @@ async function gcPlantToHoshiAlmanac() {
     localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(seeds));
     if (bar) {
       bar.style.color = "var(--emerald)";
-      bar.innerHTML = `✅ Planted as <strong>${frId}</strong> in Hoshi Farmer's Almanac! <a href="https://github.io" target="_blank" style="color:var(--sky); text-decoration:underline;">Open Hoshi Garden →</a>`;
+      bar.innerHTML = `✅ Planted as <strong>${frId}</strong> in Hoshi Farmer's Almanac! <a href="https://thefourceprinciples.github.io/Lumen/" target="_blank" style="color:var(--sky); text-decoration:underline;">Open Hoshi Garden →</a>`;
     }
   } catch (err) {
     if (bar) {
