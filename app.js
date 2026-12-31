@@ -104,7 +104,7 @@ async function syncHoshiVault() {
           const type = f.name.startsWith('VAULT_HUNT_') ? 'VAULT HUNT' : f.name.startsWith('STRATIGRAPHY_') ? 'STRATIGRAPHY' : 'PRIMARY ANCHOR';
           const tier = /UNDERDETERMINED|MISSING WITNESS|TIER Q/i.test(text) && !/TIER A/i.test(text) ? 'Q' : /PATRISTIC|SECONDARY|TIER B/i.test(text) && !/TIER A/i.test(text) ? 'B' : 'A';
           const title = f.name.replace(/^(ANCHOR_|VAULT_HUNT_|STRATIGRAPHY_)|\.md$/g, '').replace(/_/g, ' ');
-          items.push({ file: f.name, type, tier, title, text, sha });
+          items.push({ file: f.name, type, tier, title, text, sha, source_url: f.download_url, sha_scope: 'sha256-of-decoded-utf8-source-text' });
         } catch (_) {}
       }
     }
@@ -125,16 +125,38 @@ function filterWitnesses() {
 function renderAnchorsTable() {
   const tbody = document.getElementById('anchors_tbody');
   document.getElementById('anchor_count').textContent = CHRONO_STATE.filtered.length + ' Anchors';
+  tbody.replaceChildren();
   if (!CHRONO_STATE.filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="4">No historical anchors loaded yet.</td></tr>';
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 4;
+    cell.textContent = 'No historical anchors loaded yet.';
+    row.appendChild(cell);
+    tbody.appendChild(row);
     return;
   }
-  tbody.innerHTML = CHRONO_STATE.filtered.map((a, idx) =>
-    '<tr class="' + (CHRONO_STATE.selected === a ? 'selected' : '') + '" onclick="selectAnchor(' + idx + ')">' +
-      '<td><span class="tier-badge tier-' + a.tier + '">TIER ' + a.tier + '</span></td>' +
-      '<td>' + a.type + '</td><td><strong>' + a.title + '</strong></td><td><code>' + a.sha.slice(0, 10) + '</code></td>' +
-    '</tr>'
-  ).join('');
+  CHRONO_STATE.filtered.forEach((anchor, index) => {
+    const row = document.createElement('tr');
+    row.className = CHRONO_STATE.selected === anchor ? 'selected' : '';
+    row.addEventListener('click', () => window.selectAnchor(index));
+    const tierCell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'tier-badge tier-' + anchor.tier;
+    badge.textContent = 'TIER ' + anchor.tier;
+    tierCell.appendChild(badge);
+    const typeCell = document.createElement('td');
+    typeCell.textContent = anchor.type;
+    const titleCell = document.createElement('td');
+    const title = document.createElement('strong');
+    title.textContent = anchor.title;
+    titleCell.appendChild(title);
+    const digestCell = document.createElement('td');
+    const digest = document.createElement('code');
+    digest.textContent = String(anchor.sha || '').slice(0, 10);
+    digestCell.appendChild(digest);
+    row.append(tierCell, typeCell, titleCell, digestCell);
+    tbody.appendChild(row);
+  });
 }
 
 window.selectAnchor = function(idx) {
@@ -154,9 +176,21 @@ function renderWitnessInspector() {
   if (!item) return;
   document.getElementById('selected_tier_tag').textContent = 'TIER ' + item.tier + ' // ' + item.type;
   const tokens = extractForensicTokens(item.text);
-  document.getElementById('token_strip').innerHTML = tokens.length
-    ? tokens.map(t => '<span class="pill on">' + t + '</span>').join('')
-    : '<span class="pill">No Greek/Coptic/Hebrew tokens detected in excerpt</span>';
+  const tokenStrip = document.getElementById('token_strip');
+  tokenStrip.replaceChildren();
+  if (tokens.length) {
+    tokens.forEach(token => {
+      const pill = document.createElement('span');
+      pill.className = 'pill on';
+      pill.textContent = token;
+      tokenStrip.appendChild(pill);
+    });
+  } else {
+    const pill = document.createElement('span');
+    pill.className = 'pill';
+    pill.textContent = 'No Greek/Coptic/Hebrew tokens detected in excerpt';
+    tokenStrip.appendChild(pill);
+  }
   document.getElementById('witness_reader').textContent = item.text;
 }
 function renderTimelineSvg() {
@@ -208,27 +242,63 @@ function computeScenarioScore(sc) {
 }
 
 function renderAdjudicator() {
-  const scored = CHRONO_STATE.scenarios.map((sc, idx) => ({ ...sc, idx, S: computeScenarioScore(sc) }));
+  const scored = CHRONO_STATE.scenarios.map((scenario, index) => ({
+    ...scenario, idx: index, S: computeScenarioScore(scenario)
+  }));
   const sorted = [...scored].sort((a, b) => b.S - a.S);
-  const margin = sorted.length > 1 ? sorted.at(0).S - sorted.at(1).S : 1;
-  document.getElementById('adjudication_verdict').textContent = margin < 0.08
-    ? 'UNDERDETERMINED GATE TRIGGERED (Margin ' + margin.toFixed(3) + ' < 0.080)'
-    : 'LEADING FIT: ' + sorted.at(0).name.toUpperCase() + ' (S = ' + sorted.at(0).S.toFixed(3) + ')';
+  const margin = sorted.length > 1 ? sorted[0].S - sorted[1].S : 1;
+  const verdict = document.getElementById('adjudication_verdict');
+  if (!scored.length) {
+    verdict.textContent = 'No scenarios are available.';
+  } else if (margin < 0.08) {
+    verdict.textContent = 'UNDERDETERMINED GATE TRIGGERED (Margin ' + margin.toFixed(3) + ' < 0.080)';
+  } else {
+    verdict.textContent = 'LEADING FIT: ' + sorted[0].name.toUpperCase() + ' (S = ' + sorted[0].S.toFixed(3) + ')';
+  }
 
-  document.getElementById('scenarios_grid').innerHTML = scored.map(sc =>
-    '<div class="card" style="background:rgba(0,0,0,0.3);">' +
-      '<h2><span>' + sc.name + '</span><span>S = ' + sc.S.toFixed(3) + '</span></h2>' +
-      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-family:var(--mono); font-size:0.72rem;">' +
-        '<label>G (Geo): <input type="number" step="0.02" min="0" max="1" value="' + sc.G + '" onchange="updateSc(' + sc.idx + ',\'G\',this.value)" style="width:62px"/></label>' +
-        '<label>L (Ling): <input type="number" step="0.02" min="0" max="1" value="' + sc.L + '" onchange="updateSc(' + sc.idx + ',\'L\',this.value)" style="width:62px"/></label>' +
-        '<label>A (Arch): <input type="number" step="0.02" min="0" max="1" value="' + sc.A + '" onchange="updateSc(' + sc.idx + ',\'A\',this.value)" style="width:62px"/></label>' +
-        '<label>T (Text): <input type="number" step="0.02" min="0" max="1" value="' + sc.T + '" onchange="updateSc(' + sc.idx + ',\'T\',this.value)" style="width:62px"/></label>' +
-        '<label>C (Conc): <input type="number" step="0.02" min="0" max="1" value="' + sc.C + '" onchange="updateSc(' + sc.idx + ',\'C\',this.value)" style="width:62px"/></label>' +
-        '<label>Penalties: <input type="number" step="0.02" min="0" max="1" value="' + sc.pen + '" onchange="updateSc(' + sc.idx + ',\'pen\',this.value)" style="width:62px"/></label>' +
-      '</div>' +
-      '<textarea rows="2" onchange="CHRONO_STATE.scenarios[' + sc.idx + '].notes=this.value">' + sc.notes + '</textarea>' +
-    '</div>'
-  ).join('');
+  const grid = document.getElementById('scenarios_grid');
+  grid.replaceChildren();
+  scored.forEach(scenario => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.background = 'rgba(0,0,0,0.3)';
+    const heading = document.createElement('h2');
+    const name = document.createElement('span');
+    name.textContent = scenario.name;
+    const score = document.createElement('span');
+    score.textContent = 'S = ' + scenario.S.toFixed(3);
+    heading.append(name, score);
+    card.appendChild(heading);
+
+    const fields = document.createElement('div');
+    fields.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:var(--mono);font-size:0.72rem;';
+    const labels = {
+      G: 'G (Geo)', L: 'L (Ling)', A: 'A (Arch)', T: 'T (Text)',
+      M: 'M (Material)', P: 'P (Provenance)', C: 'C (Context)', pen: 'Penalties'
+    };
+    Object.entries(labels).forEach(([key, labelText]) => {
+      const label = document.createElement('label');
+      label.appendChild(document.createTextNode(labelText + ': '));
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = '0.02';
+      input.min = '0';
+      input.max = '1';
+      input.value = String(scenario[key]);
+      input.style.width = '62px';
+      input.addEventListener('change', () => window.updateSc(scenario.idx, key, input.value));
+      label.appendChild(input);
+      fields.appendChild(label);
+    });
+    card.appendChild(fields);
+
+    const notes = document.createElement('textarea');
+    notes.rows = 2;
+    notes.value = String(scenario.notes || '');
+    notes.addEventListener('change', () => { CHRONO_STATE.scenarios[scenario.idx].notes = notes.value; });
+    card.appendChild(notes);
+    grid.appendChild(card);
+  });
 }
 
 window.updateSc = function(idx, key, val) {
@@ -394,7 +464,12 @@ window.runExplorerSearch = async function(resetIteration = true) {
 
   const p = CHRONO_STATE.lastParsed || {};
   document.getElementById('dossier_id_tag').textContent = p.dossierId || ('UCMS–' + iterTag);
-  document.getElementById('brief_fit').innerHTML = '<strong>' + (p.chain || document.getElementById('env_lock').value) + '</strong><br/><br/>' + (CHRONO_STATE.scenarios.at(0)?.notes || '');
+  const briefFit = document.getElementById('brief_fit');
+  briefFit.replaceChildren();
+  const fitLabel = document.createElement('strong');
+  fitLabel.textContent = p.chain || document.getElementById('env_lock').value;
+  briefFit.append(fitLabel, document.createElement('br'), document.createElement('br'),
+    document.createTextNode(CHRONO_STATE.scenarios.at(0)?.notes || ''));
   const hardNotes = [CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes, CHRONO_STATE.ucmsNotes].filter(v => typeof v === 'string' && v.trim());
   document.getElementById('brief_hard').textContent = hardNotes.join(' • ') || 'Primary physical & textual baseline locked.';
   document.getElementById('brief_gaps').textContent = p.rejectedForNow || document.getElementById('observer_audit').value || 'Do Not Upgrade gate active.';
@@ -425,7 +500,12 @@ window.exportCaseJson = function() {
     target: document.getElementById('target_lock')?.value || '', envelope: document.getElementById('env_lock')?.value || '',
     activeLenses: [...CHRONO_STATE.activeLenses], ucmsNotes: CHRONO_STATE.ucmsNotes, scenarios: CHRONO_STATE.scenarios,
     predictiveNext: document.getElementById('predictive_next')?.value || '', observerAudit: document.getElementById('observer_audit')?.value || '',
-    lastParsed: CHRONO_STATE.lastParsed
+    lastParsed: CHRONO_STATE.lastParsed,
+    anchors: CHRONO_STATE.anchors.map(anchor => ({
+      file: anchor.file, type: anchor.type, tier: anchor.tier, title: anchor.title,
+      text: anchor.text, sha: anchor.sha, source_url: anchor.source_url || '',
+      sha_scope: anchor.sha_scope || 'sha256-of-decoded-utf8-source-text'
+    }))
   };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(caseData, null, 2)], { type: 'application/json' }));
