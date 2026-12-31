@@ -513,27 +513,131 @@ window.exportCaseJson = function() {
   a.click();
 };
 
+function normalizeImportedAnchors(raw) {
+  if (raw == null) return [];
+  if (!Array.isArray(raw) || raw.length > 40) throw new Error('Anchor list must contain at most 40 records.');
+  return raw.map((anchor, index) => {
+    if (!anchor || typeof anchor !== 'object' || Array.isArray(anchor)) throw new Error('Malformed anchor at index ' + index + '.');
+    const file = String(anchor.file || '');
+    const title = String(anchor.title || '');
+    const text = String(anchor.text || '');
+    const type = String(anchor.type || '');
+    const tier = String(anchor.tier || '');
+    const sha = String(anchor.sha || '');
+    if (!file || file.length > 240 || !title || title.length > 240 || text.length > 200000) {
+      throw new Error('Anchor identity or text exceeds the supported bounds at index ' + index + '.');
+    }
+    if (!['PRIMARY ANCHOR', 'VAULT HUNT', 'STRATIGRAPHY'].includes(type) || !['A', 'B', 'Q'].includes(tier)) {
+      throw new Error('Unsupported anchor classification at index ' + index + '.');
+    }
+    if (!/^[a-f0-9]{64}$/i.test(sha) && sha !== 'local-hash') {
+      throw new Error('Anchor digest format is invalid at index ' + index + '.');
+    }
+    let sourceUrl = '';
+    if (anchor.source_url) {
+      const url = new URL(String(anchor.source_url));
+      if (url.protocol !== 'https:' || url.hostname !== 'raw.githubusercontent.com' ||
+          !url.pathname.startsWith('/thefourceprinciples/hoshi-engine/')) {
+        throw new Error('Anchor source URL is outside the approved Hoshi canon origin at index ' + index + '.');
+      }
+      sourceUrl = url.href;
+    }
+    return {
+      file, title, text, type, tier, sha, source_url: sourceUrl,
+      sha_scope: 'sha256-of-decoded-utf8-source-text'
+    };
+  });
+}
+
+function normalizeImportedScenarios(raw) {
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > 20) {
+    throw new Error('Case file must contain 1–20 scenarios.');
+  }
+  const fields = ['G', 'L', 'A', 'T', 'M', 'P', 'C', 'pen'];
+  return raw.map((scenario, index) => {
+    if (!scenario || typeof scenario !== 'object' || Array.isArray(scenario)) {
+      throw new Error('Malformed scenario at index ' + index + '.');
+    }
+    const name = String(scenario.name || '');
+    if (!name || name.length > 120) throw new Error('Scenario name is invalid at index ' + index + '.');
+    const normalized = { name, notes: String(scenario.notes || '') };
+    if (normalized.notes.length > 10000) throw new Error('Scenario notes exceed the supported size limit.');
+    fields.forEach(field => {
+      const value = Number(scenario[field]);
+      if (!Number.isFinite(value) || value < 0 || value > 1) {
+        throw new Error('Scenario field ' + field + ' must be finite and between 0 and 1.');
+      }
+      normalized[field] = value;
+    });
+    return normalized;
+  });
+}
+
 window.importCaseJson = function(ev) {
   const file = ev.target.files?.at(0);
   if (!file) return;
+  const statusEl = document.getElementById('vault_status');
+  if (file.size > 10 * 1024 * 1024) {
+    statusEl.value = 'Case import rejected: file exceeds the 10 MB safety limit.';
+    ev.target.value = '';
+    return;
+  }
   const reader = new FileReader();
   reader.onload = e => {
     try {
       const data = JSON.parse(String(e.target.result || '{}'));
-      if (data.iteration) CHRONO_STATE.iteration = data.iteration;
-      if (data.baseTarget) CHRONO_STATE.baseTarget = data.baseTarget;
-      if (data.chronovisorStateLedger) CHRONO_STATE.chronovisorStateLedger = data.chronovisorStateLedger;
-      if (data.target) { document.getElementById('target_lock').value = data.target; document.getElementById('hero_target').value = data.target; }
-      if (data.envelope) document.getElementById('env_lock').value = data.envelope;
-      if (Array.isArray(data.activeLenses)) CHRONO_STATE.activeLenses = new Set(data.activeLenses);
-      if (data.ucmsNotes) CHRONO_STATE.ucmsNotes = data.ucmsNotes;
-      if (Array.isArray(data.scenarios)) CHRONO_STATE.scenarios = data.scenarios;
-      if (data.predictiveNext) document.getElementById('predictive_next').value = data.predictiveNext;
-      if (data.observerAudit) document.getElementById('observer_audit').value = data.observerAudit;
-      if (data.lastParsed) { CHRONO_STATE.lastParsed = data.lastParsed; document.getElementById('explorer_dossier').textContent = data.lastParsed.narrativeSweep || ''; }
-      renderLensesAndUcms('ALL'); renderAdjudicator();
-    } catch (_) {}
+      if (data.version && data.version !== 'Chronovisor-v3.0') throw new Error('Unsupported Chronovisor case version.');
+      const anchors = normalizeImportedAnchors(data.anchors);
+      const scenarios = Array.isArray(data.scenarios) ? normalizeImportedScenarios(data.scenarios) : CHRONO_STATE.scenarios;
+      if (data.lastParsed != null &&
+          (!data.lastParsed || typeof data.lastParsed !== 'object' ||
+           typeof data.lastParsed.narrativeSweep !== 'string' ||
+           data.lastParsed.narrativeSweep.length > 1000000)) {
+        throw new Error('The exported dossier narrative is malformed or oversized.');
+      }
+      if (data.ucmsNotes != null &&
+          (!data.ucmsNotes || typeof data.ucmsNotes !== 'object' || Array.isArray(data.ucmsNotes))) {
+        throw new Error('Constraint notes must be an object.');
+      }
+
+      if (Number.isInteger(data.iteration) && data.iteration >= 0 && data.iteration <= 9999) CHRONO_STATE.iteration = data.iteration;
+      if (typeof data.baseTarget === 'string') CHRONO_STATE.baseTarget = data.baseTarget.slice(0, 500);
+      if (typeof data.chronovisorStateLedger === 'string') CHRONO_STATE.chronovisorStateLedger = data.chronovisorStateLedger.slice(0, 500);
+      if (typeof data.target === 'string') {
+        document.getElementById('target_lock').value = data.target.slice(0, 500);
+        document.getElementById('hero_target').value = data.target.slice(0, 500);
+      }
+      if (typeof data.envelope === 'string') document.getElementById('env_lock').value = data.envelope.slice(0, 500);
+      if (Array.isArray(data.activeLenses)) CHRONO_STATE.activeLenses = new Set(data.activeLenses.filter(item => LENSES_15.includes(item)));
+      if (data.ucmsNotes && typeof data.ucmsNotes === 'object') {
+        const notes = {};
+        Object.entries(data.ucmsNotes).forEach(([key, value]) => {
+          if (typeof value !== 'string' || value.length > 10000) throw new Error('Invalid constraint note value.');
+          if (UCMS_25_LAYERS.some(layer => String(layer.id) === String(key))) notes[key] = value;
+        });
+        CHRONO_STATE.ucmsNotes = notes;
+      }
+      CHRONO_STATE.scenarios = scenarios;
+      CHRONO_STATE.anchors = anchors;
+      CHRONO_STATE.filtered = anchors.slice();
+      CHRONO_STATE.selected = anchors[0] || null;
+      if (typeof data.predictiveNext === 'string') document.getElementById('predictive_next').value = data.predictiveNext.slice(0, 10000);
+      if (typeof data.observerAudit === 'string') document.getElementById('observer_audit').value = data.observerAudit.slice(0, 10000);
+      if (data.lastParsed) {
+        CHRONO_STATE.lastParsed = data.lastParsed;
+        document.getElementById('explorer_dossier').textContent = data.lastParsed.narrativeSweep || '';
+      }
+      filterWitnesses();
+      renderLensesAndUcms('ALL');
+      renderAdjudicator();
+      statusEl.value = 'Case imported · ' + anchors.length + ' source anchor(s) preserved for export and inspection.';
+    } catch (error) {
+      statusEl.value = 'Case import rejected: ' + String(error.message || error);
+    } finally {
+      ev.target.value = '';
+    }
   };
+  reader.onerror = () => { statusEl.value = 'Case import failed: file could not be read.'; ev.target.value = ''; };
   reader.readAsText(file);
 };
 
