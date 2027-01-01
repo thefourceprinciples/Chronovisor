@@ -547,3 +547,25 @@ The county's proposed campus map is illustrative, not a cadastral map. The FAST-
 ## Assessment
 
 H-A is strengthened: land assembly, multiple environmental applications, generation siting, and integrated PJM planning show anticipatory commitment. H-B remains plausible but unproven; reconfiguration and distributed infrastructure do not establish fictitious demand or improper risk transfer. The next key issue is which entities hold each site and infrastructure right, and which commitments survive if one component is delayed or cancelled.
+
+
+---
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 18: Generation Network, Gavin Node, and Fuel Dependency
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_18.md
+
+## Finding
+
+PJM's Schedule B identifies a customer-owned Gavin project area, a new customer-owned 765/345-kV station, and a generation block connected to the proposed Baku–Gavin 765-kV line. The AEP Baku–Gavin filing runs approximately 50 miles from Baku in Pike County to Gavin Substation in Gallia County. This makes the existing Gavin station/Cheshire area the leading geographic interpretation of PJM's separate generation site approximately 30 miles from the former Portsmouth site. The precise generation parcel and titleholder are not established; do not equate the proposed block with the existing Gavin Power Plant or Gavin Power LLC.
+
+PJM Schedule B lists 10,171.54 MW gross new generation, 9,908.77 MW maximum facility output, and 9,514.02 MW requested CIRs. It assigns a generation block at Gavin and several configurations at Artemis. The publicly identified OPSB Energy Center I and II cases describe up to 2 GW and 5 GW respectively, with Energy Center II still pre-application. Those cases do not yet provide a transparent crosswalk to all PJM generation blocks. Capacity measures and permit stages differ, so the apparent gap must not be treated as proof of cancellation or a third named plant.
+
+WOUB reporting and permit-derived descriptions identify a proposed 33-mile, 36-inch gas pipeline connecting to three interstate pipeline systems, separately developed, owned, and operated by an unnamed pipeline developer. Its route, owner, permits, easements, firm gas supply, and transportation contracts remain unrecovered.
+
+PJM says SB Energy intends to obtain CIRs and seek to offer capacity into the PJM Reliability Pricing Model. This is intent, not granted rights or auction clearance. The Study Agreement does not establish generation ownership, dispatch rights, final cost allocation, or transmission rights.
+
+## Assessment
+
+H-A is strengthened: load, generation, transmission, and fuel infrastructure are being coordinated ahead of phased utilization. H-B remains plausible but unproven. The next critical task is the site-to-entity crosswalk and pipeline contract chain.
+
