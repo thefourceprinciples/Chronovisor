@@ -225,3 +225,52 @@ This is a utility's own public account, so it should be checked against the unde
 ### D. Current synthesis adjustment
 
 The Ohio queue data strengthens the case for treating project maturity as a separate variable in the cycle. It also weakens any inference that the full announced pipeline is guaranteed to materialize. In the current record, H-A is supported by signed long-term contracts and genuine load growth; H-B remains a testable possibility where land, power, and public institutions are reorganized around projected demand. The critical empirical task is to follow the conversion rate from forecast and request to binding contract, funded construction, operation, and actual load.
+
+
+## Investigation 003 — Sweep 06: Follow the money and the missing agreement (1 January 2027)
+
+The companion evidence record is [Chronovisor Investigation 003 — PORTS-Pike Sweep 06](CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_06.md).
+
+### Principal findings
+
+- The U.S. Department of Energy's March 20, 2026 announcement explicitly ties the Portsmouth, Ohio 9.2 GW natural-gas generation initiative to $33.3 billion in Japanese funding announced under the U.S.–Japan strategic investment framework.
+- JBIC disclosed lending to Japan Invest 3 LLC (JI3), a JBIC-equity-established U.S. SPV, for investment in a natural-gas generation project. By October 9, 2026 the maximum JBIC loan was approximately $1.976 billion and total co-financing approximately $5.917 billion.
+- NEXI's October 9, 2026 release explicitly identifies the insured project as an Ohio natural-gas power-plant construction and operation project and reports approximately $3.941 billion in insured private-lender loans.
+- SB Energy's November 19, 2026 S-1/A describes the 9.2 GW generation facilities neighboring PORTS-Pike as expected to be operated by a SoftBank affiliate outside SB Energy on behalf of a Commerce/JBIC-linked investment vehicle.
+- Taken together, the DOE, JBIC, NEXI, and SEC disclosures strongly establish that JI3 financing belongs to the same Ohio generation initiative publicly associated with PORTS-Pike. The exact legal bridge from JI3 to the Commerce/JBIC joint vehicle and plant-owning project company remains undisclosed.
+- JBIC's Data Book says it holds all voting rights in JI3 and treats it as a subsidiary, established as a sole-equity-holder SPV for U.S. strategic investments. It describes a bilateral cash-flow waterfall: 50/50 U.S./Japan until Japanese-funded principal, interest, and guarantee fees are recovered; thereafter 90/10, with the MOU's more detailed formula including funding costs, risk spread, amortization, and carryover.
+- The $33.3B figure is an announced estimated project amount, not proof of full funding or disbursement. The $5.917B co-financing facility, $1.976B JBIC loan limit, and $3.941B NEXI insured amount are distinct figures and must not be added together as separate project capital.
+- Portsmouth Gas DevCo is identified by PJM and Ohio siting records as an SB Energy-affiliated generation developer. SB Energy says a separate SoftBank affiliate is expected to operate the facilities for the investment vehicle. Developer, operator, investor, and asset owner remain distinct roles; the legal asset owner is not conclusively identified.
+- The discrepancy between the earlier SB Energy subsidiary schedule listing Portsmouth Gas DevCo/Holdco and the later prospectus narrative describing the expected operator as outside SB Energy remains unresolved.
+- NEXI insurance creates contingent export-credit exposure for the insured private loans; it is not a grant or evidence of a paid claim. JBIC has public-bank equity and lending exposure through JI3. Commerce's contribution, loss priority, guarantees, and recourse are not disclosed in the prospectus passage reviewed.
+- The cash-flow architecture is designed but not yet observed in operation. The public record does not show actual plant-level disbursements, final asset title, project debt priority, dispatch rights, power offtake, market seller, or realized investor distributions.
+
+### Updated interpretation
+
+The JI3-to-Ohio project connection is now strongly supported at the project/initiative level. The investigation's key unknown has narrowed: it is no longer whether JI3 financing is related to the Ohio generation initiative, but how JI3, the Commerce/JBIC-linked investment vehicle, plant-owning SPVs, and the SoftBank developer/operator are legally connected, and how cash flow and downside risk are allocated.
+
+H-A is strengthened by the disclosed financing, tenant commitment, and project governance structure, though all remain conditional on funding, permitting, construction, and final contracts. H-B remains plausible because the public-private architecture can shape regional energy markets and institutional dependence; fabricated demand, deliberate concealment, improper risk transfer, and inevitable public losses are not established.
+
+### Next evidence priorities
+
+1. Obtain the executed binding agreement between the SoftBank generation affiliate and governmental entity referenced by SB Energy.
+2. Identify the Commerce/JBIC-linked investment vehicle and obtain its formation, operating, ownership, and governance documents.
+3. Obtain JI3's investment/subscription documents and trace its onward investment to the joint vehicle or plant SPVs.
+4. Identify each plant-owning entity and verify asset title.
+5. Reconcile current ownership of Portsmouth Gas DevCo, Portsmouth Gas Holdco, and the actual operator.
+6. Obtain JBIC/private co-lender agreements, NEXI policy terms, collateral, guarantees, recourse, and disbursement records.
+7. Obtain EPC, fuel supply, pipeline, O&M, power purchase, capacity procurement, dispatch, and offtake agreements.
+8. Track actual PJM energy, capacity, and ancillary-service settlements and final utility cost allocation.
+
+### Primary sources
+
+- U.S. DOE partnership announcement (20 March 2026): https://www.energy.gov/articles/energy-department-announces-partnership-ensure-affordable-energy-and-power-americas-ai
+- JBIC JI3 financing (1 May 2026): https://www.jbic.go.jp/en/information/press/press-2026/press_00014.html
+- JBIC JI3 loan amendment (9 October 2026): https://www.jbic.go.jp/en/information/press/press-2026/press_00080.html
+- NEXI Ohio project loan insurance (9 October 2026): https://www.nexi.go.jp/en/topics/newsrelease/202610061324.html
+- JBIC Data Book 2026: https://www.jbic.go.jp/en/information/image/JBIC-DB26EN_ALL_web_A4.pdf
+- SB Energy S-1/A Amendment No. 3 (19 November 2026): https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm
+- PJM FERC Docket ER27-126-000 (13 October 2026): https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9925/20261013-er27-126-000.pdf
+- U.S.–Japan Strategic Investment MOU (4 September 2025): https://www.cas.go.jp/jp/seisaku/tariff_measures/houmon/pdf/250905oboegaki.pdf
+
+**Integrity note:** Project-level financing linkage is strongly supported; exact ownership chain, legal bridge, and final cash waterfall remain unresolved. The full $33.3B is not established as funded or disbursed. This record is provisional as of January 1, 2027.
