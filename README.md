@@ -60,3 +60,7 @@ This cross-case lens operates across the existing UCMS 25 layers; it does not ad
 ## License
 
 Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See `LICENSE` for details.
+
+## Investigation 003 — PORTS-Pike Sweep 10
+- [Sweep 10: The Commerce/JBIC Vehicle and the Missing Legal Bridge](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_10.md)
+
