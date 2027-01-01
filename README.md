@@ -88,3 +88,7 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 
 ## Investigation 003 — PORTS-Pike Sweep 17
 - [Sweep 17: Reconstructing the Physical Footprint](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_17.md)
+
+
+## Investigation 003 — PORTS-Pike Sweep 18
+- [Sweep 18: Generation Network, Gavin Node, and Fuel Dependency](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_18.md)
