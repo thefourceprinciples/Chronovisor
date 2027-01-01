@@ -15,11 +15,12 @@ const CHRONO_STATE = {
   ]
 };
 
-const LENSES_15 = [
+const LENSES_16 = [
   'Geospatial Lens', 'Paleoclimate Lens', 'Archaeological Lens', 'Material/Technological Lens',
   'Linguistic Micro-Chronology Lens', 'Textual/Redaction Lens', 'Onomastic Lens', 'Ritual/Religious Lens',
   'Trade/Transmission Lens', 'Governance/Legitimacy Lens', 'Demographic/Migration Lens',
-  'Mythic-Continuity Lens', 'Distortion Lens', 'Astronomical Verification Lens', 'Speculation Sweep Lens'
+  'Mythic-Continuity Lens', 'Distortion Lens', 'Astronomical Verification Lens', 'Speculation Sweep Lens',
+  'Anticipatory Infrastructure Cycle Lens'
 ];
 
 const UCMS_25_LAYERS = [
@@ -179,7 +180,7 @@ function renderTimelineSvg() {
 function renderLensesAndUcms(tierFilter = 'ALL') {
   const lensRoot = document.getElementById('lens_pills');
   document.getElementById('lens_count').textContent = CHRONO_STATE.activeLenses.size + ' Active';
-  lensRoot.innerHTML = LENSES_15.map(l =>
+  lensRoot.innerHTML = LENSES_16.map(l =>
     '<span class="pill ' + (CHRONO_STATE.activeLenses.has(l) ? 'on' : '') + '" onclick="toggleLens(\'' + l + '\')">' + l + '</span>'
   ).join('');
 
@@ -293,11 +294,13 @@ window.runChronoAutoSweep = async function() {
     + 'V. COMPETING HYPOTHESES (H1-H5) & SUBSTRATE VS. ELABORATION SPLIT\n'
     + 'VI. CHRONOVISOR STATE (' + iterTag + ') (Hard anchor / Confirmed / Unresolved / Rejected for now — Do Not Upgrade)\n'
     + 'VII. WHERE THE CHRONOVISOR GOES NEXT (' + nextTag + '.1 & ' + nextTag + '.2)\n\n'
+    + 'When the Anticipatory Infrastructure Cycle Lens is active, test (do not presume) the seven stages: precondition, capitalization, legitimation, construction/deployment, monetization, institutionalization, reorganization. Compare H-A (infrastructure follows credible anticipated demand) against H-B (infrastructure helps shape demand/dependency). Separate announced forecasts, requests, paid studies, binding contracts, financing, construction, ready-for-service, and actual utilization. Trace legal ownership, operational control, beneficial exposure, public contributions, physical inputs, risk allocation, and counterexamples. Do not infer engineered demand, coordinated intent, or inevitable public cost shifting from construction ahead of utilization alone.\n'
     + 'At the very end, output ===CHRONOVISOR_JSON=== followed by raw JSON:\n'
     + '{"dossierId":"...","chain":"...","envelope":"...","lenses":["..."],"ucms":{"1":"...","2":"...","3":"...","4":"...","5":"...","6":"...","12":"...","14":"...","15":"..."},"chronovisorState":"...","rejectedForNow":"...","nextBranches":"' + nextTag + '.1 — ... | ' + nextTag + '.2 — ..."}';
 
   const priorContext = CHRONO_STATE.chronovisorStateLedger ? '\nCARRIED-FORWARD CHRONOVISOR STATE:\n' + CHRONO_STATE.chronovisorStateLedger : '';
-  const userPrompt = 'SWEEP ITERATION: ' + iterTag + '\nTARGET: ' + target + '\nPROTOCOL: ' + sweep + '\n\nPRIMARY BASELINE (' + wikiTitle + '):\n' + wikiFull.slice(0, 4800) + '\n\nSCHOLARLY INDEX:\n' + openAlexNotes.join('\n') + priorContext;
+  const activeLensPrompt = [...CHRONO_STATE.activeLenses].map(name => name === 'Anticipatory Infrastructure Cycle Lens' ? name + ': evaluate the seven-stage anticipatory infrastructure model; compare H-A and H-B; distinguish forecast, request, study, binding contract, finance, construction, ready-for-service and actual utilization; trace capital, ownership, public inputs, risk allocation, long-term dependency, reorganization, counterexamples, and unresolved evidence.' : name).join('\n- ');
+  const userPrompt = 'SWEEP ITERATION: ' + iterTag + '\nTARGET: ' + target + '\nPROTOCOL: ' + sweep + '\nACTIVE ANALYTICAL LENSES:\n- ' + (activeLensPrompt || 'None selected') + '\n\nPRIMARY BASELINE (' + wikiTitle + '):\n' + wikiFull.slice(0, 4800) + '\n\nSCHOLARLY INDEX:\n' + openAlexNotes.join('\n') + priorContext;
 
   let fullText = '';
   let parsedMeta = null;
@@ -361,7 +364,7 @@ window.runChronoAutoSweep = async function() {
   CHRONO_STATE.lastParsed = parsed;
   CHRONO_STATE.chronovisorStateLedger = parsed.chronovisorState || CHRONO_STATE.chronovisorStateLedger;
   if (parsed.envelope) document.getElementById('env_lock').value = parsed.envelope;
-  if (Array.isArray(parsed.lenses)) CHRONO_STATE.activeLenses = new Set(parsed.lenses.filter(l => LENSES_15.includes(l)));
+  if (Array.isArray(parsed.lenses)) CHRONO_STATE.activeLenses = new Set(parsed.lenses.filter(l => LENSES_16.includes(l)));
   if (parsed.ucms && typeof parsed.ucms === 'object') {
     for (const [k, v] of Object.entries(parsed.ucms)) CHRONO_STATE.ucmsNotes[Number(k)] = String(v);
   }
