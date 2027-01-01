@@ -493,3 +493,21 @@ Sweep 14 identified a separate, executed DOE property relationship: SB Energy's 
 ## Assessment
 
 The land lease establishes a concrete federal property commitment by the data-center subsidiary, but it does not connect that lessee to the generation investment or plant ownership. The $33.3B remains a public project funding headline rather than a recovered award or proof of full disbursement. H-A remains supported as staged commitment under uncertainty; H-B remains plausible but unproven. Preserve the distinction between data-center lessee, generation developer, expected operator, investment vehicle, and asset owner.
+
+
+---
+
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 15: DOE Lease, Federal Land Obligations, and Generation Footprint
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_15.md
+
+## Finding
+
+Sweep 15 corrected the prior description of the DOE 189-acre lease. GAO-27-108063 (Oct. 16, 2026) describes the Portsmouth lease as intended for a data center and a natural-gas plant that will power the data center. DOE's April 29, 2026 NEPA record describes Pike County Portsmouth DC LLC's Batch 1 premises as an AI/cloud campus and ancillary systems; SB Energy's SEC filing says one data-center building is expected on DOE land. These accounts may be compatible, but the actual lease, parcel schedules, and site plan are needed to establish the generation footprint. DOE proposed the lease in Nov. 2025 under CERCLA §120(h), the Hall Amendment, and 10 CFR Part 770; SB Energy reports execution on Feb. 26, 2026, while GAO reports March 2026. GAO explains that DOE retains underlying land ownership under a lease. This does not determine title to plant improvements or generation assets.
+
+DOE's March 2026 fact sheet also publicly attributes cleanup/remediation, $4.2B transmission, and $40M community-benefit commitments to SB Energy; enforceable terms remain subject to the underlying agreements. DOE's EMCBC processes post-July 1, 1993 PPPO records, making it the identified FOIA channel for the executed lease and schedules. No FOIA request was submitted in this sweep. The Commerce award, federal generation agreement, JI3 downstream investment, plant title, and project waterfall remain unrecovered.
+
+## Assessment
+
+The DOE lease is a real federal land commitment and GAO's description links the leased premises to both data-center and gas-generation use. It strengthens the evidence of integrated project deployment, not proof of demand fabrication or improper risk transfer. Keep DOE land ownership distinct from ownership of improvements and generation assets.
