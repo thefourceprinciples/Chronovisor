@@ -67,3 +67,6 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 ## Investigation 003 — PORTS-Pike Sweep 11
 - [Sweep 11: Follow the Signatory](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_11.md)
 
+
+## Investigation 003 — PORTS-Pike Sweep 12
+- [Sweep 12: The Award Recipient and Corporate Chain](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_12.md)
