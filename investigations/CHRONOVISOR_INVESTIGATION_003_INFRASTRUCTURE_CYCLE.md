@@ -195,3 +195,33 @@ A separate WOUB report (17 November 2026) says SB Energy reduced one permit appl
 4. Determine tax treatment, lease payments to DOE, cleanup obligations, and whether public land, remediation, or federal support confers a measurable subsidy.
 5. Compare promised employment and tax-base effects with actual permanent jobs, local procurement, property-tax arrangements, and environmental mitigation performance.
 6. Reassess the case when first construction and revenue milestones are reached; do not project future defaults or asset transfers as facts.
+
+
+## Investigation 003 — National Demand Forecasts and Ohio Queue Filtering (1 January 2027)
+
+### A. Forecasts are ranges, not a single inevitable trajectory
+
+Lawrence Berkeley National Laboratory's June 2026 *United States Data Center Energy Usage Report: 2025 Update* estimates a 2030 reference case of 649 TWh, or 11.8% of U.S. electricity use, with a broad compounded uncertainty range of 521–843 TWh (approximately 9.5–15.3%). Its sensitivity cases vary with projected IT equipment shipments, specialized accelerator deployment, chip lifetimes, idle power, and utilization. The report's model uses equipment shipment information, device-level energy assumptions, cooling performance, facility types, and locations.
+
+EPRI's February 2026 *Powering Intelligence 2026* estimates 9–17% of U.S. electricity consumption by 2030, up from 4–5% today, using state-level operational capacity, construction in progress, and announced project plans. EPRI explicitly notes that many announced projects are speculative and that adoption, technology, and grid constraints make forecasts difficult.
+
+**Interpretation:** These forecasts indicate a plausible major increase, but not a single settled demand outcome. A wide range is itself important evidence. Forecasts must be tracked against projects that pass successive commitment gates: announcement, land control, interconnection request, study, binding contract, financing, construction, ready-for-service, and actual utilization. The categories must never be collapsed.
+
+### B. Ohio provides a measurable example of forecast attrition
+
+AEP Ohio's 13 February 2026 report to the market states that prospective data-center customers initially expressed interest in more than 30,000 MW of load. After a 45-day step, 13,022.7 MW requested and paid for engineering studies. After service plans, collateral requirements, and legally binding agreements were presented, 5,642 MW signed binding contracts under the tariff. A further 12,219 MW had been contracted before the tariff took effect, producing 17,861 MW of total contracted projects scheduled to come online progressively through 2035. AEP compared that total with a historical system peak of approximately 8,000–10,500 MW.
+
+This is a utility's own public account, so it should be checked against the underlying PUCO docket and not treated as an independent audit. Nevertheless, the progression is informative: a very large initial request queue was reduced substantially when applicants faced financial and legal commitments.
+
+**Interpretation:** This is direct evidence that announced or requested load is not the same as bankable demand. It also shows a regulatory mechanism attempting to prevent utilities from building to uncommitted projections. The 17.861 GW total remains contracted project load, not current consumption; its scheduled delivery runs through 2035.
+
+### C. National source register additions
+
+- Lawrence Berkeley National Laboratory, *United States Data Center Energy Usage Report: 2025 Update* (June 2026): https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025
+- U.S. Department of Energy, OSTI record for LBNL report: https://www.osti.gov/biblio/3374245
+- Electric Power Research Institute, *Powering Intelligence 2026: Updated Scenarios of U.S. Data Center Electricity Use and Power Strategies* (25 February 2026): https://www.epri.com/research/products/000000003002034696
+- AEP Ohio, “AEP Ohio Updates PUCO on Data Center Load: Figures Show Tariff is Working” (13 February 2026): https://www.aepohio.com/company/news/view?releaseID=10753
+
+### D. Current synthesis adjustment
+
+The Ohio queue data strengthens the case for treating project maturity as a separate variable in the cycle. It also weakens any inference that the full announced pipeline is guaranteed to materialize. In the current record, H-A is supported by signed long-term contracts and genuine load growth; H-B remains a testable possibility where land, power, and public institutions are reorganized around projected demand. The critical empirical task is to follow the conversion rate from forecast and request to binding contract, funded construction, operation, and actual load.
