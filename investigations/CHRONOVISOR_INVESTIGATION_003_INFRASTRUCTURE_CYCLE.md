@@ -112,3 +112,86 @@ The railroad and electric-utility cases caution against treating all anticipator
 ## Integrity and update rules
 
 This is an initial sweep, not a completed investigation. The source register is a starting bibliography, not a complete audit. Every factual claim must be checked against the underlying source and cited in the eventual dossier. Preserve contradictory evidence and update this record only with traceable findings.
+
+
+## Investigation 003 — Priority Subcase Update: PORTS-Pike, Ohio (1 January 2027)
+
+### A. Contracted capacity is not operating capacity
+
+SB Energy's SEC-filed Form S-1/A (filed 19 November 2026) states that, as of the prospectus date, its data-center portfolio comprised 8.8 GW-IT of signed capacity: 0.8 GW-IT under construction and 8.0 GW-IT at PORTS-Pike contracted but not yet under construction. It states that no data-center capacity was then in operation. The prospectus cautions that contracted capacity may include projects not yet under construction and should not be read as operating capacity.
+
+The 17 PORTS-Pike leases with an OpenAI affiliate have 20-year initial terms and phased commencement. Rent and tenant obligations are conditional on readiness-for-service conditions, including completed buildings, interconnection facilities, and available generation resources. The prospectus schedules PORTS-Pike phases into 2028–2032 and identifies the campus as the entirety of SB Energy's contracted-but-not-under-construction data-center capacity at that date.
+
+**Interpretation:** This is a documented example of long-term contracted capacity preceding construction and revenue. It does not mean there is no demand: the leases are executed contracts. The research question is how much of the commitment is unconditional, when payment obligations start, what dependencies must be satisfied, and how counterparty credit risk is supported.
+
+### B. Credit support is substantial but conditional
+
+The SB Energy S-1/A says NVIDIA's residual-value guarantees cover the initial approximately 4.25 GW-IT, with an aggregate cap of $105 billion. The remaining approximately 3.78 GW-IT is subject only to an option NVIDIA may choose to exercise. The guarantee is triggered only by specified tenant insolvency or uncured monetary default; it is not a general guarantee of rent. The guaranteed minimum value declines over the 20-year lease term. SB Energy says OpenAI is not currently an investment-grade tenant and that its financeability depends significantly on this support.
+
+NVIDIA's own SEC Form 10-Q states that its guarantee exposure takes effect as the relevant leases commence after ready-for-service conditions are met, declines as OpenAI makes lease payments, and that NVIDIA had made no payments under these guarantees as of the filing.
+
+**Interpretation:** The headline $105 billion is a capped residual-value backstop for only part of the campus, not cash invested, a guarantee of all lease payments, or proof that NVIDIA has already absorbed a loss. It is a material credit-support mechanism whose value depends on contract triggers, timing, caps, and the residual value of the assets.
+
+### C. Grid investment and public cost allocation
+
+SB Energy's S-1/A states that AEP Ohio and affiliates intend to incur approximately $5.1 billion in capital costs for regional grid upgrades needed to serve PORTS-Pike. It says those costs, a regulated return, and certain other costs would be passed to SB Energy through transmission and distribution charges over the operating term; SB Energy expects to post collateral, and the OpenAI leases are intended to pass these costs through as operating costs. The prospectus also says there is no assurance the upgrades will be completed on time or at the estimated cost.
+
+Earlier U.S. Department of Energy public material described $4.2 billion of transmission investment to be paid by SB Energy. The difference between that public figure and the later $5.1 billion figure in the SEC filing is unresolved here and must be reconciled by scope, date, and included cost categories rather than treated as a proven overrun.
+
+PJM's 13 October 2026 FERC filing for the State Agreement Approach study says Ohio's request intends for transmission costs to be assigned to Ohio and then further allocated to SB Energy, which has committed to pay. However, the filing also states that the detailed cost-allocation method, PUCO proceedings, and required FERC acceptance remain future steps. The study agreement is not itself final approval of all facilities or final cost recovery.
+
+**Interpretation:** The documented design is project-specific cost allocation, not a demonstrated transfer of the project's grid costs to ordinary households. But the final allocation and recovery mechanisms were still being worked through in the cited filing. Continue tracking the final PUCO orders, FERC acceptance, collateral, and actual payments.
+
+### D. Ohio's ratepayer safeguards
+
+The Public Utilities Commission of Ohio's data-center tariff framework requires collateral, minimum demand charges, long-term service commitments, and exit fees for qualifying large data-center loads. AEP Ohio reported 5,642 MW of new binding data-center contracts with collateral under its tariff as of 12 February 2026, in addition to 12,219 MW contracted before the tariff. PUCO's August 2026 order also required 180-day notice before data-center customers return to default service, with procurement costs assigned to those customers.
+
+**Interpretation:** Regulatory safeguards are an important counterweight to a simple public-risk/private-benefit thesis. Their effectiveness must be tested against actual tariff language, default events, cost recovery, and realized customer bills—not inferred from the existence of the rules.
+
+### E. Land, environmental, and water footprint
+
+WOUB's 7 December 2026 reporting, based on Ohio EPA filings and SB Energy statements, describes a material evolution from the March public announcement. The proposed development was split into multiple projects; the reported three data-center project areas total approximately 4,469 acres, with a separate 800-plus-acre area proposed for a gas-fired power plant. WOUB reported more than $142 million in land purchases, just over 1,500 acres purchased at the time of publication, and options over approximately 5,800 additional acres. SB Energy clarified that one of the 17 planned buildings would be located at the former Portsmouth site, but did not provide that building's capacity or schedule to WOUB.
+
+The same report describes permit-filed impacts of approximately 33 miles of streams, 22 acres of wetlands, and more than 2,600 acres of tree clearing, with approximately $200 million in proposed mitigation credits. It reports SB Energy's plan to obtain water from the DOE water-treatment plant drawing from well fields along the Scioto River. These are reported project plans and permit assertions, not completed impacts or measured operating consumption.
+
+A separate WOUB report (17 November 2026) says SB Energy reduced one permit application's footprint from more than 1,000 acres to less than 500 acres after a significant project-area change to avoid a cultural site; the company said contiguity was also a factor. On 7 December, SB Energy clarified that the broader campus still included one building at the former federal site. Preserve this evolving site history rather than describing the March announcement as the final layout.
+
+### F. Initial classification against the cycle
+
+| Cycle stage | Evidence observed | Status |
+|---|---|---|
+| Precondition | Existing high-voltage lines, former industrial site, DOE land, private land assembly, gas supply and water access | Documented; precise rights and final layout remain under review |
+| Capitalization | SB Energy project capital, project-level finance, U.S.–Japan generation funding framework, AEP grid investment | Mixed: some capital raised; some generation funding and regulatory steps remained conditional |
+| Legitimation | AI leadership, national security, jobs, redevelopment, grid reliability, urgent compute demand | Documented public narrative; benefits remain forecasts |
+| Construction/deployment | 8.0 GW-IT contracted but not yet under construction at S-1/A date; land and permitting activity underway | Strong evidence of anticipatory commitment; construction status is time-sensitive |
+| Monetization | 17 long-term leases with phased readiness-for-service conditions | Contracted, but revenue commencement conditional |
+| Institutionalization | Planned 20-year leases, grid upgrades, generation, land and water arrangements | Prospective, not yet demonstrated as operational dependency |
+| Reorganization | No project distress or asset transfer established | Open; do not infer |
+
+### G. Provisional hypothesis assessment
+
+- **H-A receives support:** the project has executed long-term leases with a major prospective tenant, and the site has identifiable infrastructure advantages. The contracted commitments are real, although phased and conditional.
+- **H-B remains a live question, not a finding:** the scale of advance land assembly, grid and generation planning, public-policy framing, and long lead times may shape future demand and local dependence. Evidence is not yet sufficient to say that infrastructure is manufacturing demand or that local institutions are locked in.
+- **Counterevidence matters:** Ohio's tariff protections, SB Energy's stated project-specific cost allocation, and the conditional nature of construction and rent obligations may limit risk transfer. Actual implementation must be checked.
+
+### H. Newly identified source register
+
+- SB Energy, Inc., Form S-1/A Amendment No. 3, filed 19 November 2026: https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm
+- NVIDIA Corporation, Form 10-Q for quarter ended 25 October 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+- PJM, Study Agreement in Furtherance of Ohio State Agreement Approach Request, FERC Docket ER27-126-000, filed 13 October 2026: https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9925/20261013-er27-126-000.pdf
+- PUCO, “Data centers and electricity”: https://puco.ohio.gov/utilities/electricity/resources/data-centers
+- PUCO, “PUCO sets process to protect AEP Ohio customers from potential data center energy costs” (5 August 2026): https://puco.ohio.gov/news/process-protects-aep-customers-from-potential-data-center-costs
+- AEP Ohio, “AEP Ohio Updates PUCO on Data Center Load” (13 February 2026): https://www.aepohio.com/company/news/view?releaseID=10753
+- WOUB, “A proposed data center complex’s footprint in Pike County grows substantially after the project splits its permits” (7 December 2026): https://woub.org/2026/12/07/proposed-data-center-complex-footprint-pike-county-grows-substantially/
+- WOUB, “Concerns about cultural sites lead to the downsizing of proposed locations for a Pike County data center complex” (17 November 2026): https://woub.org/2026/11/17/concerns-cultural-sites-downsizing-proposed-locations-pike-county-data-center-complex/
+- Ohio EPA Section 401 Water Quality Certification application, Portsmouth Energy Project, Application ID 556681545, electronically submitted 28 May 2026: https://woub.org/wp-content/uploads/2026/06/SB-Energy-application.pdf
+- DOE, “Energy Department Announces Partnership to Ensure Affordable Energy and Power America’s AI Future” (20 March 2026): https://www.energy.gov/articles/energy-department-announces-partnership-ensure-affordable-energy-and-power-americas-ai
+
+### I. Next verification tasks
+
+1. Reconcile the DOE's $4.2 billion announced transmission investment with SB Energy's $5.1 billion SEC disclosure and obtain the final AEP/PUCO cost-recovery orders.
+2. Track all 17 building phases: permits, notice to proceed, construction start, interconnection, ready-for-service, rent commencement, and actual power draw.
+3. Verify the final site plan, gas-generation capacity, fuel pipeline, and water supply through underlying permits rather than relying solely on press summaries.
+4. Determine tax treatment, lease payments to DOE, cleanup obligations, and whether public land, remediation, or federal support confers a measurable subsidy.
+5. Compare promised employment and tax-base effects with actual permanent jobs, local procurement, property-tax arrangements, and environmental mitigation performance.
+6. Reassess the case when first construction and revenue milestones are reached; do not project future defaults or asset transfers as facts.
