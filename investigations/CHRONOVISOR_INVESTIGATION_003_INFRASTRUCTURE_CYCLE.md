@@ -511,3 +511,19 @@ DOE's March 2026 fact sheet also publicly attributes cleanup/remediation, $4.2B 
 ## Assessment
 
 The DOE lease is a real federal land commitment and GAO's description links the leased premises to both data-center and gas-generation use. It strengthens the evidence of integrated project deployment, not proof of demand fabrication or improper risk transfer. Keep DOE land ownership distinct from ownership of improvements and generation assets.
+
+---
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 16: DOE Lease Instrument Retrieval
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_16.md
+
+## Result
+
+The executed DOE lease was not recovered. SB Energy's SEC S-1/A Amendment No.3 identifies Pike County Portsmouth DC LLC as its subsidiary and says it entered a DOE lease on Feb. 26, 2026; one data-center building is expected on DOE land and most campus buildings on private property. DOE's CX-270956 NEPA page identifies the same entity as lessee of approx. 189 acres (Batch 1) for an AI/cloud campus and ancillary systems. GAO-27-108063 independently describes a 189-acre DOE lease for a data center and natural-gas plant, with Appendix II listing "Soft Bank Energy" as lessee. The precise permitted uses and gas-generation footprint within the 189-acre premises remain unknown; none of these summaries substitutes for the lease or parcel map.
+
+DOE's CX-270875 and CX-270956 pages and linked one-page categorical-exclusion forms are not the lease instrument. The retrieved PDFs appeared as largely blank generic forms without populated project-specific terms. The SEC reports Feb. 26 execution; GAO says March 2026. Preserve the date difference. DOE retains underlying land ownership under a lease; ownership of improvements and generation assets is separate. No rent, term, renewal, assignment, remediation, indemnity, default, termination, or reversion provisions were found. No FOIA or EIC request was submitted.
+
+## Assessment
+
+The record confirms federal land is part of the project and GAO links the leased-area purpose to both data-center and gas-generation use. SB Energy's disclosure places most data-center buildings on private land. The exact legal and spatial boundary remains unresolved. H-A is supported as staged infrastructure commitment; H-B remains plausible but unproven. Risk allocation remains unknown at lease level.
