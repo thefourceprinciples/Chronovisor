@@ -4,7 +4,7 @@
 
 > *"Best reconstruction = max coherence subject to hard evidence constraints."*
 
-`Chronovisor` is a zero-backend, client-side research workbench built around a two-mode interface: a streamlined **Explorer Mode** for iterative `001 → 002 → 003` reconstructions and a **Full Academic Workbench** housing a 25-Layer UCMS state space, 15 analytical lenses, coherence scoring, browser-based image/text forensics, and a tri-modal **Glyph-Chord & Neural Entrainment** visualizer.
+`Chronovisor` is a zero-backend, client-side research workbench built around a two-mode interface: a streamlined **Explorer Mode** for iterative `001 → 002 → 003` reconstructions and a **Full Academic Workbench** housing a 25-Layer UCMS state space, 16 analytical lenses, coherence scoring, browser-based image/text forensics, and a tri-modal **Glyph-Chord & Neural Entrainment** visualizer.
 
 ---
 
@@ -16,7 +16,7 @@
   * **4-Card Summary Brief & Full Dossier Reader:** Separates the primary floor/chain, physical/environmental substrate, quarantined overlays (`Do Not Upgrade`), and surgical next-sweep sub-branches (`002.1` / `002.2`).
 * **Full Workbench (`6 Tabs`):**
   1. **Vault & Stratigraphy:** Syncs primary historical anchors from `hoshi-engine/canon/`, extracts original-script tokens (`Greek`, `Coptic`, `Hebrew`) and papyrus shelfmarks (`BG 8502`, `P.Oxy.`, `P.Ryl.`, `NHC`), and renders an interactive SVG stratigraphy timeline.
-  2. **UCMS 25-Layer & 15-Lens Matrix:** Organizes world-model constraints across **Tier 1 (Hard Constraints)**, **Tier 2 (Strong Constraints)**, and **Tier 3 (Soft / Symbolic Layers)** alongside 15 toggleable analytical lenses.
+  2. **UCMS 25-Layer & 16-Lens Matrix:** Organizes world-model constraints across **Tier 1 (Hard Constraints)**, **Tier 2 (Strong Constraints)**, and **Tier 3 (Soft / Symbolic Layers)** alongside 16 toggleable analytical lenses.
   3. **Scenario, `S`-Score & CSI Adjudicator:** Computes weighted multi-candidate coherence:
      $$S = 0.22G + 0.18L + 0.18A + 0.16T + 0.08M + 0.10P + 0.08C - \text{Penalties}$$
      and automatically triggers an **`UNDERDETERMINED`** flag whenever top scenarios fall within a `0.080` margin.
@@ -35,8 +35,18 @@
 
 * `index.html` — Main two-mode UI shell (`Explorer Mode` + `6-Tab Workbench`)
 * `app.js` — Core iterative sweep engine, Hoshi Vault synchronization, `S`-score adjudication, and canvas forensics
-* `lenses.js` — 25-Layer UCMS definitions and 15 analytical lens configurations
+* `lenses.js` — 25-Layer UCMS definitions and 16 analytical lens configurations
 * `glyph-chord.js` — Radial SVG Glyph-Chord renderer, 5.5 Hz Web Audio CSI synthesizer, and 11-Case Chronovisor vNext archive
+
+
+## Comparative Infrastructure Research
+
+The provisional **Anticipatory Infrastructure Cycle** lens and **Chronovisor Investigation 003 — The Infrastructure Cycle: From Public Promise to Permanent Dependency** are documented in:
+
+- [Analytical Layer v1](docs/ANTICIPATORY_INFRASTRUCTURE_CYCLE_V1.md)
+- [Investigation 003](investigations/CHRONOVISOR_INVESTIGATION_003_INFRASTRUCTURE_CYCLE.md)
+
+This cross-case lens operates across the existing UCMS 25 layers; it does not add a twenty-sixth layer. It is a falsifiable research model, not a universal law or presumption of coordinated intent. Evidence, inference, counterexamples, and unresolved claims must remain distinct.
 
 ---
 

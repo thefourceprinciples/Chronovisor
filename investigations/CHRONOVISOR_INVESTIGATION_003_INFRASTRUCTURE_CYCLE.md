@@ -1,0 +1,227 @@
+# Chronovisor Investigation 003
+## The Infrastructure Cycle: From Public Promise to Permanent Dependency
+
+**Status:** Active — initial comparative sweep  
+**Opened:** 2027-01-01  
+**Analytical layer:** Anticipatory Infrastructure Cycle v1  
+**Predecessor:** Investigation 002 — AI Capital & Ownership Network
+
+## Central question
+
+Is there a recurring historical mechanism through which ambitious projects finance infrastructure ahead of demonstrated demand, establish long-term claims over essential resources, and transform temporary or speculative projects into durable economic dependencies? Under what conditions does this mechanism occur, and when does it not?
+
+## Scope
+
+Compare five domains without assuming that they are equivalent:
+
+1. World's Fairs and municipal works.
+2. Railroads and transport networks.
+3. Electrification and power grids.
+4. Telecommunications and internet infrastructure.
+5. Data centers, AI compute, and supporting power/water networks.
+
+## Hypotheses
+
+- **H-A — Demand-led anticipation:** Infrastructure is built ahead of present utilization in response to credible demand forecasts, signed commitments, network effects, or demonstrable public benefits.
+- **H-B — Demand-shaping infrastructure:** Construction, subsidies, procurement, sunk costs, and institutional adaptation help create the demand and dependency later used to justify the infrastructure.
+
+Both may be active. Each case must be evaluated independently. A failure to realize forecasts does not by itself prove deliberate manipulation.
+
+## Research questions
+
+1. What infrastructure existed before the public announcement or anchor project?
+2. Which demand signals were observed, forecast, contracted, or merely asserted?
+3. Who supplied capital, and through what instruments?
+4. Which public resources, guarantees, tax incentives, rights-of-way, or utility investments were involved?
+5. Who held legal ownership, operating control, and financial exposure?
+6. Who bore construction delay, cost overrun, demand shortfall, default, and environmental or ratepayer costs?
+7. Did infrastructure create new demand, reduce costs, enable new services, or create lock-in?
+8. What happened after underperformance, crisis, or technological change?
+9. Were assets repurposed, consolidated, acquired at distress, written off, or transferred to public control?
+10. Which cases contradict the proposed cycle?
+
+## Initial evidence map
+
+### Case A — Chicago World's Columbian Exposition (1890–1893)
+
+**Supported:** A December 1890 Chicago ordinance authorized $5 million in bonds for World's Fair purposes. The contemporary official directory describes city, bank, railroad, state, federal, and private contributions. The University of Chicago collection guide records the 1890 selection of Chicago and the $5 million in pledges from 30,000 parties to the exposition corporation. Jackson Park planning and public park development predated the fair.
+
+**Not established by the sources checked:** The supplied *Ledger*'s specific claim that a 1891 $5 million municipal issue refinanced drainage, sewage, and electrical conduits already laid under earlier budgets; the claimed contractor/bank syndicate structure; the labor scrip figures; the detailed 1894–95 asset transfers; and the claim that nearly 80% of fair infrastructure was privatized.
+
+**Preliminary interpretation:** This case demonstrates public and private capitalization of a temporary exposition and pre-existing civic/park planning. It does not yet demonstrate the book's stronger theory of engineered default or systematic post-fair privatization.
+
+### Case B — U.S. railroads (nineteenth century)
+
+**Supported by scholarship:** Railroad development involved public bonds, federal subsidies, and private capital. Research on the first transcontinental railroad finds investors expected profitability and argues federal subsidies reduced political risk rather than simply compensating for an unprofitable market. Research on later railroad distress documents complex collateralized debt, judicial receivership, and financial reorganization.
+
+**Preliminary interpretation:** Railroad development is not reducible to speculative overbuilding. Public support, private expected returns, network externalities, land-value capture, and political risk interacted. The case is useful for testing who captured wider social returns and who bore financial risk.
+
+### Case C — Electric utilities (1880s–1930s)
+
+**Supported by scholarship:** Early utilities depended on municipal franchises to use public rights-of-way. Utility executives supported state rate regulation partly because secure territorial franchises could reduce financing costs. Holding-company consolidation concentrated control; a recent historical/legal synthesis reports that 16 holding-company groups controlled 92% of privately generated U.S. electric power by 1929, followed by Depression-era collapse and federal intervention.
+
+**Preliminary interpretation:** This case shows how infrastructure capital requirements, franchise rights, regulation, and corporate consolidation could become mutually reinforcing. The regulatory settlement also enabled widespread electrification and substantial public benefit; the analysis must account for both.
+
+### Case D — Telecommunications fiber buildout (1990s–early 2000s)
+
+**Supported:** The 1990s saw large upfront investment in long-haul fiber based on forecasts of rapid Internet and bandwidth demand. Demand and prices did not rise as quickly as expected, while technical advances increased capacity per strand. The resulting overcapacity contributed to financial distress and bankruptcies among carriers including Global Crossing and WorldCom. Research qualifies the simple “physical overbuild” narrative: some excess entry was concentrated in network swaps and leases, not solely in newly built physical routes.
+
+**Preliminary interpretation:** A strong example of forecast-led capacity expansion followed by demand/price shortfall and financial reorganization. The later use and acquisition of the installed fiber must be traced separately; bankruptcy does not mean the infrastructure had no lasting social value.
+
+### Case E — AI data centers and power (2026–present)
+
+**Supported by current reporting and financing disclosures:** Data-center construction uses corporate debt, project-level debt, layered equity, and long-term tenant contracts. Recent examples include utility investment plans tied to hyperscaler demand, long-duration power agreements, and large project financing structures. These commitments can extend years ahead of full energization and revenue.
+
+**Still unresolved:** Actual utilization versus announced capacity; the creditworthiness and conditionality of tenant commitments; who ultimately pays for grid upgrades and generation; cost allocation to non-data-center ratepayers; water and land impacts; residual asset value if demand contracts; and whether announced capital mobilization is funded, committed, or merely targeted.
+
+**Preliminary interpretation:** This is the live case. Long-term contracts may de-risk individual projects, but do not by themselves establish broad end-user demand or prove that risk has been transferred away from utilities, communities, or the public.
+
+## Initial synthesis — provisional only
+
+The first sweep supports the existence of recurring *structural similarities*: long lead times, large sunk costs, reliance on forecasts and public/private capital, rights or concessions that shape later control, and potential restructuring when expectations fail. But the cases differ materially in demand certainty, public benefits, ownership, regulatory design, and asset reuse.
+
+The strongest early support for H-B appears in the 1990s long-haul fiber episode, where capacity expansion was explicitly driven partly by forecasts of future applications that did not materialize at the expected rate. Even there, technological cost reductions and the eventual usefulness of installed fiber complicate a simple failure narrative.
+
+The railroad and electric-utility cases caution against treating all anticipatory investment as harmful or manipulative. Infrastructure may create real productivity gains and social returns that private investors cannot fully capture.
+
+**No conclusion about coordinated intent or engineered failure is supported.**
+
+## Priority next branches
+
+1. **AI power and public-cost trace:** Follow the Ohio PORTS-Pike project, Louisiana/Meta, Oracle-linked projects, and utility rate cases. Map generation, transmission, land, water, tax incentives, cleanup obligations, ratepayer protections, and conditional contracts.
+2. **Telecom asset-afterlife trace:** Follow the fiber routes after bankruptcies and identify subsequent owners, users, and realized social value.
+3. **Railroad risk/return trace:** Compare federal land grants, bond subsidies, expected traffic, land-value capture, receivership, and public benefit.
+4. **Electricity ownership trace:** Reconstruct franchises, holding companies, regulation, and the Public Utility Holding Company Act response.
+5. **World's Fair source audit:** Verify each material claim in *The Ledger Beneath the World's Fairs* against official ordinances, exposition accounts, park commission records, newspapers, court filings, and utility records.
+
+## Initial source register
+
+- Chicago City Council ordinance, approved 9 December 1890, authorizing $5 million in World's Fair bonds; reproduced in U.S. Congressional Serial Set / Library of Congress: https://tile.loc.gov/storage-services/service/ll/llserialsetpdf/03/04/7_/00/_0/0/03047_00_00/03047_00_00-002-1454-0000/SERIALSET-03047_00_00-002-1454-0000.pdf
+- University of Chicago Library, *World's Columbian Exposition of 1893 Collection* guide: https://www.lib.uchicago.edu/e/scrc/findingaids/view.php?eadid=ICU.SPCL.EXPO1893
+- Xavier Duran, “The First U.S. Transcontinental Railroad: Expected Profits and Government Intervention,” *Journal of Economic History* (2013): https://doi.org/10.1017/S0022050713000065
+- Peter Tufano, “Business Failure, Judicial Intervention, and Financial Innovation: Restructuring U.S. Railroads in the Nineteenth Century,” *Business History Review* (2011): https://www.cambridge.org/core/journals/business-history-review/article/abs/business-failure-judicial-intervention-and-financial-innovation-restructuring-us-railroads-in-the-nineteenth-century/225FA269AE7013D9C93E77B976438045
+- William J. Hausman and John L. Neufeld, “The Market for Capital and the Origins of State Regulation of Electric Utilities in the United States,” *Journal of Economic History* (2003): https://doi.org/10.1017/S0022050703001902
+- Conor Harrison, “Electric utilities, finance, and the natural barriers to accumulation,” *Geoforum* (2013): https://doi.org/10.1016/j.geoforum.2013.07.002
+- Elise A. Couper, John P. Hejkal, and Alexander L. Wolman, “Boom and Bust in Telecommunications,” Federal Reserve Bank of Richmond, *Economic Quarterly* (2003): https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_quarterly/2003/fall/pdf/wolman.pdf
+- Christiaan Hogendorn, “Excessive(?) entry of national telecom networks, 1990–2001,” *Telecommunications Policy* (2011): https://doi.org/10.1016/j.telpol.2011.09.003
+- J.P. Morgan, “Powering progress: Financing the infrastructure behind US data center growth” (10 August 2026): https://www.jpmorgan.com/insights/banking/capital-markets/financing-ai-infrastructure-data-centers
+- Reuters, “Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion” (31 December 2026): https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-hyperscaler-invest-8-billion-2026-12-31/
+- Reuters, “NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal” (30 December 2026): https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/
+- Reuters, “Nvidia to provide up to $105 billion guarantee for OpenAI's Ohio data center” (17 August 2026): https://www.reuters.com/business/media-telecom/nvidia-invest-15-billion-sb-energy-under-openai-data-center-deal-2026-08-17/
+
+## Integrity and update rules
+
+This is an initial sweep, not a completed investigation. The source register is a starting bibliography, not a complete audit. Every factual claim must be checked against the underlying source and cited in the eventual dossier. Preserve contradictory evidence and update this record only with traceable findings.
+
+
+## Investigation 003 — Priority Subcase Update: PORTS-Pike, Ohio (1 January 2027)
+
+### A. Contracted capacity is not operating capacity
+
+SB Energy's SEC-filed Form S-1/A (filed 19 November 2026) states that, as of the prospectus date, its data-center portfolio comprised 8.8 GW-IT of signed capacity: 0.8 GW-IT under construction and 8.0 GW-IT at PORTS-Pike contracted but not yet under construction. It states that no data-center capacity was then in operation. The prospectus cautions that contracted capacity may include projects not yet under construction and should not be read as operating capacity.
+
+The 17 PORTS-Pike leases with an OpenAI affiliate have 20-year initial terms and phased commencement. Rent and tenant obligations are conditional on readiness-for-service conditions, including completed buildings, interconnection facilities, and available generation resources. The prospectus schedules PORTS-Pike phases into 2028–2032 and identifies the campus as the entirety of SB Energy's contracted-but-not-under-construction data-center capacity at that date.
+
+**Interpretation:** This is a documented example of long-term contracted capacity preceding construction and revenue. It does not mean there is no demand: the leases are executed contracts. The research question is how much of the commitment is unconditional, when payment obligations start, what dependencies must be satisfied, and how counterparty credit risk is supported.
+
+### B. Credit support is substantial but conditional
+
+The SB Energy S-1/A says NVIDIA's residual-value guarantees cover the initial approximately 4.25 GW-IT, with an aggregate cap of $105 billion. The remaining approximately 3.78 GW-IT is subject only to an option NVIDIA may choose to exercise. The guarantee is triggered only by specified tenant insolvency or uncured monetary default; it is not a general guarantee of rent. The guaranteed minimum value declines over the 20-year lease term. SB Energy says OpenAI is not currently an investment-grade tenant and that its financeability depends significantly on this support.
+
+NVIDIA's own SEC Form 10-Q states that its guarantee exposure takes effect as the relevant leases commence after ready-for-service conditions are met, declines as OpenAI makes lease payments, and that NVIDIA had made no payments under these guarantees as of the filing.
+
+**Interpretation:** The headline $105 billion is a capped residual-value backstop for only part of the campus, not cash invested, a guarantee of all lease payments, or proof that NVIDIA has already absorbed a loss. It is a material credit-support mechanism whose value depends on contract triggers, timing, caps, and the residual value of the assets.
+
+### C. Grid investment and public cost allocation
+
+SB Energy's S-1/A states that AEP Ohio and affiliates intend to incur approximately $5.1 billion in capital costs for regional grid upgrades needed to serve PORTS-Pike. It says those costs, a regulated return, and certain other costs would be passed to SB Energy through transmission and distribution charges over the operating term; SB Energy expects to post collateral, and the OpenAI leases are intended to pass these costs through as operating costs. The prospectus also says there is no assurance the upgrades will be completed on time or at the estimated cost.
+
+Earlier U.S. Department of Energy public material described $4.2 billion of transmission investment to be paid by SB Energy. The difference between that public figure and the later $5.1 billion figure in the SEC filing is unresolved here and must be reconciled by scope, date, and included cost categories rather than treated as a proven overrun.
+
+PJM's 13 October 2026 FERC filing for the State Agreement Approach study says Ohio's request intends for transmission costs to be assigned to Ohio and then further allocated to SB Energy, which has committed to pay. However, the filing also states that the detailed cost-allocation method, PUCO proceedings, and required FERC acceptance remain future steps. The study agreement is not itself final approval of all facilities or final cost recovery.
+
+**Interpretation:** The documented design is project-specific cost allocation, not a demonstrated transfer of the project's grid costs to ordinary households. But the final allocation and recovery mechanisms were still being worked through in the cited filing. Continue tracking the final PUCO orders, FERC acceptance, collateral, and actual payments.
+
+### D. Ohio's ratepayer safeguards
+
+The Public Utilities Commission of Ohio's data-center tariff framework requires collateral, minimum demand charges, long-term service commitments, and exit fees for qualifying large data-center loads. AEP Ohio reported 5,642 MW of new binding data-center contracts with collateral under its tariff as of 12 February 2026, in addition to 12,219 MW contracted before the tariff. PUCO's August 2026 order also required 180-day notice before data-center customers return to default service, with procurement costs assigned to those customers.
+
+**Interpretation:** Regulatory safeguards are an important counterweight to a simple public-risk/private-benefit thesis. Their effectiveness must be tested against actual tariff language, default events, cost recovery, and realized customer bills—not inferred from the existence of the rules.
+
+### E. Land, environmental, and water footprint
+
+WOUB's 7 December 2026 reporting, based on Ohio EPA filings and SB Energy statements, describes a material evolution from the March public announcement. The proposed development was split into multiple projects; the reported three data-center project areas total approximately 4,469 acres, with a separate 800-plus-acre area proposed for a gas-fired power plant. WOUB reported more than $142 million in land purchases, just over 1,500 acres purchased at the time of publication, and options over approximately 5,800 additional acres. SB Energy clarified that one of the 17 planned buildings would be located at the former Portsmouth site, but did not provide that building's capacity or schedule to WOUB.
+
+The same report describes permit-filed impacts of approximately 33 miles of streams, 22 acres of wetlands, and more than 2,600 acres of tree clearing, with approximately $200 million in proposed mitigation credits. It reports SB Energy's plan to obtain water from the DOE water-treatment plant drawing from well fields along the Scioto River. These are reported project plans and permit assertions, not completed impacts or measured operating consumption.
+
+A separate WOUB report (17 November 2026) says SB Energy reduced one permit application's footprint from more than 1,000 acres to less than 500 acres after a significant project-area change to avoid a cultural site; the company said contiguity was also a factor. On 7 December, SB Energy clarified that the broader campus still included one building at the former federal site. Preserve this evolving site history rather than describing the March announcement as the final layout.
+
+### F. Initial classification against the cycle
+
+| Cycle stage | Evidence observed | Status |
+|---|---|---|
+| Precondition | Existing high-voltage lines, former industrial site, DOE land, private land assembly, gas supply and water access | Documented; precise rights and final layout remain under review |
+| Capitalization | SB Energy project capital, project-level finance, U.S.–Japan generation funding framework, AEP grid investment | Mixed: some capital raised; some generation funding and regulatory steps remained conditional |
+| Legitimation | AI leadership, national security, jobs, redevelopment, grid reliability, urgent compute demand | Documented public narrative; benefits remain forecasts |
+| Construction/deployment | 8.0 GW-IT contracted but not yet under construction at S-1/A date; land and permitting activity underway | Strong evidence of anticipatory commitment; construction status is time-sensitive |
+| Monetization | 17 long-term leases with phased readiness-for-service conditions | Contracted, but revenue commencement conditional |
+| Institutionalization | Planned 20-year leases, grid upgrades, generation, land and water arrangements | Prospective, not yet demonstrated as operational dependency |
+| Reorganization | No project distress or asset transfer established | Open; do not infer |
+
+### G. Provisional hypothesis assessment
+
+- **H-A receives support:** the project has executed long-term leases with a major prospective tenant, and the site has identifiable infrastructure advantages. The contracted commitments are real, although phased and conditional.
+- **H-B remains a live question, not a finding:** the scale of advance land assembly, grid and generation planning, public-policy framing, and long lead times may shape future demand and local dependence. Evidence is not yet sufficient to say that infrastructure is manufacturing demand or that local institutions are locked in.
+- **Counterevidence matters:** Ohio's tariff protections, SB Energy's stated project-specific cost allocation, and the conditional nature of construction and rent obligations may limit risk transfer. Actual implementation must be checked.
+
+### H. Newly identified source register
+
+- SB Energy, Inc., Form S-1/A Amendment No. 3, filed 19 November 2026: https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm
+- NVIDIA Corporation, Form 10-Q for quarter ended 25 October 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+- PJM, Study Agreement in Furtherance of Ohio State Agreement Approach Request, FERC Docket ER27-126-000, filed 13 October 2026: https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9925/20261013-er27-126-000.pdf
+- PUCO, “Data centers and electricity”: https://puco.ohio.gov/utilities/electricity/resources/data-centers
+- PUCO, “PUCO sets process to protect AEP Ohio customers from potential data center energy costs” (5 August 2026): https://puco.ohio.gov/news/process-protects-aep-customers-from-potential-data-center-costs
+- AEP Ohio, “AEP Ohio Updates PUCO on Data Center Load” (13 February 2026): https://www.aepohio.com/company/news/view?releaseID=10753
+- WOUB, “A proposed data center complex’s footprint in Pike County grows substantially after the project splits its permits” (7 December 2026): https://woub.org/2026/12/07/proposed-data-center-complex-footprint-pike-county-grows-substantially/
+- WOUB, “Concerns about cultural sites lead to the downsizing of proposed locations for a Pike County data center complex” (17 November 2026): https://woub.org/2026/11/17/concerns-cultural-sites-downsizing-proposed-locations-pike-county-data-center-complex/
+- Ohio EPA Section 401 Water Quality Certification application, Portsmouth Energy Project, Application ID 556681545, electronically submitted 28 May 2026: https://woub.org/wp-content/uploads/2026/06/SB-Energy-application.pdf
+- DOE, “Energy Department Announces Partnership to Ensure Affordable Energy and Power America’s AI Future” (20 March 2026): https://www.energy.gov/articles/energy-department-announces-partnership-ensure-affordable-energy-and-power-americas-ai
+
+### I. Next verification tasks
+
+1. Reconcile the DOE's $4.2 billion announced transmission investment with SB Energy's $5.1 billion SEC disclosure and obtain the final AEP/PUCO cost-recovery orders.
+2. Track all 17 building phases: permits, notice to proceed, construction start, interconnection, ready-for-service, rent commencement, and actual power draw.
+3. Verify the final site plan, gas-generation capacity, fuel pipeline, and water supply through underlying permits rather than relying solely on press summaries.
+4. Determine tax treatment, lease payments to DOE, cleanup obligations, and whether public land, remediation, or federal support confers a measurable subsidy.
+5. Compare promised employment and tax-base effects with actual permanent jobs, local procurement, property-tax arrangements, and environmental mitigation performance.
+6. Reassess the case when first construction and revenue milestones are reached; do not project future defaults or asset transfers as facts.
+
+
+## Investigation 003 — National Demand Forecasts and Ohio Queue Filtering (1 January 2027)
+
+### A. Forecasts are ranges, not a single inevitable trajectory
+
+Lawrence Berkeley National Laboratory's June 2026 *United States Data Center Energy Usage Report: 2025 Update* estimates a 2030 reference case of 649 TWh, or 11.8% of U.S. electricity use, with a broad compounded uncertainty range of 521–843 TWh (approximately 9.5–15.3%). Its sensitivity cases vary with projected IT equipment shipments, specialized accelerator deployment, chip lifetimes, idle power, and utilization. The report's model uses equipment shipment information, device-level energy assumptions, cooling performance, facility types, and locations.
+
+EPRI's February 2026 *Powering Intelligence 2026* estimates 9–17% of U.S. electricity consumption by 2030, up from 4–5% today, using state-level operational capacity, construction in progress, and announced project plans. EPRI explicitly notes that many announced projects are speculative and that adoption, technology, and grid constraints make forecasts difficult.
+
+**Interpretation:** These forecasts indicate a plausible major increase, but not a single settled demand outcome. A wide range is itself important evidence. Forecasts must be tracked against projects that pass successive commitment gates: announcement, land control, interconnection request, study, binding contract, financing, construction, ready-for-service, and actual utilization. The categories must never be collapsed.
+
+### B. Ohio provides a measurable example of forecast attrition
+
+AEP Ohio's 13 February 2026 report to the market states that prospective data-center customers initially expressed interest in more than 30,000 MW of load. After a 45-day step, 13,022.7 MW requested and paid for engineering studies. After service plans, collateral requirements, and legally binding agreements were presented, 5,642 MW signed binding contracts under the tariff. A further 12,219 MW had been contracted before the tariff took effect, producing 17,861 MW of total contracted projects scheduled to come online progressively through 2035. AEP compared that total with a historical system peak of approximately 8,000–10,500 MW.
+
+This is a utility's own public account, so it should be checked against the underlying PUCO docket and not treated as an independent audit. Nevertheless, the progression is informative: a very large initial request queue was reduced substantially when applicants faced financial and legal commitments.
+
+**Interpretation:** This is direct evidence that announced or requested load is not the same as bankable demand. It also shows a regulatory mechanism attempting to prevent utilities from building to uncommitted projections. The 17.861 GW total remains contracted project load, not current consumption; its scheduled delivery runs through 2035.
+
+### C. National source register additions
+
+- Lawrence Berkeley National Laboratory, *United States Data Center Energy Usage Report: 2025 Update* (June 2026): https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025
+- U.S. Department of Energy, OSTI record for LBNL report: https://www.osti.gov/biblio/3374245
+- Electric Power Research Institute, *Powering Intelligence 2026: Updated Scenarios of U.S. Data Center Electricity Use and Power Strategies* (25 February 2026): https://www.epri.com/research/products/000000003002034696
+- AEP Ohio, “AEP Ohio Updates PUCO on Data Center Load: Figures Show Tariff is Working” (13 February 2026): https://www.aepohio.com/company/news/view?releaseID=10753
+
+### D. Current synthesis adjustment
+
+The Ohio queue data strengthens the case for treating project maturity as a separate variable in the cycle. It also weakens any inference that the full announced pipeline is guaranteed to materialize. In the current record, H-A is supported by signed long-term contracts and genuine load growth; H-B remains a testable possibility where land, power, and public institutions are reorganized around projected demand. The critical empirical task is to follow the conversion rate from forecast and request to binding contract, funded construction, operation, and actual load.
