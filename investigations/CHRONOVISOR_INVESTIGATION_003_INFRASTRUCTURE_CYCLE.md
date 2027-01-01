@@ -477,3 +477,19 @@ Sweep 13 pursued the underlying legal instruments rather than extending entity i
 ## Assessment
 
 The central $33.3B figure must not be represented as a grant, fully committed sum, or disbursed funding. The SEC-described Commerce/JBIC vehicle, JI3 financing, SoftBank developer/operator chain, and sponsor-stated federal ownership must be treated as distinct legal layers until the actual agreements and title records connect them. H-A remains supported as staged commitment under uncertainty; H-B remains plausible but unproven. Project-level risk allocation cannot be concluded without the missing contracts.
+
+
+---
+
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 14: Public-Record Instrument Trace
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_14.md
+
+## Finding
+
+Sweep 14 identified a separate, executed DOE property relationship: SB Energy's SEC filing identifies Pike County Portsmouth DC LLC as its subsidiary and says it entered into a DOE lease on February 26, 2026. DOE's April 29, 2026 NEPA record independently names that LLC as lessee of approximately 189 acres for an AI/cloud campus under a phased lease. The full lease text and terms were not recovered. This is the data-center land lease, not the missing Commerce generation award or government–SoftBank generation agreement. Portsmouth Gas DevCo and Portsmouth Gas Holdco remain separate entities; the expected generation operator remains unnamed. No Commerce award, generation agreement, Commerce/JBIC vehicle governing documents, JI3 onward investment agreement, generation title instrument, or project-level waterfall was recovered.
+
+## Assessment
+
+The land lease establishes a concrete federal property commitment by the data-center subsidiary, but it does not connect that lessee to the generation investment or plant ownership. The $33.3B remains a public project funding headline rather than a recovered award or proof of full disbursement. H-A remains supported as staged commitment under uncertainty; H-B remains plausible but unproven. Preserve the distinction between data-center lessee, generation developer, expected operator, investment vehicle, and asset owner.
