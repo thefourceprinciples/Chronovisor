@@ -461,3 +461,19 @@ The November 19 SEC filing index contains 27 documents and no updated Exhibit 21
 9. JBIC JI3 financing amendment: https://www.jbic.go.jp/en/information/press/press-2026/press_00080.html
 
 **Integrity note:** Do not identify Portsmouth Gas DevCo as the Commerce award recipient, federal agreement signatory, asset owner, or plant operator without the relevant primary instrument. The award recipient and full corporate chain remain open.
+
+
+---
+
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 13: Recover the Actual Instruments
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_13.md
+
+## Finding
+
+Sweep 13 pursued the underlying legal instruments rather than extending entity inference. It did not recover the Commerce award/commitment instrument, the reported government–SoftBank agreement, the Commerce/JBIC vehicle's formation or governing documents, JI3's onward investment instrument, generation asset-title records, or the project-level waterfall. SB Energy's FAST-41 notice remains a sponsor representation that Commerce awarded funding; it is not the award itself. SB Energy's SEC filing reports a binding agreement between an unnamed SoftBank affiliate and an unnamed governmental entity but does not reproduce it. JBIC's loans to JI3 establish an upstream financing route, not the downstream investee or plant owner. Portsmouth Gas DevCo is an identified SB Energy-affiliated developer; current ownership and expected operator identity remain unverified. The U.S. Government ownership statement remains sponsor-reported pending title evidence.
+
+## Assessment
+
+The central $33.3B figure must not be represented as a grant, fully committed sum, or disbursed funding. The SEC-described Commerce/JBIC vehicle, JI3 financing, SoftBank developer/operator chain, and sponsor-stated federal ownership must be treated as distinct legal layers until the actual agreements and title records connect them. H-A remains supported as staged commitment under uncertainty; H-B remains plausible but unproven. Project-level risk allocation cannot be concluded without the missing contracts.
