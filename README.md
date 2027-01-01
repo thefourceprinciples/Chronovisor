@@ -74,3 +74,7 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 
 ## Investigation 003 — PORTS-Pike Sweep 13
 - [Sweep 13: Recover the Actual Instruments](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_13.md)
+
+
+## Investigation 003 — PORTS-Pike Sweep 14
+- [Sweep 14: Public-Record Instrument Trace](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_14.md)
