@@ -274,3 +274,53 @@ H-A is strengthened by the disclosed financing, tenant commitment, and project g
 - U.S.–Japan Strategic Investment MOU (4 September 2025): https://www.cas.go.jp/jp/seisaku/tariff_measures/houmon/pdf/250905oboegaki.pdf
 
 **Integrity note:** Project-level financing linkage is strongly supported; exact ownership chain, legal bridge, and final cash waterfall remain unresolved. The full $33.3B is not established as funded or disbursed. This record is provisional as of January 1, 2027.
+
+
+## Investigation 003 — Sweep 07: Recover the missing agreement and reconstruct the legal ownership chain (1 January 2027)
+
+Companion evidence record: [Chronovisor Investigation 003 — PORTS-Pike Sweep 07](CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_07.md).
+
+### Principal findings
+
+- SB Energy's November 19, 2026 S-1/A says it understands a binding agreement was executed between the SoftBank affiliate developing the gas-generation facilities and a governmental entity. SB Energy and its subsidiaries had not themselves executed a government agreement concerning generation funding, construction, ownership, or operation. The filing does not name the signatories or reproduce the agreement.
+- SB Energy's FAST-41 initiation notice states that federal financing was not anticipated for the data-center complex, while the gas-generation component had been awarded funding by the Department of Commerce under the U.S.–Japan trade agreement. This narrows the likely purpose of the missing agreement to the generation funding award, but does not disclose its recipient, instrument, amount, conditions, or disbursements.
+- The project FAQ, hosted on the PORTS-Pike site and carrying Energy Global, LP copyright, says the U.S. Government will own the gas generation. This is the clearest affirmative sponsor statement of intended asset ownership located, but it is not a deed or executed title instrument.
+- The SEC prospectus separately describes an investment vehicle jointly owned by Commerce and a JBIC-established entity. The relationship between that vehicle and the project's stated U.S.-government ownership is not explained. Government ownership is therefore recorded as the sponsor's stated position, not verified legal title.
+- FAST-41 says the proposed project includes data centers and gas plants on approximately 2,700 acres of private land adjacent to the DOE site. Pike County's fact sheet identifies land ownership as a combination of DOE and private landowners. Land title and generation-equipment title are distinct.
+- Ohio OPSB and EPA records identify Portsmouth Gas DevCo as generation permit applicant. PJM identifies it as an SB Energy affiliate. An earlier SB Energy subsidiary schedule lists Portsmouth Gas DevCo and Portsmouth Gas Holdco among subsidiaries, while the later S-1/A describes the expected operator as a SoftBank affiliate outside SB Energy. The exact developer/signatory/operator corporate chain remains unresolved.
+- The SEC filing's exhibit index contains data-center leases and financing/guaranty documents but no copy of the generation-government agreement.
+- Federal permitting milestones were extended to January 29, 2027; Ohio water-quality certification is a critical dependency. The first 1.77 GW plant application remained pending, a separate 5 GW facility was pre-application, and the Artemis Section 401 application remained under review. A Commerce funding award is not proof of all permits, construction authorization, full disbursement, or completed generation.
+- No public evidence yet establishes the legal name of the Commerce/JBIC vehicle, plant-level asset title, JI3's precise onward investment, final operator agreement, dispatch authority, power seller, offtake terms, or final cash waterfall.
+
+### Updated interpretation
+
+The government is more than a permitting authority in this project: Commerce is identified by SB Energy's FAST-41 notice as having awarded funding for the generation component, and the project sponsor states that the U.S. Government will own the generation. But the actual legal arrangement remains opaque. The central unresolved question is how the government funding award, U.S.-government ownership claim, Commerce/JBIC investment vehicle, and SoftBank development/operation obligations fit together.
+
+H-A is strengthened by the funding award, financing and contractual demand commitments, though all remain conditional on permits, construction, and final agreements. H-B remains plausible as a demand-shaping institutional architecture, but fabricated demand, improper risk transfer, hidden ownership, and inevitable public losses are not established.
+
+### Next evidence priorities
+
+1. Obtain the executed SoftBank-affiliate/government agreement and Commerce award instrument.
+2. Identify the Commerce/JBIC investment vehicle and obtain its formation, ownership, governance, and capitalization documents.
+3. Trace JI3's onward investment into that vehicle or the project-level SPV.
+4. Obtain plant asset-title schedules, deeds, and any federal title/vesting instrument.
+5. Reconcile Portsmouth Gas DevCo, Portsmouth Gas Holdco, and the exact operator.
+6. Obtain the construction, operating, offtake, dispatch, financing, collateral, and cash-waterfall agreements.
+
+### Primary sources
+
+- SB Energy S-1/A Amendment No. 3 (19 November 2026): https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm
+- SEC filing exhibit index: https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/0001628280-26-075026-index.html
+- FAST-41 initiation notice: https://www.permits.performance.gov/sites/permits.dot.gov/files/FAST-41%20Initiation%20Notice_Portsmouth%20Data%20Center_0.pdf
+- FAST-41 timetable determination (28 September 2026): https://www.permits.performance.gov/sites/permits.dot.gov/files/2026-09/PORTS%20Technology%20Campus%20Executive%20Director%20Determination%209-28-2026.pdf
+- Project FAQ: https://portscampus.com/faqs/
+- Pike County fact sheet: https://www.pikecountyohcommissioners.gov/_everything/blob/assets/library/ports-pike-fact-sheet-with-map.pdf
+- Earlier SB Energy subsidiary schedule: https://www.sec.gov/Archives/edgar/data/2133037/000162828026062846/exhibit211-sx1a2.htm
+- OPSB 26-0746: https://opsb.ohio.gov/cases/26-0746-el-bgn
+- OPSB 26-1070: https://opsb.ohio.gov/cases/26-1070-el-bgn
+- Ohio EPA Artemis application: https://ohioepa.commentinput.com/?id=QaUK73CA4
+- PJM FERC ER27-126-000: https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261120-er27-126-000.pdf
+- JBIC JI3 financing amendment: https://www.jbic.go.jp/en/information/press/press-2026/press_00080.html
+- NEXI Ohio project insurance: https://www.nexi.go.jp/en/topics/newsrelease/202610061324.html
+
+**Integrity note:** Commerce funding award and the sponsor's intended U.S.-government ownership statement are now documented, but the agreement, signatories, and asset title remain unverified. Land title is mixed DOE/private and distinct from generation-asset title. Permits remain in progress.
