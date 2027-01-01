@@ -324,3 +324,16 @@ H-A is strengthened by the funding award, financing and contractual demand commi
 - NEXI Ohio project insurance: https://www.nexi.go.jp/en/topics/newsrelease/202610061324.html
 
 **Integrity note:** Commerce funding award and the sponsor's intended U.S.-government ownership statement are now documented, but the agreement, signatories, and asset title remain unverified. Land title is mixed DOE/private and distinct from generation-asset title. Permits remain in progress.
+
+
+---
+
+## Sweep 08 — The Funding Decision, Legal Structure, and Pre-Permitting Commitments (January 1, 2027)
+
+**Dossier:** [PORTS-Pike Sweep 08](CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_08.md)
+
+**Finding:** JBIC's May 29, 2026 interim environmental examination report states that it made its funding decision before environmental-review documents were available, subject to later review. It describes up to 9.2 GW across approximately 2,000 acres in Pike County and says turbine locations were not finalized and no environmental permit package had been prepared. JBIC's October 9 release identifies an amended maximum loan of approximately $1.976B to JI3 within $5.917B total co-financing; NEXI separately identifies approximately $3.941B in insured private-lender loans for the Ohio project. These amounts are distinct from the $33.3B public funding headline.
+
+**Ownership boundary:** SB Energy describes a Commerce/JBIC-linked investment vehicle and an expected SoftBank-affiliate operator, while the project sponsor says the U.S. Government will own the generation. The government–developer agreement, legal vehicle documents, JI3 onward-investment chain, and plant-title mechanism remain unrecovered.
+
+**Assessment:** H-A is strengthened on financing sequence; H-B remains plausible but unproven. Final offtake, dispatch, cash waterfall, disbursement, and loss allocation remain unknown.
