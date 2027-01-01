@@ -569,3 +569,25 @@ PJM says SB Energy intends to obtain CIRs and seek to offer capacity into the PJ
 
 H-A is strengthened: load, generation, transmission, and fuel infrastructure are being coordinated ahead of phased utilization. H-B remains plausible but unproven. The next critical task is the site-to-entity crosswalk and pipeline contract chain.
 
+
+
+---
+# Chronovisor Investigation 003 — PORTS-Pike Sweep 19: Fuel Security, Grid Backbone, and Critical-Path Dependencies
+
+**Date:** January 1, 2027  
+**Dossier:** https://github.com/thefourceprinciples/Chronovisor/blob/research/anticipatory-infrastructure-cycle-v1/investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_19.md
+
+## Finding
+
+The Baku–Gavin 765-kV line is now OPSB-approved (Dec. 17, 2026), approx. 51 miles, with an AEP/OPSB estimate of $1.1B. Hanging Rock–Baku (35 miles) and Baku–Adkins (56 miles) remain pre-application. SB Energy's Nov. 19 S-1/A Amendment No.3 separately states AEP and affiliates intend approx. $5.1B in regional grid capital costs, to be recovered from SB Energy through transmission/distribution charges, regulated return, and collateral over the operational term. The $1.1B line and $5.1B regional program are different scopes.
+
+Fuel infrastructure remains less mature in the recovered public record. SB Energy identifies Tennessee Gas Pipeline, Texas Eastern, and Columbia Gas Transmission within approx. 25 miles and says it believes limited new pipeline construction is required. Application-derived reporting describes a 36-inch pipeline connecting three interstate systems, but lengths differ: approx. 28 miles in PORTS Energy Center I materials/reporting and 33 miles in Artemis-related reporting. The developer, route, easements, permit, firm transportation, and gas supply contracts remain unidentified. No separate pipeline certificate docket was identified in this sweep; this is not proof none exists.
+
+SB Energy says 9.2 GW of generation is expected to be operated by a SoftBank affiliate outside SB Energy on behalf of a Commerce/JBIC-linked investment vehicle. SB Energy does not expect to own or operate the plants. A revenue-sharing/power-allocation/offtake mechanism remained subject to negotiation and definitive documents in the S-1/A. SB Energy says it understands a binding agreement exists between the SoftBank developer affiliate and a governmental entity, but the instrument and signatories are not named.
+
+The 8.0 GW-IT campus is divided into four phased construction projects and 17 separate 20-year NNN building leases. Phase rent commencement depends on interconnection facilities, generation resources, and building commissioning. Generation or pipeline delay therefore affects campus revenue timing and potentially tenant damages.
+
+## Assessment
+
+H-A strengthened: the campus has a long-term tenant framework but phase revenue is conditional on delivery of power and buildings. H-B remains plausible, not established. A material maturity asymmetry is now visible: one major transmission corridor is approved, while the gas supply chain and most generation approvals remain unresolved. Cost/risk allocation is partly visible in SB Energy's stated $5.1B transmission-charge/collateral structure, but pipeline and plant risk allocation remain opaque.
+
