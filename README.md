@@ -38,13 +38,14 @@
 * `lenses.js` — 25-Layer UCMS definitions and 16 analytical lens configurations
 * `glyph-chord.js` — Radial SVG Glyph-Chord renderer, 5.5 Hz Web Audio CSI synthesizer, and 11-Case Chronovisor vNext archive
 
-
 ## Comparative Infrastructure Research
 
 The provisional **Anticipatory Infrastructure Cycle** lens and **Chronovisor Investigation 003 — The Infrastructure Cycle: From Public Promise to Permanent Dependency** are documented in:
 
 - [Analytical Layer v1](docs/ANTICIPATORY_INFRASTRUCTURE_CYCLE_V1.md)
-- [Investigation 003](investigations/CHRONOVISOR_INVESTIGATION_003_INFRASTRUCTURE_CYCLE.md)
+- [Investigation 003 — Comparative foundation](investigations/CHRONOVISOR_INVESTIGATION_003_INFRASTRUCTURE_CYCLE.md)
+- [Investigation 003 — Sweep 02: PORTS-Pike risk allocation](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_02.md)
+- [Investigation 003 — Sweep 03: Generation ownership and Japan–U.S. finance](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_03.md)
 
 This cross-case lens operates across the existing UCMS 25 layers; it does not add a twenty-sixth layer. It is a falsifiable research model, not a universal law or presumption of coordinated intent. Evidence, inference, counterexamples, and unresolved claims must remain distinct.
 
