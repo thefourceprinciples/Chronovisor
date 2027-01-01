@@ -47,6 +47,7 @@ The provisional **Anticipatory Infrastructure Cycle** lens and **Chronovisor Inv
 - [Investigation 003 — Sweep 02: PORTS-Pike risk allocation](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_02.md)
 - [Investigation 003 — Sweep 03: Generation ownership and Japan–U.S. finance](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_03.md)
 - [Investigation 003 — Sweep 04: Who actually controls the electricity?](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_04.md)
+- [Investigation 003 — Sweep 05: Who owns, operates, dispatches, and gets paid?](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_05.md)
 
 This cross-case lens operates across the existing UCMS 25 layers; it does not add a twenty-sixth layer. It is a falsifiable research model, not a universal law or presumption of coordinated intent. Evidence, inference, counterexamples, and unresolved claims must remain distinct.
 
