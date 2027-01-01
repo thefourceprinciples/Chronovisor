@@ -50,6 +50,7 @@ The provisional **Anticipatory Infrastructure Cycle** lens and **Chronovisor Inv
 - [Investigation 003 — Sweep 05: Who owns, operates, dispatches, and gets paid?](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_05.md)
 - [Investigation 003 — Sweep 06: Follow the money and the missing agreement](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_06.md)
 - [Investigation 003 — Sweep 07: Recover the missing agreement and reconstruct the legal ownership chain](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_07.md)
+- [Investigation 003 — Sweep 08: The funding decision, legal structure, and pre-permitting commitments](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_08.md)
 
 This cross-case lens operates across the existing UCMS 25 layers; it does not add a twenty-sixth layer. It is a falsifiable research model, not a universal law or presumption of coordinated intent. Evidence, inference, counterexamples, and unresolved claims must remain distinct.
 
