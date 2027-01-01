@@ -82,3 +82,6 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 
 ## Investigation 003 — PORTS-Pike Sweep 15
 - [Sweep 15: DOE Lease, Federal Land Obligations, and Generation Footprint](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_15.md)
+
+## Investigation 003 — PORTS-Pike Sweep 16
+- [Sweep 16: DOE Lease Instrument Retrieval](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_16.md)
