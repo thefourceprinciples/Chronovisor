@@ -337,3 +337,20 @@ H-A is strengthened by the funding award, financing and contractual demand commi
 **Ownership boundary:** SB Energy describes a Commerce/JBIC-linked investment vehicle and an expected SoftBank-affiliate operator, while the project sponsor says the U.S. Government will own the generation. The government–developer agreement, legal vehicle documents, JI3 onward-investment chain, and plant-title mechanism remain unrecovered.
 
 **Assessment:** H-A is strengthened on financing sequence; H-B remains plausible but unproven. Final offtake, dispatch, cash waterfall, disbursement, and loss allocation remain unknown.
+
+
+---
+
+## Sweep 09 — The Japanese Investment Entities, Government Framework, and Corporate Perimeter (January 1, 2027)
+
+**Dossier:** [PORTS-Pike Sweep 09](CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_09.md)
+
+**New primary finding:** JBIC's FY2026 financial-statement notes identify JI1, JI2, and JI3 as wholly JBIC-owned SPVs, with JBIC holding all voting rights. They are treated as subsidiaries but excluded from consolidation because they operate under a distinct U.S.–Japan governmental investment framework. The notes say investee cash flows are distributed 50/50 to the United States and Japan until principal, interest, and guarantee fees are recovered, then 90/10. This is the institutional distribution rule, not yet a complete PORTS-Pike project cash waterfall.
+
+**Project link:** JBIC documents JI3 financing for a U.S. gas-generation project; NEXI identifies the insured project as Ohio. SB Energy describes a Commerce/JBIC joint vehicle but does not name its JBIC-side member. JI3 is a strong candidate, but its exact legal role in that joint vehicle is not proven.
+
+**Corporate perimeter:** An earlier SB Energy subsidiary schedule lists Portsmouth Gas DevCo and Portsmouth Gas Holdco. Portsmouth Gas DevCo is the Ohio permit applicant/developer. SB Energy's later S-1/A describes the expected operator as a SoftBank affiliate outside SB Energy, leaving the current corporate chain unresolved.
+
+**Environmental-review precision:** Interim environmental review preceded the JBIC funding decision; full environmental documentation was incomplete and further review was conditioned to occur after the decision. Do not claim no review preceded funding.
+
+**Assessment:** The Japanese investment architecture and institutional cash-flow rule are now substantially clearer. The joint vehicle's identity, project-level cash waterfall, asset title, and risk allocation remain open.
