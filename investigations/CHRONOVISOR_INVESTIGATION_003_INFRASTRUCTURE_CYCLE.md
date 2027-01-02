@@ -591,3 +591,7 @@ The 8.0 GW-IT campus is divided into four phased construction projects and 17 se
 
 H-A strengthened: the campus has a long-term tenant framework but phase revenue is conditional on delivery of power and buildings. H-B remains plausible, not established. A material maturity asymmetry is now visible: one major transmission corridor is approved, while the gas supply chain and most generation approvals remain unresolved. Cost/risk allocation is partly visible in SB Energy's stated $5.1B transmission-charge/collateral structure, but pipeline and plant risk allocation remain opaque.
 
+
+## Sweep 20 — Federal lease
+
+DOE proposed the 189-acre Batch 1 lease in November 2025 under CERCLA 120(h), the Hall Amendment and 10 CFR 770. SB Energy identifies Pike County Portsmouth DC LLC as its subsidiary and dates the lease to February 26, 2026. DOE confirms phased AI/cloud use. DOE announced cleanup funding and a $40M community benefits commitment. SEC disclosure identifies contingent environmental indemnification risk; exact terms remain unknown. Executed lease not recovered. [Dossier](CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_20.md).
