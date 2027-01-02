@@ -99,3 +99,10 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 
 ## Investigation 003 — PORTS-Pike Sweep 20
 - [Federal land lease and environmental obligations](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_20.md)
+
+
+## Investigation 004 — The Inherited Infrastructure Ledger
+
+A new comparative investigation examining the infrastructure dependencies behind access to electricity, telecommunications, cloud computing, and AI. It is distinct from Investigation 003's Anticipatory Infrastructure Cycle: Investigation 004 tests concentration, intermediation, switching barriers, countervailing decentralization, and physical dependencies.
+
+- [Investigation 004 — Sweep 01: From invention to dependence](investigations/CHRONOVISOR_INVESTIGATION_004_INHERITED_INFRASTRUCTURE_LEDGER_SWEEP_01.md)
