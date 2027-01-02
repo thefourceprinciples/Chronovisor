@@ -96,3 +96,6 @@ Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0`)**. See 
 
 ## Investigation 003 — PORTS-Pike Sweep 19
 - [Sweep 19: Fuel Security, Grid Backbone, and Critical-Path Dependencies](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_19.md)
+
+## Investigation 003 — PORTS-Pike Sweep 20
+- [Federal land lease and environmental obligations](investigations/CHRONOVISOR_INVESTIGATION_003_PORTS_PIKE_SWEEP_20.md)
